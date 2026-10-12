@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using AVASTHANAM.Models;
+
+namespace AVASTHANAM.Owner
+{
+    public partial class Properties : System.Web.UI.Page
+    {
+        // Demo owner used across all Owner pages.
+        private const string OwnerName = "Rameshbhai Patel";
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                BindProperties();
+            }
+        }
+
+        private void BindProperties()
+        {
+            // Custom delegate (PropertyFilter) + SampleData.FilterProperties (requirement).
+            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
+            List<Property> list = SampleData.FilterProperties(ownerFilter);
+
+            // Comparison<T> delegate used to sort the list by rent (requirement).
+            Comparison<Property> byRent = delegate (Property left, Property right)
+            {
+                return left.Rent.CompareTo(right.Rent);
+            };
+            list = SampleData.SortProperties(list, byRent);
+
+            rptProperties.DataSource = list;
+            rptProperties.DataBind();
+            lblCount.Text = list.Count + " properties listed";
+        }
+
+        // View / Edit / Delete actions coming from the Repeater's LinkButtons.
+        protected void rptProperties_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            int id = Convert.ToInt32(e.CommandArgument);
+
+            if (e.CommandName == "view")
+            {
+                Response.Redirect("PropertyDetails.aspx?id=" + id);
+                return;
+            }
+            if (e.CommandName == "edit")
+            {
+                Response.Redirect("EditProperty.aspx?id=" + id);
+                return;
+            }
+            if (e.CommandName == "delete")
+            {
+                Property property = SampleData.GetProperty(id);
+                if (property != null)
+                {
+                    SampleData.Properties.Remove(property);
+                    lblMessage.Text = "Property deleted.";
+                }
+                BindProperties();
+            }
+        }
+    }
+}

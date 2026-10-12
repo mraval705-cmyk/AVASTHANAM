@@ -1,0 +1,46 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Owner.Master.cs" Inherits="AVASTHANAM.Owner.OwnerMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> | Avasthanam Owner</title>
+    <link href="~/Content/Owner.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <aside class="owner-side">
+            <a class="owner-brand" href="../Owner/Dashboard.aspx">
+                <span>⌂</span>
+                <b>अवस्थानम्<small>AVASTHANAM</small></b>
+            </a>
+            <div class="owner-user">
+                <i><asp:Label ID="lblOwnerInitial" runat="server" Text="RP" /></i>
+                <div>
+                    <b><asp:Label ID="lblOwnerName" runat="server" Text="Rameshbhai Patel" /></b>
+                    <small>Property Owner</small>
+                </div>
+            </div>
+            <nav>
+                <a href="../Owner/Dashboard.aspx">▦ <span>Dashboard</span></a>
+                <a href="../Owner/Properties.aspx">⌂ <span>My Properties</span></a>
+                <a href="../Owner/AddProperty.aspx">＋ <span>Add Property</span></a>
+                <a href="../Owner/ManageRooms.aspx">▤ <span>Manage Rooms</span></a>
+                <a href="../Owner/BookingRequests.aspx">▣ <span>Booking Requests</span><em>2</em></a>
+                <a href="../Owner/Reviews.aspx">☆ <span>Reviews</span></a>
+                <a href="../Owner/Notifications.aspx">♢ <span>Notifications</span><em>3</em></a>
+                <a href="../Owner/Profile.aspx">○ <span>Profile</span></a>
+                <a href="../Owner/Settings.aspx">⚙ <span>Settings</span></a>
+            </nav>
+            <div class="owner-side-foot">
+                <a href="../Guest/Home.aspx">↗ View Public Site</a>
+                <a href="../Logout.aspx">⇥ Sign Out</a>
+            </div>
+        </aside>
+        <main class="owner-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </form>
+    <script src="../Scripts/AvasthanamDemo.js"></script>
+</body>
+</html>

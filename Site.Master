@@ -1,0 +1,112 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="AVASTHANAM.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> | Avasthanam</title>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+        <header class="site-header">
+            <a class="brand" runat="server" href="~/Guest/Home.aspx">
+                <span class="brand-mark">⌂</span>
+                <span>
+                    <strong>अवस्थानम्</strong>
+                    <small>Avasthanam</small>
+                </span>
+            </a>
+            <button class="menu-toggle" type="button" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
+            <nav class="main-nav">
+                <a runat="server" href="~/Guest/Home.aspx">Home</a>
+                <a runat="server" href="~/Guest/Explore.aspx">Explore</a>
+                <a runat="server" href="~/Guest/Compare.aspx">Compare</a>
+                <a runat="server" href="~/Guest/About.aspx">About</a>
+                <a runat="server" href="~/Guest/Contact.aspx">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <%-- Shown when nobody is signed in. --%>
+                <asp:PlaceHolder ID="phGuestActions" runat="server">
+                    <a class="btn btn-outline" runat="server" href="~/Guest/Login.aspx">Login</a>
+                    <a class="btn btn-primary" runat="server" href="~/Guest/Register.aspx">Register</a>
+                </asp:PlaceHolder>
+                <%-- Shown after a successful sign-in. --%>
+                <asp:PlaceHolder ID="phUserActions" runat="server" Visible="false">
+                    <asp:HyperLink ID="lnkMyArea" runat="server" CssClass="nav-user">My Area</asp:HyperLink>
+                    <a class="btn btn-outline" runat="server" href="~/Logout.aspx">Sign Out</a>
+                </asp:PlaceHolder>
+            </div>
+        </header>
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        <footer class="site-footer" id="contact">
+            <div class="footer-grid container-wide">
+                <div>
+                    <a class="brand footer-brand" runat="server" href="~/Guest/Home.aspx">
+                        <span class="brand-mark">⌂</span>
+                        <span>
+                            <strong>अवस्थानम्</strong>
+                            <small>Avasthanam</small>
+                        </span>
+                    </a>
+                    <p>एक स्थान, जहाँ अपनापन मिले<br /><b>A Place to Belong</b></p>
+                    <p>Verified, trustworthy accommodation for students and young professionals.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <a runat="server" href="~/Guest/Explore.aspx">Search Accommodation</a>
+                    <a runat="server" href="~/Guest/Compare.aspx">Compare Properties</a>
+                    <a runat="server" href="~/Guest/About.aspx">About Us</a>
+                    <a runat="server" href="~/Guest/Contact.aspx">Contact Us</a>
+                </div>
+                <div>
+                    <h4>For Owners</h4>
+                    <a runat="server" href="~/Guest/Register.aspx?role=Owner">List Your Property</a>
+                    <a runat="server" href="~/Guest/Login.aspx?role=Owner">Owner Login</a>
+                    <a runat="server" href="~/Owner/BookingRequests.aspx">Manage Bookings</a>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <a runat="server" href="~/Guest/About.aspx">Privacy Policy</a>
+                    <a runat="server" href="~/Guest/About.aspx">Terms &amp; Conditions</a>
+                </div>
+            </div>
+            <div class="footer-bottom container-wide">
+                <span>© <%: DateTime.Now.Year %> Avasthanam. All rights reserved.</span>
+                <span>Made with care for students across India 🇮🇳</span>
+            </div>
+        </footer>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+    <script>
+        document.querySelectorAll('.faq-question').forEach(function (b) {
+            b.addEventListener('click', function () {
+                b.parentElement.classList.toggle('open');
+            });
+        });
+        // Mark the current Guest page in the shared nav (one consistent header for all pages).
+        (function () {
+            var here = location.pathname.replace(/\.aspx$/i, '').replace(/\/$/, '').toLowerCase();
+            document.querySelectorAll('.main-nav a').forEach(function (a) {
+                var href = (a.getAttribute('href') || '').split('?')[0].replace(/\.aspx$/i, '').replace(/\/$/, '').toLowerCase();
+                if (href && here && (here === href || here.endsWith(href))) a.classList.add('active');
+            });
+        })();
+    </script>
+    <script src="../Scripts/AvasthanamDemo.js"></script>
+</body>
+</html>

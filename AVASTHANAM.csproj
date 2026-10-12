@@ -1,0 +1,787 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8F6CE5D4-983C-4741-ADE1-426832CA6D16}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AVASTHANAM</RootNamespace>
+    <AssemblyName>AVASTHANAM</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44375</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.MSAjax">
+      <HintPath>packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.WebForms">
+      <HintPath>packages\Microsoft.AspNet.ScriptManager.WebForms.5.0.0\lib\net45\Microsoft.ScriptManager.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Web.Optimization.WebForms">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.WebForms.1.1.3\lib\net45\Microsoft.AspNet.Web.Optimization.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls">
+      <HintPath>packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="About.aspx" />
+    <Content Include="App_Data\Database1.mdf" />
+    <Content Include="App_Data\Database1_log.ldf">
+      <DependentUpon>Database1.mdf</DependentUpon>
+    </Content>
+    <Content Include="Contact.aspx" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\Figma.css" />
+    <Content Include="Content\Explore.css" />
+    <Content Include="Content\GuestPages.css" />
+    <Content Include="Content\Auth.css" />
+    <Content Include="Content\Student.css" />
+    <Content Include="Content\Owner.css" />
+    <Content Include="Content\Admin.css" />
+    <Content Include="Images\**\*.jpg" />
+    <Content Include="Images\**\*.jpeg" />
+    <Content Include="Images\**\*.png" />
+    <Content Include="Default.aspx" />
+    <Content Include="Logout.aspx" />
+    <Content Include="EDITING_GUIDE.md" />
+    <Content Include="Guest\Home.aspx" />
+    <Content Include="Guest\Explore.aspx" />
+    <Content Include="Guest\Compare.aspx" />
+    <Content Include="Guest\Contact.aspx" />
+    <Content Include="Guest\About.aspx" />
+    <Content Include="Guest\PropertyDetails.aspx" />
+    <Content Include="Guest\Login.aspx" />
+    <Content Include="Guest\Register.aspx" />
+    <Content Include="Guest\ForgotPassword.aspx" />
+    <Content Include="Guest\AdvancedConcepts.aspx" />
+    <Content Include="Student.Master" />
+    <Content Include="Student\Home.aspx" />
+    <Content Include="Student\Explore.aspx" />
+    <Content Include="Student\PropertyDetails.aspx" />
+    <Content Include="Student\Compare.aspx" />
+    <Content Include="Student\About.aspx" />
+    <Content Include="Student\Contact.aspx" />
+    <Content Include="Student\SavedPlaces.aspx" />
+    <Content Include="Student\Requests.aspx" />
+    <Content Include="Student\BookingHistory.aspx" />
+    <Content Include="Student\BookingDetails.aspx" />
+    <Content Include="Student\Profile.aspx" />
+    <Content Include="Student\Reviews.aspx" />
+    <Content Include="Student\WriteReview.aspx" />
+    <Content Include="Student\Notifications.aspx" />
+    <Content Include="Student\Settings.aspx" />
+    <Content Include="Owner.Master" />
+    <Content Include="Owner\Dashboard.aspx" />
+    <Content Include="Owner\Properties.aspx" />
+    <Content Include="Owner\PropertyDetails.aspx" />
+    <Content Include="Owner\AddProperty.aspx" />
+    <Content Include="Owner\EditProperty.aspx" />
+    <Content Include="Owner\ManageRooms.aspx" />
+    <Content Include="Owner\AddRoom.aspx" />
+    <Content Include="Owner\EditRoom.aspx" />
+    <Content Include="Owner\BookingRequests.aspx" />
+    <Content Include="Owner\BookingRequestDetails.aspx" />
+    <Content Include="Owner\Reviews.aspx" />
+    <Content Include="Owner\ReviewDetails.aspx" />
+    <Content Include="Owner\Notifications.aspx" />
+    <Content Include="Owner\Profile.aspx" />
+    <Content Include="Owner\Settings.aspx" />
+    <Content Include="Admin.Master" />
+    <Content Include="Auth.Master" />
+    <Content Include="Admin\Login.aspx" />
+    <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\Students.aspx" />
+    <Content Include="Admin\StudentDetails.aspx" />
+    <Content Include="Admin\Owners.aspx" />
+    <Content Include="Admin\OwnerDetails.aspx" />
+    <Content Include="Admin\Properties.aspx" />
+    <Content Include="Admin\PropertyDetails.aspx" />
+    <Content Include="Admin\Bookings.aspx" />
+    <Content Include="Admin\BookingDetails.aspx" />
+    <Content Include="Admin\Reviews.aspx" />
+    <Content Include="Admin\ReviewDetails.aspx" />
+    <Content Include="Admin\Reports.aspx" />
+    <Content Include="Admin\Settings.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\AvasthanamDemo.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\WebForms\DetailsView.js" />
+    <Content Include="Scripts\WebForms\Focus.js" />
+    <Content Include="Scripts\WebForms\GridView.js" />
+    <Content Include="Scripts\WebForms\Menu.js" />
+    <Content Include="Scripts\WebForms\MenuStandards.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjax.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxApplicationServices.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxComponentModel.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxCore.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxGlobalization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxHistory.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxNetwork.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxSerialization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxTimer.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebForms.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebServices.js" />
+    <Content Include="Scripts\WebForms\SmartNav.js" />
+    <Content Include="Scripts\WebForms\TreeView.js" />
+    <Content Include="Scripts\WebForms\WebForms.js" />
+    <Content Include="Scripts\WebForms\WebParts.js" />
+    <Content Include="Scripts\WebForms\WebUIValidation.js" />
+    <Content Include="Site.Master" />
+    <Content Include="ViewSwitcher.ascx" />
+    <Content Include="Web.config" />
+    <Content Include="Bundle.config" />
+    <Content Include="Site.Mobile.Master" />
+  </ItemGroup>
+    <ItemGroup>
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.Master.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin.Master.designer.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Auth.Master.cs">
+      <DependentUpon>Auth.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auth.Master.designer.cs">
+      <DependentUpon>Auth.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\BookingDetails.aspx.cs">
+      <DependentUpon>Admin\BookingDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\BookingDetails.aspx.designer.cs">
+      <DependentUpon>Admin\BookingDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Bookings.aspx.cs">
+      <DependentUpon>Admin\Bookings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Bookings.aspx.designer.cs">
+      <DependentUpon>Admin\Bookings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.cs">
+      <DependentUpon>Admin\Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.designer.cs">
+      <DependentUpon>Admin\Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Login.aspx.cs">
+      <DependentUpon>Admin\Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Login.aspx.designer.cs">
+      <DependentUpon>Admin\Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\OwnerDetails.aspx.cs">
+      <DependentUpon>Admin\OwnerDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\OwnerDetails.aspx.designer.cs">
+      <DependentUpon>Admin\OwnerDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Owners.aspx.cs">
+      <DependentUpon>Admin\Owners.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Owners.aspx.designer.cs">
+      <DependentUpon>Admin\Owners.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Properties.aspx.cs">
+      <DependentUpon>Admin\Properties.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Properties.aspx.designer.cs">
+      <DependentUpon>Admin\Properties.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\PropertyDetails.aspx.cs">
+      <DependentUpon>Admin\PropertyDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\PropertyDetails.aspx.designer.cs">
+      <DependentUpon>Admin\PropertyDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Reports.aspx.cs">
+      <DependentUpon>Admin\Reports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Reports.aspx.designer.cs">
+      <DependentUpon>Admin\Reports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ReviewDetails.aspx.cs">
+      <DependentUpon>Admin\ReviewDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ReviewDetails.aspx.designer.cs">
+      <DependentUpon>Admin\ReviewDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Reviews.aspx.cs">
+      <DependentUpon>Admin\Reviews.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Reviews.aspx.designer.cs">
+      <DependentUpon>Admin\Reviews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Settings.aspx.cs">
+      <DependentUpon>Admin\Settings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Settings.aspx.designer.cs">
+      <DependentUpon>Admin\Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\StudentDetails.aspx.cs">
+      <DependentUpon>Admin\StudentDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\StudentDetails.aspx.designer.cs">
+      <DependentUpon>Admin\StudentDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Students.aspx.cs">
+      <DependentUpon>Admin\Students.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Students.aspx.designer.cs">
+      <DependentUpon>Admin\Students.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Contact.aspx.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Contact.aspx.designer.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Logout.aspx.designer.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\About.aspx.cs">
+      <DependentUpon>Guest\About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\About.aspx.designer.cs">
+      <DependentUpon>Guest\About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\AdvancedConcepts.aspx.cs">
+      <DependentUpon>Guest\AdvancedConcepts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\AdvancedConcepts.aspx.designer.cs">
+      <DependentUpon>Guest\AdvancedConcepts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\Compare.aspx.cs">
+      <DependentUpon>Guest\Compare.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\Compare.aspx.designer.cs">
+      <DependentUpon>Guest\Compare.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\Contact.aspx.cs">
+      <DependentUpon>Guest\Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\Contact.aspx.designer.cs">
+      <DependentUpon>Guest\Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\Explore.aspx.cs">
+      <DependentUpon>Guest\Explore.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\Explore.aspx.designer.cs">
+      <DependentUpon>Guest\Explore.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\ForgotPassword.aspx.cs">
+      <DependentUpon>Guest\ForgotPassword.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\ForgotPassword.aspx.designer.cs">
+      <DependentUpon>Guest\ForgotPassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\Home.aspx.cs">
+      <DependentUpon>Guest\Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\Home.aspx.designer.cs">
+      <DependentUpon>Guest\Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\Login.aspx.cs">
+      <DependentUpon>Guest\Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\Login.aspx.designer.cs">
+      <DependentUpon>Guest\Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\PropertyDetails.aspx.cs">
+      <DependentUpon>Guest\PropertyDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\PropertyDetails.aspx.designer.cs">
+      <DependentUpon>Guest\PropertyDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Guest\Register.aspx.cs">
+      <DependentUpon>Guest\Register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Guest\Register.aspx.designer.cs">
+      <DependentUpon>Guest\Register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Booking.cs" />
+    <Compile Include="Models\Delegates.cs" />
+    <Compile Include="Models\NavItem.cs" />
+    <Compile Include="Models\NotificationItem.cs" />
+    <Compile Include="Models\Property.cs" />
+    <Compile Include="Models\PropertyCollection.cs" />
+    <Compile Include="Models\Review.cs" />
+    <Compile Include="Models\Room.cs" />
+    <Compile Include="Models\SampleData.cs" />
+    <Compile Include="Models\UserAccount.cs" />
+    <Compile Include="Owner.Master.cs">
+      <DependentUpon>Owner.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner.Master.designer.cs">
+      <DependentUpon>Owner.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\AddProperty.aspx.cs">
+      <DependentUpon>Owner\AddProperty.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\AddProperty.aspx.designer.cs">
+      <DependentUpon>Owner\AddProperty.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\AddRoom.aspx.cs">
+      <DependentUpon>Owner\AddRoom.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\AddRoom.aspx.designer.cs">
+      <DependentUpon>Owner\AddRoom.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\BookingRequestDetails.aspx.cs">
+      <DependentUpon>Owner\BookingRequestDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\BookingRequestDetails.aspx.designer.cs">
+      <DependentUpon>Owner\BookingRequestDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\BookingRequests.aspx.cs">
+      <DependentUpon>Owner\BookingRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\BookingRequests.aspx.designer.cs">
+      <DependentUpon>Owner\BookingRequests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\Dashboard.aspx.cs">
+      <DependentUpon>Owner\Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\Dashboard.aspx.designer.cs">
+      <DependentUpon>Owner\Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\EditProperty.aspx.cs">
+      <DependentUpon>Owner\EditProperty.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\EditProperty.aspx.designer.cs">
+      <DependentUpon>Owner\EditProperty.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\EditRoom.aspx.cs">
+      <DependentUpon>Owner\EditRoom.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\EditRoom.aspx.designer.cs">
+      <DependentUpon>Owner\EditRoom.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\ManageRooms.aspx.cs">
+      <DependentUpon>Owner\ManageRooms.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\ManageRooms.aspx.designer.cs">
+      <DependentUpon>Owner\ManageRooms.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\Notifications.aspx.cs">
+      <DependentUpon>Owner\Notifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\Notifications.aspx.designer.cs">
+      <DependentUpon>Owner\Notifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\Profile.aspx.cs">
+      <DependentUpon>Owner\Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\Profile.aspx.designer.cs">
+      <DependentUpon>Owner\Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\Properties.aspx.cs">
+      <DependentUpon>Owner\Properties.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\Properties.aspx.designer.cs">
+      <DependentUpon>Owner\Properties.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\PropertyDetails.aspx.cs">
+      <DependentUpon>Owner\PropertyDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\PropertyDetails.aspx.designer.cs">
+      <DependentUpon>Owner\PropertyDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\ReviewDetails.aspx.cs">
+      <DependentUpon>Owner\ReviewDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\ReviewDetails.aspx.designer.cs">
+      <DependentUpon>Owner\ReviewDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\Reviews.aspx.cs">
+      <DependentUpon>Owner\Reviews.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\Reviews.aspx.designer.cs">
+      <DependentUpon>Owner\Reviews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner\Settings.aspx.cs">
+      <DependentUpon>Owner\Settings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner\Settings.aspx.designer.cs">
+      <DependentUpon>Owner\Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.designer.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Student.Master.cs">
+      <DependentUpon>Student.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student.Master.designer.cs">
+      <DependentUpon>Student.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Student\About.aspx.cs">
+      <DependentUpon>Student\About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\About.aspx.designer.cs">
+      <DependentUpon>Student\About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\BookingDetails.aspx.cs">
+      <DependentUpon>Student\BookingDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\BookingDetails.aspx.designer.cs">
+      <DependentUpon>Student\BookingDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\BookingHistory.aspx.cs">
+      <DependentUpon>Student\BookingHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\BookingHistory.aspx.designer.cs">
+      <DependentUpon>Student\BookingHistory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Compare.aspx.cs">
+      <DependentUpon>Student\Compare.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Compare.aspx.designer.cs">
+      <DependentUpon>Student\Compare.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Contact.aspx.cs">
+      <DependentUpon>Student\Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Contact.aspx.designer.cs">
+      <DependentUpon>Student\Contact.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Explore.aspx.cs">
+      <DependentUpon>Student\Explore.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Explore.aspx.designer.cs">
+      <DependentUpon>Student\Explore.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Home.aspx.cs">
+      <DependentUpon>Student\Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Home.aspx.designer.cs">
+      <DependentUpon>Student\Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Notifications.aspx.cs">
+      <DependentUpon>Student\Notifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Notifications.aspx.designer.cs">
+      <DependentUpon>Student\Notifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Profile.aspx.cs">
+      <DependentUpon>Student\Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Profile.aspx.designer.cs">
+      <DependentUpon>Student\Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\PropertyDetails.aspx.cs">
+      <DependentUpon>Student\PropertyDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\PropertyDetails.aspx.designer.cs">
+      <DependentUpon>Student\PropertyDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Requests.aspx.cs">
+      <DependentUpon>Student\Requests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Requests.aspx.designer.cs">
+      <DependentUpon>Student\Requests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Reviews.aspx.cs">
+      <DependentUpon>Student\Reviews.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Reviews.aspx.designer.cs">
+      <DependentUpon>Student\Reviews.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\SavedPlaces.aspx.cs">
+      <DependentUpon>Student\SavedPlaces.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\SavedPlaces.aspx.designer.cs">
+      <DependentUpon>Student\SavedPlaces.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Settings.aspx.cs">
+      <DependentUpon>Student\Settings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Settings.aspx.designer.cs">
+      <DependentUpon>Student\Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\WriteReview.aspx.cs">
+      <DependentUpon>Student\WriteReview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\WriteReview.aspx.designer.cs">
+      <DependentUpon>Student\WriteReview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ViewSwitcher.ascx.designer.cs">
+      <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>52777</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44375/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+</Project>
+
+
+
+

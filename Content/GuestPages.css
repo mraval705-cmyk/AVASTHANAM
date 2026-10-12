@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff8f2; color: #3d2a22; font-family: 'Poppins', sans-serif; }
+a { text-decoration: none; color: inherit; }
+
+.guest-page { width: min(1200px, calc(100% - 32px)); margin: 45px auto 100px; min-height: 620px; }
+.guest-page.narrow { width: min(900px, calc(100% - 32px)); }
+
+.guest-hero {
+    padding: 65px;
+    border-radius: 18px;
+    background: #eadbc8;
+    margin-bottom: 32px;
+    text-align: center;
+}
+.guest-hero span { color: #8b4a47; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.guest-hero h1 { font: 400 42px 'Lora', serif; margin: 12px 0; }
+.guest-hero p { color: #6b4c40; margin: 0 0 20px; }
+
+.guest-section { margin-bottom: 32px; }
+.guest-section h2 { font: 400 24px 'Lora', serif; margin: 0 0 16px; }
+
+.guest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.guest-card {
+    background: #fefbf7;
+    border: 1px solid #e8daca;
+    border-radius: 12px;
+    padding: 20px;
+}
+.guest-card h3 { font: 600 16px 'Poppins', sans-serif; margin: 0 0 8px; }
+.guest-card p { color: #9a7b6e; font-size: 13px; margin: 0 0 12px; }
+.guest-card .price { color: #8b4a47; font-weight: 600; font-size: 18px; }
+
+.guest-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    font-family: 'Poppins', sans-serif;
+}
+.guest-btn.primary { background: #8b4a47; color: #fff; }
+.guest-btn.outline { border: 1px solid #8b4a47; color: #8b4a47; background: transparent; }
+
+.guest-empty { text-align: center; padding: 60px 20px; }
+.guest-empty h2 { font: 400 24px 'Lora', serif; margin-bottom: 8px; }
+.guest-empty p { color: #9a7b6e; margin-bottom: 24px; }
+
+@media (max-width: 768px) {
+    .guest-grid { grid-template-columns: 1fr; }
+    .guest-hero { padding: 32px; }
+    .guest-hero h1 { font-size: 28px; }
+}

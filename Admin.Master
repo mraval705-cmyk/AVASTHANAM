@@ -1,0 +1,46 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="AVASTHANAM.Admin.AdminMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> | Avasthanam Admin</title>
+    <link href="~/Content/Admin.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <aside class="a-side">
+            <a class="a-brand" href="../Admin/Dashboard.aspx">
+                <i>⌂</i>
+                <b>Avasthanam<small>Admin Panel</small></b>
+            </a>
+            <div class="a-user">
+                <i>A</i>
+                <div>
+                    <b><asp:Label ID="lblAdminName" runat="server" Text="Admin User" /></b>
+                    <small>Administrator</small>
+                </div>
+            </div>
+            <div class="a-counts">
+                <span><b>1247</b>Properties</span>
+                <span><b>18</b>Pending</span>
+            </div>
+            <nav>
+                <a href="../Admin/Dashboard.aspx">▦ Dashboard</a>
+                <a href="../Admin/Students.aspx">♙ Students</a>
+                <a href="../Admin/Owners.aspx">♙ Owners</a>
+                <a href="../Admin/Properties.aspx">⌂ Properties</a>
+                <a href="../Admin/Bookings.aspx">▣ Bookings</a>
+                <a href="../Admin/Reviews.aspx">☆ Reviews</a>
+                <a href="../Admin/Reports.aspx">▤ Reports</a>
+                <a href="../Admin/Settings.aspx">⚙ Settings</a>
+            </nav>
+            <a class="a-signout" href="../Logout.aspx">⇥ Sign Out</a>
+        </aside>
+        <main class="a-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </form>
+    <script src="../Scripts/AvasthanamDemo.js"></script>
+</body>
+</html>
