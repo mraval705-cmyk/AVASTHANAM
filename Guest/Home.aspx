@@ -30,7 +30,7 @@
         .hero-overlay {
             display: block; position: absolute; inset: 0; width: auto; height: auto;
             border-radius: 0; border: 0;
-            background: linear-gradient(90deg, #fff8f2 0%, rgba(255,248,242,.9) 50%, rgba(255,248,242,.4) 100%);
+            background: url('../Images/hero-bg.png') right top / auto 100% no-repeat;
         }
         .hero-overlay::after {
             content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 86px;
@@ -55,7 +55,13 @@
         .hero-actions .btn {
             height: 56px; padding: 14px 28px; font-size: 16px; font-weight: 600; border-radius: 12px;
         }
-        .hero-actions .btn-primary { box-shadow: 0 10px 15px rgba(139,74,71,.2); }
+        .hero-actions .btn-primary {
+            background: #8b4a47 !important; color: #ffffff !important; border: 1px solid #8b4a47 !important;
+            box-shadow: 0 10px 15px rgba(139,74,71,.2);
+        }
+        .hero-actions .btn-light {
+            background: transparent !important; color: #8b4a47 !important; border: 2px solid #8b4a47 !important;
+        }
 
         /* Search — 1024 wide, overlaps hero by 32px */
         .search-card {
@@ -77,6 +83,8 @@
         .search-button {
             display: block; width: auto; min-width: 295px; height: 48px; margin: 16px auto 0;
             padding: 12px 48px; border-radius: 12px; font-size: 16px; font-weight: 600;
+            background: #8b4a47 !important; color: #ffffff !important; border: 1px solid #8b4a47 !important;
+            cursor: pointer;
         }
         .search-card .msg { display: block; margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--home-muted); }
         .search-card .msg:empty { display: none; }
@@ -159,14 +167,16 @@
         .type-badge {
             display: inline-block; margin-top: 16px; background: #eadbc8; color: #6b4c40;
             font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+            align-self: flex-start; width: fit-content;
         }
-        .card-actions { gap: 8px; margin-top: 16px; }
+        .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
         .card-actions .btn {
-            height: 34px; padding: 8px 12px; font-size: 12px; font-weight: 500; border-radius: 8px;
-            flex: 1; white-space: nowrap;
+            height: 36px; padding: 8px 12px; font-size: 12px; font-weight: 500; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center;
+            white-space: nowrap;
         }
-        .compare-button { background: transparent; color: #6b4c40; border: 1px solid var(--home-border); font-weight: 500; }
-        .card-actions .btn-primary { font-weight: 600; }
+        .compare-button { background: #ffffff !important; color: #6b4c40 !important; border: 1px solid var(--home-border) !important; font-weight: 500; }
+        .card-actions .btn-primary { background: #8b4a47 !important; color: #ffffff !important; border: 1px solid #8b4a47 !important; font-weight: 600; }
 
         /* Popular cities — full-width beige, 192×174 cards, 112px thumbs */
         .cities-section {
@@ -198,7 +208,12 @@
         }
         .location-inner h2 { font: 400 30px/36px 'Lora', serif; margin: 0 0 16px; }
         .location-inner p { font-size: 16px; line-height: 26px; color: #6b4c40; margin: 0 0 16px; max-width: 592px; }
-        .location-inner .btn { height: 48px; padding: 12px 24px; border-radius: 12px; font-size: 16px; font-weight: 600; }
+        .location-inner .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            height: 48px; padding: 12px 24px; border-radius: 12px; font-size: 16px; font-weight: 600;
+            background: #8b4a47 !important; color: #ffffff !important; border: 1px solid #8b4a47 !important;
+            text-decoration: none;
+        }
         .mini-list { gap: 12px; }
         .mini-list article {
             padding: 17px; border-radius: 12px; background: #fefbf7; border: 1px solid var(--home-border);

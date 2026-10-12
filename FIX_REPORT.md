@@ -635,3 +635,64 @@ Measured: page 3363 → **3575** (frame 3985). Remaining −410px is frame white
 - Frame-only marketing statistics and the sample owner reply are deliberately **not** fabricated; the UI renders live data instead.
 - §14.6's About/Contact/PropertyDetails “remaining mismatches” paragraphs are superseded by §15 (the sections were implemented; only frame whitespace is left).
 
+---
+
+## 16. Phase 1 — Guest visual verification & refinement checkpoint
+
+**Method.** Direct visual inspection was enabled using headless Chrome screenshots (1558px desktop) and local multimodal comparison against the 76 exported Figma frames in `Downloads\avasthanam_extracted\`.
+
+### 16.1 Completed in this pass
+1. **Shared Header & Branding (`Site.Master`, `Content/Site.css`, `Content/Figma.css`):**
+   - Extracted transparent 38×38 Figma logo icon to `Images/logo-icon.png` (terracotta square with white arch + gold doorway).
+   - Brand text aligned: Devanagari `अवस्थानम्` + uppercase `AVASTHANAM`.
+   - Shared 66px header with active nav capsule, ghost Login button, and solid terracotta Register button (`#8b4a47`).
+   - Shared dark 4-column footer (`EXPLORE`, `FOR OWNERS`, `LEGAL`) with Hindi/English tagline, gold star divider `✻`, and India flag footer credit.
+   - **Resolved global `.btn` cascade bug**: `Figma.css` line 462 previously overwrote `.btn-primary` with cream background; updated to preserve terracotta buttons across all pages.
+   - Cleaned duplicate contradictory footer CSS in `Figma.css`.
+
+2. **Guest Home (`Guest/Home.aspx`):**
+   - Extracted Figma hero photograph to `Images/hero-bg.png` (warm interior room with hanging plant and gentle cream fade).
+   - Solid terracotta "Find Your Stay" button + outline "Explore Properties" button.
+   - Overlapping 1024px search accommodation card with solid terracotta search submit button.
+   - 4-item Trust & Benefits grid (`Verified Properties`, `Transparent Pricing`, `Easy Comparison`, `Student Friendly`).
+   - Featured Hostels (2 cards) and Featured PGs (3 cards) with 3-column layout.
+   - Property cards: verified badge rendered conditionally (`IsVerified == true`), circular 34px white wishlist button top-right, gender badges (`Male`, `Female`, `Co-ed`), tags, beige type badge, and 2 action buttons (`[ Compare ]` white outline, `[ View Details ]` solid terracotta).
+   - Popular Cities full-bleed beige band with 6 city thumbnails.
+   - Location-Smart 2-column section with solid terracotta button.
+   - Why Avasthanam dark full-bleed band (`#3d2a22`) with raised cards.
+   - Student Testimonials 4-card grid and FAQ accordion.
+
+3. **Explore (`Guest/Explore.aspx`, `Content/Explore.css`):**
+   - Filter panel: City, Property Type, horizontal gender pills (`[ All ] [ Male ] [ Female ] [ Co-ed ]`), Min/Max rent, Amenities checkboxes, and Verified Only checkbox. Text-link "Clear All".
+   - Property grid: 3-column layout, local photos (`r1.jpg`–`r6.jpg`), top-right circular white heart button, gender badges styled per Figma, verified badge rendered conditionally.
+
+4. **About (`Guest/About.aspx`):**
+   - Dark hero band with gold subtitle ("who needs to belong.").
+   - Timeline cards (2023, 2024, 2025).
+   - "The problems we solve" on beige background with 6 problem cards.
+   - "How Avasthanam works" 5-step numbered cards.
+   - "Our core values" dark band with 4 values cards.
+   - Live aggregate statistics from `SampleData` (5 Verified, 6 Students, 4 Cities, 4.5 Rating).
+   - Closing CTA band ("Ready to find your place?").
+
+5. **Contact (`Guest/Contact.aspx`):**
+   - 2-column layout matching Figma: Left 5-field contact form card + Right 4 contact info cards (Email, Call, Support Hours, Office).
+   - Form validation preserved (RequiredFieldValidators and RegularExpressionValidator).
+
+6. **Property Details (`Guest/PropertyDetails.aspx`):**
+   - Header with Back link, title, star rating, address, and actions (Save, Compare, Request).
+   - Photo gallery (large hero photo + 4 grid thumbnails).
+   - Property summary grid, About text, Available Rooms cards, Facilities list, Food & Meals, House Rules, Nearby Colleges, Nearby Essentials, and Student Reviews with star breakdown.
+
+### 16.2 Remaining Guest observations / polish items
+- **Compare (`Guest/Compare.aspx`):** Empty state currently shows top headers; in Figma `Guestuser Compare 1.png`, it is a clean standalone hero without the search controls. In populated state (`Guestuser compare 2.png`), the design uses a side-by-side matrix (properties as columns, attributes as rows) with green lowest-rent and gold highest-rating highlights, supporting up to 4 properties.
+- **Contact:** Form submit button can be full-width (100%) to match `Guestuser Contact.png`.
+- **About:** Live stats render as plain numbers; in `Guestuser about.png` they sit inside white bordered cards.
+- **PropertyDetails:** Top action button "Send Request" styling and gallery thumbnail row underneath.
+- **Splash:** `Default.aspx` redirects to `Guest/Home.aspx` rather than rendering `splash.png`.
+
+### 16.3 Build & Runtime Status
+- **Build:** `MSBuild AVASTHANAM.csproj /p:Configuration=Debug` → **0 errors, 0 warnings**.
+- **Runtime:** IIS Express running on port 55555. Every Guest page returns HTTP 200.
+
+

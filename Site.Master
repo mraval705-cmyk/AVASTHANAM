@@ -23,10 +23,10 @@
         </asp:ScriptManager>
         <header class="site-header">
             <a class="brand" runat="server" href="~/Guest/Home.aspx">
-                <span class="brand-mark">⌂</span>
+                <img src="~/Images/logo-icon.png" runat="server" alt="Avasthanam" class="brand-mark-img" width="38" height="38" />
                 <span>
                     <strong>अवस्थानम्</strong>
-                    <small>Avasthanam</small>
+                    <small>AVASTHANAM</small>
                 </span>
             </a>
             <button class="menu-toggle" type="button" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
@@ -40,13 +40,13 @@
             <div class="nav-actions">
                 <%-- Shown when nobody is signed in. --%>
                 <asp:PlaceHolder ID="phGuestActions" runat="server">
-                    <a class="btn btn-outline" runat="server" href="~/Guest/Login.aspx">Login</a>
+                    <a class="btn btn-ghost" runat="server" href="~/Guest/Login.aspx">Login</a>
                     <a class="btn btn-primary" runat="server" href="~/Guest/Register.aspx">Register</a>
                 </asp:PlaceHolder>
                 <%-- Shown after a successful sign-in. --%>
                 <asp:PlaceHolder ID="phUserActions" runat="server" Visible="false">
                     <asp:HyperLink ID="lnkMyArea" runat="server" CssClass="nav-user">My Area</asp:HyperLink>
-                    <a class="btn btn-outline" runat="server" href="~/Logout.aspx">Sign Out</a>
+                    <a class="btn btn-ghost" runat="server" href="~/Logout.aspx">Sign Out</a>
                 </asp:PlaceHolder>
             </div>
         </header>
@@ -55,33 +55,36 @@
             <div class="footer-grid container-wide">
                 <div>
                     <a class="brand footer-brand" runat="server" href="~/Guest/Home.aspx">
-                        <span class="brand-mark">⌂</span>
+                        <img src="~/Images/logo-icon.png" runat="server" alt="Avasthanam" class="brand-mark-img" width="38" height="38" />
                         <span>
                             <strong>अवस्थानम्</strong>
-                            <small>Avasthanam</small>
+                            <small>AVASTHANAM</small>
                         </span>
                     </a>
-                    <p>एक स्थान, जहाँ अपनापन मिले<br /><b>A Place to Belong</b></p>
-                    <p>Verified, trustworthy accommodation for students and young professionals.</p>
+                    <p class="footer-tagline">एक स्थान, जहाँ अपनापन मिले<br /><em>A Place to Belong</em></p>
+                    <p class="footer-desc">Verified, trustworthy accommodation for students and working professionals across India.</p>
                 </div>
                 <div>
-                    <h4>Explore</h4>
+                    <h4>EXPLORE</h4>
                     <a runat="server" href="~/Guest/Explore.aspx">Search Accommodation</a>
                     <a runat="server" href="~/Guest/Compare.aspx">Compare Properties</a>
                     <a runat="server" href="~/Guest/About.aspx">About Us</a>
                     <a runat="server" href="~/Guest/Contact.aspx">Contact Us</a>
                 </div>
                 <div>
-                    <h4>For Owners</h4>
+                    <h4>FOR OWNERS</h4>
                     <a runat="server" href="~/Guest/Register.aspx?role=Owner">List Your Property</a>
                     <a runat="server" href="~/Guest/Login.aspx?role=Owner">Owner Login</a>
                     <a runat="server" href="~/Owner/BookingRequests.aspx">Manage Bookings</a>
                 </div>
                 <div>
-                    <h4>Legal</h4>
+                    <h4>LEGAL</h4>
                     <a runat="server" href="~/Guest/About.aspx">Privacy Policy</a>
                     <a runat="server" href="~/Guest/About.aspx">Terms &amp; Conditions</a>
                 </div>
+            </div>
+            <div class="footer-divider container-wide">
+                <span class="footer-divider-icon">✻</span>
             </div>
             <div class="footer-bottom container-wide">
                 <span>© <%: DateTime.Now.Year %> Avasthanam. All rights reserved.</span>

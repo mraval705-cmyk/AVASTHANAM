@@ -29,7 +29,7 @@ body {
 }
 
 .site-header {
-    height: 64px;
+    height: 66px;
     background: #fff8f2;
     border-color: #eadbc8;
 }
@@ -304,28 +304,7 @@ body {
     margin: 0;
 }
 
-.site-footer { background: #3d2a22; color: #fff; padding: 56px 0 24px; }
-.footer-grid {
-    display: grid;
-    grid-template-columns: 278px 1fr 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 32px;
-}
-.footer-grid h4 {
-    font: 600 14px 'Poppins', sans-serif;
-    margin: 0 0 16px;
-    color: #fff;
-}
-.footer-grid a { display: block; color: #d4c4a8; font-size: 14px; margin-bottom: 8px; }
-.footer-grid p { font-size: 14px; line-height: 23px; color: #d4c4a8; }
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    color: #9a7b6e;
-    font-size: 12px;
-}
+/* Footer styles live authoritatively in Site.css */
 
 /* Dashboard Layout */
 .dashboard-layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
@@ -490,7 +469,8 @@ body {
     font-family: 'Poppins', sans-serif;
     font-size: 14px;
 }
-.btn.primary { background: #8b4a47; color: #fff; border-color: #8b4a47; }
+.btn.primary, .btn-primary, .btn.btn-primary { background: #8b4a47; color: #fff; border-color: #8b4a47; }
+.btn.primary:hover, .btn-primary:hover, .btn.btn-primary:hover { background: #7c413e; color: #fff; }
 .btn.danger { background: #f8d7da; color: #721c24; border-color: #f8d7da; }
 .btn.small { padding: 6px 12px; font-size: 12px; }
 

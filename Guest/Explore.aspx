@@ -74,8 +74,8 @@
                         <ItemTemplate>
                             <article class="result-card">
                                 <div class='result-image <%# Eval("ImageClass") %>'>
-                                    <b>★ Verified</b>
-                                    <em><%# Eval("Gender") %></em>
+                                    <%# (bool)Eval("IsVerified") ? "<b>★ Verified</b>" : "" %>
+                                    <em class='gender-<%# Eval("Gender") != null ? Eval("Gender").ToString().ToLower().Replace("-", "") : "" %>'><%# Eval("Gender") %></em>
                                     <a class="wish" href='PropertyDetails.aspx?id=<%# Eval("Id") %>' title="Save this property">♡</a>
                                 </div>
                                 <div class="result-info">
