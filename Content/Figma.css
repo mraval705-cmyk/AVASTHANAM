@@ -550,14 +550,19 @@ body {
    and popular-city image tiles.
    ============================================================ */
 
-/* Hero is a solid cream band in the frames - there is no photo. */
+/* Hero section with warm daylight photograph and balanced height */
 .hero {
-    min-height: 800px;
-    background-color: #fef7f1;
-    background-image: none;
+    min-height: 500px;
+    background: linear-gradient(to right, rgba(254, 247, 241, 0.95) 45%, rgba(254, 247, 241, 0.5) 100%), url('../Images/hero-bg.png') right center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 48px 0;
 }
-.hero-overlay { display: none; }
-.hero-content { padding-top: 250px; }
+.hero-overlay { display: block; }
+.hero-content {
+    max-width: 640px;
+    padding-top: 0;
+}
 
 /* Section headings are centred in the frames. */
 .section-title { text-align: center; }
@@ -635,4 +640,1210 @@ body {
     .form-grid { grid-template-columns: 1fr; }
     .summary-grid { grid-template-columns: 1fr 1fr; }
     .room-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Compare Page (Figma Guestuser Compare 1 & 2)
+   ============================================================ */
+.compare-page-container {
+    max-width: 1200px;
+    margin: 40px auto 60px;
+    padding: 0 24px;
+}
+
+.compare-empty-wrap {
+    text-align: center;
+    padding: 90px 20px 100px;
+    background: #FAF7F2;
+    border: 1px solid #ECE3DA;
+    border-radius: 16px;
+    max-width: 680px;
+    margin: 40px auto;
+}
+
+.compare-empty-title {
+    font-family: 'Lora', serif;
+    font-size: 30px;
+    font-weight: 500;
+    color: #362723;
+    margin: 0 0 12px;
+}
+
+.compare-empty-desc {
+    color: #78716C;
+    font-size: 15px;
+    margin: 0 0 28px;
+}
+
+.compare-btn-explore {
+    display: inline-block;
+    background: #874845;
+    color: #FFFFFF !important;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14.5px;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.compare-btn-explore:hover {
+    background: #733c39;
+}
+
+.compare-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.compare-main-heading {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    color: #362723;
+    margin: 0 0 4px;
+}
+
+.compare-subtitle {
+    color: #78716C;
+    font-size: 14px;
+    margin: 0;
+}
+
+.compare-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.compare-btn-clear {
+    background: #FFFFFF;
+    border: 1px solid #DFD5CB;
+    color: #362723;
+    padding: 9px 20px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.compare-btn-clear:hover {
+    background: #F5EFE8;
+}
+
+.compare-btn-add {
+    display: inline-block;
+    background: #874845;
+    color: #FFFFFF !important;
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+}
+
+.compare-matrix-scroll {
+    overflow-x: auto;
+    background: #FFFFFF;
+    border: 1px solid #ECE3DA;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.compare-table-grid {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.matrix-prop-col {
+    width: 200px;
+    padding: 20px 20px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #78716C;
+    vertical-align: bottom;
+    border-bottom: 1px solid #ECE3DA;
+}
+
+.matrix-card-th {
+    padding: 16px 14px;
+    text-align: center;
+    vertical-align: top;
+    width: 230px;
+    border-bottom: 1px solid #ECE3DA;
+}
+
+.matrix-property-card {
+    background: #FAF7F2;
+    border: 1px solid #ECE3DA;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.matrix-card-thumb {
+    position: relative;
+    height: 135px;
+    background-size: cover;
+    background-position: center;
+}
+
+.matrix-badge-verified {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #B45309;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.matrix-btn-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #362723;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.matrix-card-info {
+    padding: 12px 14px;
+}
+
+.matrix-prop-name {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #362723;
+    margin-bottom: 2px;
+}
+
+.matrix-prop-city {
+    color: #78716C;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.matrix-card-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.matrix-btn-view {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #362723;
+    background: #FFFFFF;
+    border: 1px solid #DFD5CB;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.matrix-btn-req {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFFFFF !important;
+    background: #874845;
+    border: 1px solid #874845;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.matrix-row-label {
+    padding: 14px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #78716C;
+    border-top: 1px solid #F5EFE8;
+}
+
+.matrix-cell-val {
+    padding: 14px 16px;
+    text-align: center;
+    color: #362723;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-top: 1px solid #F5EFE8;
+}
+
+.check-yes {
+    color: #1E7E34;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.check-no {
+    color: #D32F2F;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.compare-legend {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #78716C;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.legend-green {
+    color: #1E7E34;
+    font-weight: 700;
+}
+
+.legend-gold {
+    color: #B45309;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Property Details — Figma Redesign Match
+   ========================================================================== */
+.badge-verified {
+    display: inline-block;
+    background: #EEF7EE;
+    color: #2D7A3A;
+    border: 1px solid #C2E2C5;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.details-title {
+    font: 400 32px 'Lora', serif;
+    color: #2A1D18;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.details-sub {
+    color: #6B4C40;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.details-sub .stars {
+    color: #C89B3C;
+    letter-spacing: 2px;
+}
+
+.details-actions .btn-outline {
+    background: #FFFFFF;
+    color: #4A3528;
+    border: 1px solid #EBD9C8;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+}
+
+.details-actions .btn-beige {
+    background: #F4ECE1;
+    color: #4A3528;
+    border: 1px solid #EBD9C8;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+}
+
+.details-actions .btn-primary,
+.details-actions input[type=submit].btn-primary,
+.details-actions button.btn-primary {
+    background: #874845 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #874845 !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    font-family: 'Poppins', sans-serif !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    line-height: normal !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 6px rgba(135, 72, 69, 0.25) !important;
+    transition: all 0.2s ease !important;
+}
+
+.details-actions .btn-outline:hover,
+.details-actions .btn-beige:hover {
+    background: #EEDEC5;
+}
+
+.details-actions .btn-primary:hover,
+.details-actions input[type=submit].btn-primary:hover,
+.details-actions button.btn-primary:hover {
+    background: #6e3835 !important;
+    border-color: #6e3835 !important;
+    color: #FFFFFF !important;
+}
+
+.gallery-thumbs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.gallery-thumbs .thumb {
+    width: 64px;
+    height: 48px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gallery-thumbs .thumb.active {
+    border-color: #874845;
+}
+
+.details-desc {
+    color: #6B4C40;
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.room-card {
+    border: 1px solid #EBD9C8;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.room-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.room-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #2E1F18;
+}
+
+.room-avail-badge {
+    background: #EEF7EE;
+    color: #2D7A3A;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.room-price strong {
+    font-size: 22px;
+    color: #2E1F18;
+    font-family: 'Lora', serif;
+}
+
+.room-price small {
+    color: #7C6355;
+    font-size: 13px;
+}
+
+.room-capacity {
+    font-size: 13px;
+    color: #7C6355;
+    margin: 8px 0 12px;
+}
+
+.room-amenities {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.amenity-pill {
+    background: #F5EEE6;
+    color: #6B4C40;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.btn-room-req {
+    width: 100%;
+    background: #874845;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s;
+}
+
+.btn-room-req:hover {
+    background: #733c39;
+}
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.facility-pill-card {
+    border: 1px solid #EBD9C8;
+    background: #FDFBF8;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #3D2B22;
+    font-weight: 500;
+}
+
+.food-meals-box,
+.house-rules-box {
+    border: 1px solid #EBD9C8;
+    background: #FDFBF8;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 28px;
+}
+
+.veg-badge {
+    display: inline-block;
+    background: #EEF7EE;
+    color: #2D7A3A;
+    font-size: 12.5px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.meal-pills {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.meal-pill {
+    background: #F5EEE6;
+    color: #6B4C40;
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.meal-timing {
+    font-size: 13px;
+    color: #7C6355;
+}
+
+.house-rules-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #5C4033;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.nearby-colleges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.college-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #EBD9C8;
+    background: #FDFBF8;
+    border-radius: 10px;
+    padding: 14px 20px;
+}
+
+.college-name {
+    font-size: 14px;
+    color: #3D2B22;
+    font-weight: 500;
+}
+
+.dist-pill {
+    background: #FDF4E8;
+    border: 1px solid #EEDEC5;
+    color: #874845;
+    font-size: 12.5px;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.essentials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.essential-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #EBD9C8;
+    background: #FDFBF8;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+
+.ess-label {
+    font-size: 14px;
+    color: #3D2B22;
+    font-weight: 500;
+}
+
+.ess-dist {
+    font-size: 13px;
+    color: #7C6355;
+    font-weight: 500;
+}
+
+.reviews-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 36px;
+    margin-bottom: 20px;
+}
+
+.reviews-header-row h2 {
+    margin: 0;
+}
+
+.reviews-rating-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reviews-rating-tag b {
+    font-size: 24px;
+    color: #2E1F18;
+    font-family: 'Lora', serif;
+}
+
+.reviews-rating-tag .stars {
+    color: #C89B3C;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.reviews-rating-tag small {
+    color: #7C6355;
+    font-size: 13px;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-card {
+    border: 1px solid #EBD9C8;
+    background: #FDFBF8;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.review-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.review-author-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #874845;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.author-meta b {
+    display: block;
+    font-size: 14.5px;
+    color: #2E1F18;
+}
+
+.author-meta small {
+    color: #7C6355;
+    font-size: 12px;
+}
+
+.review-date {
+    font-size: 12px;
+    color: #8C7365;
+}
+
+.review-stars {
+    color: #C89B3C;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.review-comment {
+    font-size: 14px;
+    color: #4A3528;
+    line-height: 1.65;
+    margin: 0 0 12px;
+}
+
+.review-owner-reply {
+    background: #F5EBE1;
+    border-left: 3px solid #874845;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-top: 12px;
+}
+
+.review-owner-reply strong {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #874845;
+    margin-bottom: 4px;
+}
+
+.review-owner-reply p {
+    font-size: 13.5px;
+    color: #4A3528;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   Saved Places — Figma User saved place.png Match
+   ========================================================================== */
+.saved-places-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 980px;
+}
+
+.saved-place-card {
+    display: flex;
+    background: #FFFFFF;
+    border: 1px solid #EBD9C8;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 16px;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.saved-place-thumb {
+    width: 200px;
+    height: 130px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.saved-place-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.saved-place-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.saved-place-title-row h3 {
+    margin: 0;
+    font: 600 18px 'Poppins', sans-serif;
+    color: #2E1F18;
+}
+
+.saved-place-sub {
+    color: #7C6355;
+    font-size: 13.5px;
+    margin: 0 0 10px;
+}
+
+.saved-place-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.badge-pill {
+    background: #F5EEE6;
+    color: #6B4C40;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.badge-pill .stars {
+    color: #C89B3C;
+}
+
+.saved-place-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary-sm {
+    background: #874845;
+    color: #FFFFFF !important;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.btn-primary-sm:hover {
+    background: #733c39;
+}
+
+.btn-outline-sm {
+    background: #FFFFFF;
+    color: #4A3528 !important;
+    border: 1px solid #EBD9C8;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.btn-outline-sm:hover {
+    background: #F4ECE1;
+}
+
+.saved-place-pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    align-self: stretch;
+    min-width: 140px;
+}
+
+.saved-place-rent strong {
+    font-size: 20px;
+    color: #2E1F18;
+    font-family: 'Poppins', sans-serif;
+}
+
+.saved-place-rent small {
+    color: #7C6355;
+    font-size: 13px;
+}
+
+.saved-place-deposit {
+    color: #7C6355;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.btn-remove {
+    background: #FFFFFF;
+    border: 1px solid #EBD9C8;
+    color: #8C7365 !important;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: auto;
+    transition: all 0.2s;
+}
+
+.btn-remove:hover {
+    border-color: #D32F2F;
+    color: #D32F2F !important;
+}
+
+@media (max-width: 768px) {
+    .saved-place-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .saved-place-thumb {
+        width: 100%;
+        height: 160px;
+    }
+    .saved-place-pricing {
+        align-items: flex-start;
+        flex-direction: row;
+        margin-top: 12px;
+    }
+}
+
+/* ==========================================================================
+   Owner 7-Step Add Property Wizard — Figma Match
+   ========================================================================== */
+.wizard-steps-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 28px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.wizard-step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #8C7365;
+    background: #FEFBF8;
+    border: 1px solid #EBD9C8;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.wizard-step-pill .pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #EFE7DE;
+    color: #6E5346;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.wizard-step-pill.active {
+    background: #874845;
+    color: #FFFFFF;
+    border-color: #874845;
+    font-weight: 600;
+}
+
+.wizard-step-pill.active .pill-icon {
+    background: #FFFFFF;
+    color: #874845;
+}
+
+.wizard-step-pill.completed {
+    background: #F0E4D7;
+    color: #3D2A22;
+    border-color: #EBD9C8;
+    font-weight: 500;
+}
+
+.wizard-step-pill.completed .pill-icon.check {
+    background: #874845;
+    color: #FFFFFF;
+}
+
+.wizard-step-line {
+    width: 20px;
+    height: 1px;
+    background: #EBD9C8;
+    flex-shrink: 0;
+}
+
+.wizard-card {
+    background: #FFFFFF;
+    border: 1px solid #EBD9C8;
+    border-radius: 16px;
+    padding: 34px 36px;
+    max-width: 620px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+}
+
+.wizard-card h2 {
+    font: 600 22px 'Lora', serif;
+    color: #2E1F18;
+    margin: 0 0 24px;
+}
+
+.form-group-wz {
+    margin-bottom: 20px;
+}
+
+.form-label-wz {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #8C7365;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+}
+
+.form-ctrl {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #EBD9C8;
+    border-radius: 8px;
+    background: #FFFDFB;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #3D2A22;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.form-ctrl:focus {
+    border-color: #874845;
+    background: #FFFFFF;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(135, 72, 69, 0.1);
+}
+
+.form-ctrl::placeholder {
+    color: #B5A599;
+}
+
+.form-row-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.wizard-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #F4ECE1;
+}
+
+.btn-wizard-next {
+    background: #874845;
+    color: #FFFFFF !important;
+    border: 1px solid #874845;
+    padding: 11px 26px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s;
+    box-shadow: 0 2px 6px rgba(135, 72, 69, 0.2);
+}
+
+.btn-wizard-next:hover {
+    background: #733c39;
+    border-color: #733c39;
+}
+
+.btn-wizard-back {
+    background: #FFFFFF;
+    color: #6B4C40 !important;
+    border: 1px solid #EBD9C8;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-wizard-back:hover {
+    background: #F4ECE1;
+    color: #2E1F18 !important;
+}
+
+.btn-wizard-back.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: default;
+    background: #FAFAF8;
+    border-color: #EBD9C8;
+    color: #A89587 !important;
+}
+
+.facilities-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.facility-choice-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid #EBD9C8;
+    border-radius: 10px;
+    background: #FDFBF8;
+    font-size: 14px;
+    color: #3D2A22;
+    cursor: pointer;
+}
+
+.upload-drop-zone {
+    border: 2px dashed #EBD9C8;
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    background: #FDFBF8;
+    margin: 16px 0;
+}
+
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 24px;
+}
+
+.review-table tr {
+    border-bottom: 1px solid #F4ECE1;
+}
+
+.review-table td {
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.review-table td:first-child {
+    color: #7C6355;
+    width: 35%;
+}
+
+.review-table td:last-child {
+    font-weight: 600;
+    color: #2E1F18;
+    text-align: right;
+}
+
+.verification-notice {
+    background: #F4ECE1;
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #6B4C40;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.btn-wizard-submit {
+    width: 100%;
+    background: #874845;
+    color: #FFFFFF !important;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background 0.2s;
+}
+
+.btn-wizard-submit:hover {
+    background: #733c39;
+}
+
+.wizard-success-card {
+    text-align: center;
+    padding: 60px 20px;
+    max-width: 520px;
+    margin: 40px auto;
+}
+
+.wizard-success-card h1 {
+    font: 400 34px 'Lora', serif;
+    color: #2E1F18;
+    margin-bottom: 12px;
+}
+
+.wizard-success-card p {
+    color: #7C6355;
+    font-size: 15px;
+    margin-bottom: 30px;
+    line-height: 1.6;
 }

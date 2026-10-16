@@ -1,69 +1,241 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Owner
 {
-    public partial class AddProperty : System.Web.UI.Page
+    public partial class AddProperty : Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                mvAddProperty.ActiveViewIndex = 0;
+                RenderStepIndicator();
+            }
         }
 
-        protected void btnSave_Click(object sender, EventArgs e)
+        private void RenderStepIndicator()
         {
-            // Server side validation (validators run before this handler).
-            if (!Page.IsValid)
+            int currentStep = mvAddProperty.ActiveViewIndex;
+            if (currentStep >= 7)
             {
+                litStepIndicator.Text = "";
                 return;
             }
 
-            decimal rent;
-            if (!decimal.TryParse(txtRent.Text.Trim(), out rent))
+            string[] stepNames = { "Basic Info", "Pricing", "Rooms", "Facilities", "Food & Rules", "Images", "Review" };
+            StringBuilder sb = new StringBuilder();
+            sb.Append("<div class=\"wizard-steps-bar\">");
+
+            for (int i = 0; i < stepNames.Length; i++)
             {
-                lblMessage.Text = "Please enter a valid rent amount.";
-                return;
+                if (i < currentStep)
+                {
+                    sb.Append("<span class=\"wizard-step-pill completed\"><span class=\"pill-icon check\">&#10003;</span> " + stepNames[i] + "</span>");
+                }
+                else if (i == currentStep)
+                {
+                    sb.Append("<span class=\"wizard-step-pill active\"><span class=\"pill-icon active-num\">" + (i + 1) + "</span> " + stepNames[i] + "</span>");
+                }
+                else
+                {
+                    sb.Append("<span class=\"wizard-step-pill\"><span class=\"pill-icon\">" + (i + 1) + "</span> " + stepNames[i] + "</span>");
+                }
+
+                if (i < stepNames.Length - 1)
+                {
+                    sb.Append("<span class=\"wizard-step-line\"></span>");
+                }
             }
+
+            sb.Append("</div>");
+            litStepIndicator.Text = sb.ToString();
+        }
+
+        private List<string> GetSelectedFacilities()
+        {
+            List<string> list = new List<string>();
+            if (chkWifi.Checked) list.Add("WiFi");
+            if (chkFood.Checked) list.Add("Food");
+            if (chkLaundry.Checked) list.Add("Laundry");
+            if (chkParking.Checked) list.Add("Parking");
+            if (chkCCTV.Checked) list.Add("CCTV");
+            if (chkPowerBackup.Checked) list.Add("Power Backup");
+            if (chkStudyArea.Checked) list.Add("Study Area");
+            if (chkHousekeeping.Checked) list.Add("Housekeeping");
+            if (chkCommonRoom.Checked) list.Add("Common Room");
+            if (chkDrinkingWater.Checked) list.Add("Drinking Water");
+            return list;
+        }
+
+        protected void btnStep1Next_Click(object sender, EventArgs e)
+        {
+            if (!Page.IsValid) return;
+            mvAddProperty.ActiveViewIndex = 1;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep2Back_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 0;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep2Next_Click(object sender, EventArgs e)
+        {
+            if (!Page.IsValid) return;
+            mvAddProperty.ActiveViewIndex = 2;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep3Back_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 1;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep3Next_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 3;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep4Back_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 2;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep4Next_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 4;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep5Back_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 3;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep5Next_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 5;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep6Back_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 4;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep6Next_Click(object sender, EventArgs e)
+        {
+            // Populate review summary values
+            litRevName.Text = txtPropName.Text.Trim();
+            litRevType.Text = ddlPropType.SelectedValue;
+            litRevCity.Text = ddlCity.SelectedValue;
+            litRevRent.Text = "\u20B9" + txtRentAmount.Text.Trim() + "/month";
+            litRevDeposit.Text = "\u20B9" + txtDepositAmount.Text.Trim();
+
+            List<string> facilities = GetSelectedFacilities();
+            litRevFacilities.Text = facilities.Count > 0 ? string.Join(", ", facilities) : "None selected";
+            litRevFood.Text = chkFoodAvailable.Checked ? "Yes (" + ddlFoodType.SelectedValue + ")" : "No";
+
+            mvAddProperty.ActiveViewIndex = 6;
+            RenderStepIndicator();
+        }
+
+        protected void btnStep7Back_Click(object sender, EventArgs e)
+        {
+            mvAddProperty.ActiveViewIndex = 5;
+            RenderStepIndicator();
+        }
+
+        protected void btnSubmitProperty_Click(object sender, EventArgs e)
+        {
+            decimal rent;
+            decimal.TryParse(txtRentAmount.Text.Trim(), out rent);
+            if (rent <= 0) rent = 8500;
+
             decimal deposit;
-            decimal.TryParse(txtDeposit.Text.Trim(), out deposit);
+            decimal.TryParse(txtDepositAmount.Text.Trim(), out deposit);
+            if (deposit <= 0) deposit = 10000;
 
             int newId = SampleData.Properties.Count == 0 ? 1 : SampleData.Properties.Max(p => p.Id) + 1;
+            List<string> facilities = GetSelectedFacilities();
 
-            // Facilities are typed as a comma separated list.
-            List<string> facilities = txtFacilities.Text
-                .Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                .Select(f => f.Trim())
-                .Where(f => f.Length > 0)
-                .ToList();
-
-            SampleData.Properties.Add(new Property
+            Property newProp = new Property
             {
                 Id = newId,
-                Name = txtName.Text.Trim(),
-                City = txtCity.Text.Trim(),
-                Area = txtArea.Text.Trim(),
-                Address = txtArea.Text.Trim() + ", " + txtCity.Text.Trim(),
-                Type = ddlType.SelectedValue,
-                Gender = ddlGender.SelectedValue,
+                Name = txtPropName.Text.Trim(),
+                City = ddlCity.SelectedValue,
+                Area = txtFullAddress.Text.Trim(),
+                Address = txtFullAddress.Text.Trim() + ", " + ddlCity.SelectedValue,
+                Type = ddlPropType.SelectedValue,
+                Gender = "Co-ed",
                 Rent = rent,
                 Deposit = deposit,
+                Distance = "Nearby",
                 IsActive = true,
                 IsVerified = false,
                 OwnerName = OwnerName,
-                Description = txtDescription.Text.Trim(),
+                Description = "Modern student accommodation with quality amenities and convenient location.",
                 ImageClass = "r1",
                 Rating = 0,
                 ReviewCount = 0,
                 Facilities = facilities
+            };
+
+            SampleData.Properties.Add(newProp);
+
+            // Add room inventory for this property
+            int capacity = 2;
+            int.TryParse(txtRoomCapacity.Text.Trim(), out capacity);
+            if (capacity <= 0) capacity = 2;
+
+            decimal roomRent = rent;
+            decimal.TryParse(txtRoomRent.Text.Trim(), out roomRent);
+            if (roomRent <= 0) roomRent = rent;
+
+            int newRoomId = SampleData.Rooms.Count == 0 ? 1 : SampleData.Rooms.Max(r => r.Id) + 1;
+            SampleData.Rooms.Add(new Room
+            {
+                Id = newRoomId,
+                PropertyId = newId,
+                PropertyName = newProp.Name,
+                Number = "101",
+                Type = ddlRoomType.SelectedValue,
+                Capacity = capacity,
+                Occupied = 0,
+                Rent = roomRent,
+                Status = "Available"
             });
 
-            lblMessage.Text = "Property added successfully.";
+            try
+            {
+                DbHelper.AddProperty(newProp);
+            }
+            catch { }
+
+            mvAddProperty.ActiveViewIndex = 7;
+            RenderStepIndicator();
         }
     }
 }

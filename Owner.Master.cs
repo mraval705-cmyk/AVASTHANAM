@@ -44,21 +44,36 @@ namespace AVASTHANAM.Owner
 
             lblOwnerName.Text = name;
 
-            // Build a short initial pair, e.g. "Rameshbhai Patel" -> "RP".
-            string[] parts = name.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            string initials = string.Empty;
-            foreach (string part in parts)
+            if (!string.IsNullOrEmpty(name))
             {
-                initials += part.Substring(0, 1).ToUpper();
-                if (initials.Length == 2)
-                {
-                    break;
-                }
+                lblOwnerInitial.Text = name.Substring(0, 1).ToUpper();
             }
-            if (initials.Length > 0)
+        }
+
+        public string GetNavClass(string pageKey)
+        {
+            string current = System.IO.Path.GetFileNameWithoutExtension(Request.AppRelativeCurrentExecutionFilePath);
+            if (string.Equals(current, pageKey, StringComparison.OrdinalIgnoreCase))
             {
-                lblOwnerInitial.Text = initials;
+                return "active";
             }
+            if (pageKey == "Properties" && (current == "EditProperty" || current == "PropertyDetails"))
+            {
+                return "active";
+            }
+            if (pageKey == "ManageRooms" && (current == "AddRoom" || current == "EditRoom"))
+            {
+                return "active";
+            }
+            if (pageKey == "BookingRequests" && current == "BookingRequestDetails")
+            {
+                return "active";
+            }
+            if (pageKey == "Reviews" && current == "ReviewDetails")
+            {
+                return "active";
+            }
+            return string.Empty;
         }
 
         // Initialize navigation collection

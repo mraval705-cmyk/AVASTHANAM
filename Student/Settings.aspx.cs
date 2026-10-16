@@ -1,12 +1,25 @@
 using System;
+using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
+using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
 {
-    // Settings page: change password plus notification preferences (demo only).
+    // Settings page: change password plus notification preferences.
+    // Connected to SQL Server database via DbHelper.
     public partial class Settings : Page
     {
+        private string StudentEmail
+        {
+            get
+            {
+                string email = Session["UserEmail"] as string;
+                return !string.IsNullOrEmpty(email) ? email : "arjun@ldce.ac.in";
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
         }
@@ -27,8 +40,26 @@ namespace AVASTHANAM.Student
                 return;
             }
 
-            // Demo only: no real password store is updated.
-            lblMessage.Text = "Password updated (demo).";
+            if (txtNew.Text.Length < 8)
+            {
+                lblMessage.Text = "New password must be at least 8 characters long.";
+                return;
+            }
+
+            // Verify current password against database / sample data
+            UserAccount user = DbHelper.GetUserByEmail(StudentEmail) ??
+                               SampleData.Users.FirstOrDefault(u => u.Email == StudentEmail);
+
+            if (user != null && !string.IsNullOrEmpty(user.Password) && user.Password != txtCurrent.Text)
+            {
+                lblMessage.Text = "Current password is incorrect.";
+                return;
+            }
+
+            // Update in SQL Server Database via DbHelper
+            DbHelper.ChangePassword(StudentEmail, txtNew.Text);
+
+            lblMessage.Text = "Password updated successfully.";
 
             txtCurrent.Text = "";
             txtNew.Text = "";

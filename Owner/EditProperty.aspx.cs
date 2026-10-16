@@ -9,6 +9,15 @@ namespace AVASTHANAM.Owner
 {
     public partial class EditProperty : System.Web.UI.Page
     {
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
+
         private Property property;
 
         protected void Page_Load(object sender, EventArgs e)
@@ -21,6 +30,15 @@ namespace AVASTHANAM.Owner
                 if (property == null)
                 {
                     lblMessage.Text = "Property not found.";
+                    btnSave.Enabled = false;
+                    return;
+                }
+
+                // Ownership verification
+                if (!string.Equals(property.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase))
+                {
+                    lblMessage.Text = "You do not have permission to edit this property.";
+                    btnSave.Enabled = false;
                     return;
                 }
 
@@ -52,6 +70,12 @@ namespace AVASTHANAM.Owner
             if (property == null)
             {
                 lblMessage.Text = "Property not found.";
+                return;
+            }
+
+            if (!string.Equals(property.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase))
+            {
+                lblMessage.Text = "You do not have permission to edit this property.";
                 return;
             }
 

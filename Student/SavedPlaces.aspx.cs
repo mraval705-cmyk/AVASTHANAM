@@ -3,37 +3,70 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
 {
-    // Saved places page: keeps a small list of saved property ids in ViewState.
+    // Saved places page: keeps saved property ids in SQL Server database & Session.
     public partial class SavedPlaces : Page
     {
-        // The saved ids live in ViewState so they survive the Remove postback.
+        private string StudentEmail
+        {
+            get
+            {
+                string email = Session["UserEmail"] as string;
+                return !string.IsNullOrEmpty(email) ? email : "arjun@ldce.ac.in";
+            }
+        }
+
+        // The saved ids live in Session and database so they survive cross-page navigation.
         private List<int> SavedIds
         {
             get
             {
-                List<int> list = ViewState["SavedIds"] as List<int>;
-                if (list == null)
+                if (Session["StudentSavedIds"] == null)
                 {
-                    list = new List<int>();
-                    ViewState["SavedIds"] = list;
+                    // Load from database if available
+                    List<int> dbIds = DbHelper.GetSavedPropertyIds(StudentEmail);
+                    if (dbIds != null && dbIds.Count > 0)
+                    {
+                        Session["StudentSavedIds"] = dbIds;
+                    }
+                    else
+                    {
+                        Session["StudentSavedIds"] = new List<int>();
+                    }
                 }
-                return list;
+                return (List<int>)Session["StudentSavedIds"];
             }
-            set { ViewState["SavedIds"] = value; }
+            set { Session["StudentSavedIds"] = value; }
         }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
-                // Start with the first three properties as a demo "saved" set.
-                if (SavedIds.Count == 0)
+                int addId;
+                if (int.TryParse(Request.QueryString["add"], out addId) && addId > 0)
                 {
-                    SavedIds = SampleData.Properties.Take(3).Select(p => p.Id).ToList();
+                    List<int> list = SavedIds;
+                    if (!list.Contains(addId))
+                    {
+                        list.Add(addId);
+                        SavedIds = list;
+                        DbHelper.SaveProperty(StudentEmail, addId);
+                    }
+                }
+                else if (SavedIds.Count == 0)
+                {
+                    // Start with the first two properties as a demo "saved" set if none saved yet.
+                    List<int> defaults = SampleData.Properties.Take(2).Select(p => p.Id).ToList();
+                    SavedIds = defaults;
+                    foreach (int id in defaults)
+                    {
+                        DbHelper.SaveProperty(StudentEmail, id);
+                    }
                 }
                 BindSaved();
             }
@@ -43,7 +76,7 @@ namespace AVASTHANAM.Student
         {
             List<int> ids = SavedIds;
 
-            // Custom PropertyFilter delegate decides which properties are saved.
+            // Custom PropertyFilter delegate decides which properties are saved (College OOP requirement)
             PropertyFilter isSaved = delegate (Property p) { return ids.Contains(p.Id); };
             List<Property> list = SampleData.FilterProperties(isSaved);
 
@@ -60,6 +93,7 @@ namespace AVASTHANAM.Student
                 List<int> ids = SavedIds;
                 ids.Remove(id);
                 SavedIds = ids;
+                DbHelper.RemoveSavedProperty(StudentEmail, id);
 
                 BindSaved();
                 lblMessage.Text = "Property removed from your saved places.";

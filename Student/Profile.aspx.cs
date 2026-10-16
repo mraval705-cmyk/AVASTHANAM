@@ -2,14 +2,22 @@ using System;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
 {
-    // Profile page: loads the demo student and saves the edited details.
+    // Profile page: loads the student profile and saves the edited details to database.
     public partial class Profile : Page
     {
-        private const string StudentEmail = "arjun@ldce.ac.in";
+        private string StudentEmail
+        {
+            get
+            {
+                string email = Session["UserEmail"] as string;
+                return !string.IsNullOrEmpty(email) ? email : "arjun@ldce.ac.in";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -22,10 +30,11 @@ namespace AVASTHANAM.Student
         // Copy the user into the form.
         private void LoadProfile()
         {
-            UserAccount user = SampleData.Users.FirstOrDefault(u => u.Email == StudentEmail);
+            UserAccount user = DbHelper.GetUserByEmail(StudentEmail) ??
+                               SampleData.Users.FirstOrDefault(u => u.Email == StudentEmail);
             if (user == null)
             {
-                lblMessage.Text = "Demo student account was not found.";
+                lblMessage.Text = "Student account was not found.";
                 return;
             }
 
@@ -49,23 +58,22 @@ namespace AVASTHANAM.Student
                 return;
             }
 
-            UserAccount user = SampleData.Users.FirstOrDefault(u => u.Email == StudentEmail);
-            if (user == null)
-            {
-                lblMessage.Text = "Demo student account was not found.";
-                return;
-            }
+            string fullName = txtFullName.Text.Trim();
+            string phone = txtPhone.Text.Trim();
+            string city = txtCity.Text.Trim();
+            string college = txtCollege.Text.Trim();
+            string course = txtCourse.Text.Trim();
 
-            // Save the values back to the shared user list.
-            user.FullName = txtFullName.Text;
-            user.Email = txtEmail.Text;
-            user.Phone = txtPhone.Text;
-            user.City = txtCity.Text;
-            user.College = txtCollege.Text;
-            user.Course = txtCourse.Text;
+            // 1. Update in SQL Server database via DbHelper
+            DbHelper.UpdateUserProfile(StudentEmail, fullName, phone, college, course, city, null);
 
-            lblHeroName.Text = user.FullName;
-            lblHeroCollege.Text = user.College;
+            // 2. Synchronize active session so headers, bookings, and reviews reflect the updated identity
+            Session["UserName"] = fullName;
+            Session["UserPhone"] = phone;
+            Session["UserCollege"] = college;
+
+            lblHeroName.Text = fullName;
+            lblHeroCollege.Text = college;
 
             lblMessage.Text = "Profile saved successfully.";
         }

@@ -8,9 +8,8 @@ namespace AVASTHANAM.Models
     /// This is a shared model used by Guest, Student, Owner and Admin pages.
     /// Implements the interfaces shown on the Advanced Concepts page.
     /// </summary>
-    public class Property : ISearchable, IDisplayable, IComparable<Property>
+    public class Property : EntityBase, ISearchable, IDisplayable, IComparable<Property>
     {
-        public int Id { get; set; }
         public string Name { get; set; }
         public string City { get; set; }
         public string Area { get; set; }
@@ -28,6 +27,7 @@ namespace AVASTHANAM.Models
         public string OwnerName { get; set; }
         public string Description { get; set; }
         public string ImageClass { get; set; }  // CSS helper class (r1, r2, ...)
+        public string ImageUrl { get { return "~/Images/properties/" + (string.IsNullOrEmpty(ImageClass) ? "r1" : ImageClass) + ".jpg"; } }
         public List<string> Facilities { get; set; }
 
         // Handy display helpers so pages do not repeat formatting logic.
@@ -58,6 +58,12 @@ namespace AVASTHANAM.Models
         {
             if (other == null) return 1;
             return Rent.CompareTo(other.Rent);
+        }
+
+        // --- EntityBase override ---
+        public override string GetSummary()
+        {
+            return Name + " - " + City + " (" + RentText + "/mo)";
         }
     }
 }

@@ -9,6 +9,15 @@ namespace AVASTHANAM.Owner
 {
     public partial class BookingRequestDetails : System.Web.UI.Page
     {
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
+
         private Booking booking;
 
         protected void Page_Load(object sender, EventArgs e)
@@ -33,6 +42,17 @@ namespace AVASTHANAM.Owner
             if (booking == null)
             {
                 lblTitle.Text = "Request not found";
+                btnAccept.Enabled = false;
+                btnReject.Enabled = false;
+                return;
+            }
+
+            if (!string.Equals(booking.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase))
+            {
+                lblTitle.Text = "Access Denied";
+                lblMessage.Text = "You do not have permission to view this booking request.";
+                btnAccept.Enabled = false;
+                btnReject.Enabled = false;
                 return;
             }
 

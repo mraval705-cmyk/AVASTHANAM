@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
@@ -9,8 +9,14 @@ namespace AVASTHANAM.Owner
 {
     public partial class PropertyDetails : System.Web.UI.Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
         private Property property;
 
         protected void Page_Load(object sender, EventArgs e)

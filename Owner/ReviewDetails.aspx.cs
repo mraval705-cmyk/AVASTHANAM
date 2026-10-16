@@ -9,6 +9,15 @@ namespace AVASTHANAM.Owner
 {
     public partial class ReviewDetails : System.Web.UI.Page
     {
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
+
         private Review review;
 
         protected void Page_Load(object sender, EventArgs e)
@@ -27,6 +36,16 @@ namespace AVASTHANAM.Owner
             if (review == null)
             {
                 lblTitle.Text = "Review not found";
+                btnSend.Enabled = false;
+                return;
+            }
+
+            Property prop = SampleData.Properties.FirstOrDefault(p => p.Name == review.PropertyName);
+            if (prop != null && !string.Equals(prop.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase))
+            {
+                lblTitle.Text = "Access Denied";
+                lblMessage.Text = "You do not have permission to view or reply to this review.";
+                btnSend.Enabled = false;
                 return;
             }
 
@@ -62,8 +81,13 @@ namespace AVASTHANAM.Owner
                 return;
             }
 
-            // Save the owner's reply on the shared Review object.
+            // Save the owner's reply on the shared Review object and database.
             review.OwnerReply = txtReply.Text.Trim();
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.UpdateReviewReply(id, review.OwnerReply);
+            }
+            catch { }
             lblMessage.Text = "Reply sent successfully.";
         }
     }

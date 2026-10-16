@@ -5,9 +5,8 @@ namespace AVASTHANAM.Models
     /// <summary>
     /// A registered user account. Role is either "Student" or "Owner".
     /// </summary>
-    public class UserAccount
+    public class UserAccount : EntityBase
     {
-        public int Id { get; set; }
         public string FullName { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
@@ -28,5 +27,11 @@ namespace AVASTHANAM.Models
 
         public string JoinedText { get { return JoinedOn.ToString("dd MMM yyyy"); } }
         public string StatusClass { get { return Status == "Active" ? "active" : "blocked"; } }
+
+        // --- EntityBase override ---
+        public override string GetSummary()
+        {
+            return FullName + " (" + Role + ") - " + City;
+        }
     }
 }

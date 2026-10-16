@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Guest
@@ -46,8 +47,8 @@ namespace AVASTHANAM.Guest
         private void BindProperty(Property property)
         {
             lblName.Text = property.Name;
-            litRating.Text = "★ " + property.RatingText + " (" + property.ReviewCount + " reviews)";
-            litAddress.Text = "⌖ " + property.Address;
+            litRating.Text = property.RatingText + " (" + property.ReviewCount + " reviews)";
+            litAddress.Text = property.Address;
 
             litType.Text = property.Type;
             litGender.Text = property.Gender;
@@ -63,10 +64,11 @@ namespace AVASTHANAM.Guest
             litBookingGender.Text = property.Gender;
             litBookingOwner.Text = property.OwnerName;
 
-            lblMessage.Text = property.Name + " · " + property.FacilityText;
+            lblMessage.Text = "";
 
             // Rooms belong to this property (filtered by PropertyId).
-            rptRooms.DataSource = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
+            var rooms = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
+            rptRooms.DataSource = rooms;
             rptRooms.DataBind();
 
             rptFacilities.DataSource = property.Facilities ?? new List<string>();
@@ -75,17 +77,62 @@ namespace AVASTHANAM.Guest
             // Reviews are looked up by property name.
             rptReviews.DataSource = SampleData.GetReviewsForProperty(property.Name);
             rptReviews.DataBind();
+
+            // Set button state for Compare & Request Booking
+            var compareIds = Session["GuestCompareIds"] as List<int> ?? new List<int>();
+            if (compareIds.Contains(property.Id))
+            {
+                btnCompare.Text = "✓ In Compare";
+                btnCompare.CssClass = "btn-beige";
+            }
+            else
+            {
+                btnCompare.Text = "+ Add to Compare";
+                btnCompare.CssClass = "btn-outline";
+            }
+            btnSendRequest.Text = "Send Request";
         }
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
             Property property = GetCurrentProperty();
-            lblMessage.Text = "♡ " + property.Name + " saved to your favourites.";
+            if (property == null) return;
+
+            string role = Convert.ToString(Session["UserRole"]);
+            if (role != "Student")
+            {
+                Response.Redirect("~/Guest/Login.aspx?returnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
+                return;
+            }
+
+            string email = Convert.ToString(Session["UserEmail"]);
+            if (string.IsNullOrEmpty(email)) email = "arjun@ldce.ac.in";
+
+            List<int> savedIds = Session["StudentSavedIds"] as List<int>;
+            if (savedIds == null)
+            {
+                savedIds = DbHelper.GetSavedPropertyIds(email) ?? new List<int>();
+            }
+            if (!savedIds.Contains(property.Id))
+            {
+                savedIds.Add(property.Id);
+                DbHelper.SaveProperty(email, property.Id);
+            }
+            Session["StudentSavedIds"] = savedIds;
+            lblMessage.Text = "♡ " + property.Name + " has been added to your saved places.";
         }
 
         protected void btnCompare_Click(object sender, EventArgs e)
         {
-            Response.Redirect("Compare.aspx");
+            Property property = GetCurrentProperty();
+            if (property != null)
+            {
+                Response.Redirect("Compare.aspx?add=" + property.Id);
+            }
+            else
+            {
+                Response.Redirect("Compare.aspx");
+            }
         }
 
         protected void btnSendRequest_Click(object sender, EventArgs e)
@@ -115,7 +162,7 @@ namespace AVASTHANAM.Guest
             string role = Convert.ToString(Session["UserRole"]);
             if (role != "Student")
             {
-                Response.Redirect("Login.aspx?returnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
+                Response.Redirect("~/Guest/Login.aspx?returnUrl=" + HttpUtility.UrlEncode(Request.RawUrl));
                 return;
             }
 

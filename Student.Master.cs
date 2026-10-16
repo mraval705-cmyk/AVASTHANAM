@@ -87,5 +87,19 @@ namespace AVASTHANAM.Student
                 Response.Redirect(page.Url);
             }
         }
+
+        // Active navigation tab helper
+        public string GetActiveClass(string pageName)
+        {
+            string path = Request.AppRelativeCurrentExecutionFilePath ?? "";
+            return path.EndsWith(pageName, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+        }
+
+        // Saved places active state helper (heart indicator)
+        public bool IsSavedActive()
+        {
+            string path = Request.AppRelativeCurrentExecutionFilePath ?? "";
+            return path.EndsWith("SavedPlaces.aspx", StringComparison.OrdinalIgnoreCase);
+        }
     }
 }

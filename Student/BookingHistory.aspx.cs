@@ -10,7 +10,14 @@ namespace AVASTHANAM.Student
     // Booking history page: all bookings for the demo student with counters.
     public partial class BookingHistory : Page
     {
-        private const string StudentName = "Arjun Mehta";
+        private string StudentName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Arjun Mehta";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {

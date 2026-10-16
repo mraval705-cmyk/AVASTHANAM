@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
@@ -30,6 +31,9 @@ namespace AVASTHANAM.Student
 
         protected void btnMarkAll_Click(object sender, EventArgs e)
         {
+            // Update in SQL Server Database via DbHelper
+            DbHelper.MarkAllNotificationsRead("Student");
+
             // Update the shared notification list so other pages see the change.
             foreach (NotificationItem item in SampleData.GetNotifications("Student"))
             {

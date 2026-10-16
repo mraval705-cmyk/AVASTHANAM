@@ -30,7 +30,7 @@
                             <b class='status-<%# Eval("StatusClass") %>'><%# Eval("Status") %></b>
                             <br />
                             <asp:LinkButton ID="btnCancel" runat="server" CssClass="outline"
-                                Visible='<%# Eval("Status").ToString() == "Pending" %>'
+                                Visible='<%# Eval("Status") != null && Eval("Status").ToString() == "Pending" %>'
                                 CommandName="Cancel" CommandArgument='<%# Eval("Id") %>' Text="Cancel" />
                         </div>
                     </div>

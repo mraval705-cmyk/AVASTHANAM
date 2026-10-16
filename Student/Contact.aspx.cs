@@ -25,7 +25,7 @@ namespace AVASTHANAM.Student
             // Clear the form after a successful send.
             txtName.Text = "";
             txtEmail.Text = "";
-            txtSubject.Text = "";
+            ddlSubject.ClearSelection();
             txtMessage.Text = "";
         }
     }

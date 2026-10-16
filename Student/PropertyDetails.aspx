@@ -8,8 +8,8 @@
                 <p><asp:Label ID="lblSummary" runat="server" /></p>
             </div>
             <div class="detail-actions">
-                <a class="outline" href="SavedPlaces.aspx">&#9825; Save</a>
-                <a class="outline" href="Compare.aspx">Add to Compare</a>
+                <a class="outline" href='<%= PropertyId > 0 ? "SavedPlaces.aspx?add=" + PropertyId : "SavedPlaces.aspx" %>'>&#9825; Save</a>
+                <a class='<%= IsInCompare ? "outline btn-beige" : "outline" %>' href='<%= PropertyId > 0 ? "Compare.aspx?add=" + PropertyId : "Compare.aspx" %>'><%= IsInCompare ? "&#10003; In Compare" : "+ Add to Compare" %></a>
                 <asp:Button ID="btnRequest" runat="server" Text="Send Request" CssClass="primary" OnClick="btnRequest_Click" />
             </div>
         </header>
@@ -51,7 +51,7 @@
         <section style="margin-top: 28px;">
             <div class="page-title">
                 <h2>Reviews</h2>
-                <a href="WriteReview.aspx">Write a review &rarr;</a>
+                <a href='<%= PropertyId > 0 ? "WriteReview.aspx?propertyId=" + PropertyId : "WriteReview.aspx" %>'>Write a review &rarr;</a>
             </div>
             <div class="notification-list">
                 <asp:Repeater ID="rptReviews" runat="server">

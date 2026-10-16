@@ -63,7 +63,7 @@
                 </div>
             </div>
 
-            <asp:Button ID="btnSavePrefs" runat="server" Text="Save Preferences" CssClass="primary" OnClick="btnSavePrefs_Click" style="margin-top: 16px;" />
+            <asp:Button ID="btnSavePrefs" runat="server" Text="Save Preferences" CssClass="primary" OnClick="btnSavePrefs_Click" CausesValidation="false" style="margin-top: 16px;" />
         </section>
 
         <section class="form-card">

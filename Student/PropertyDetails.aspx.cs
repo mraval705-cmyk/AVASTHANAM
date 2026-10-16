@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
@@ -14,12 +15,25 @@ namespace AVASTHANAM.Student
         private const string StudentName = "Arjun Mehta";
         private const string StudentEmail = "arjun@ldce.ac.in";
 
+        protected int PropertyId { get; set; }
+
+        protected bool IsInCompare
+        {
+            get
+            {
+                var list = Session["StudentCompareIds"] as List<int>;
+                return list != null && list.Contains(PropertyId);
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            int id = 0;
+            int.TryParse(Request.QueryString["id"], out id);
+            PropertyId = id;
+
             if (!IsPostBack)
             {
-                int id = 0;
-                int.TryParse(Request.QueryString["id"], out id);
                 Property property = SampleData.GetProperty(id);
 
                 if (property == null)
@@ -66,7 +80,7 @@ namespace AVASTHANAM.Student
             rptReviews.DataBind();
         }
 
-        // Adds a new booking request to the shared SampleData list.
+        // Adds a new booking request to the database and shared collection.
         protected void btnRequest_Click(object sender, EventArgs e)
         {
             int id = 0;
@@ -81,14 +95,26 @@ namespace AVASTHANAM.Student
 
             int newId = SampleData.Bookings.Count == 0 ? 1 : SampleData.Bookings.Max(b => b.Id) + 1;
 
+            string sName = (Session["UserName"] as string);
+            if (string.IsNullOrEmpty(sName)) sName = StudentName;
+
+            string sEmail = (Session["UserEmail"] as string);
+            if (string.IsNullOrEmpty(sEmail)) sEmail = StudentEmail;
+
+            string sPhone = (Session["UserPhone"] as string);
+            if (string.IsNullOrEmpty(sPhone)) sPhone = "+91 98765 43210";
+
+            string sCollege = (Session["UserCollege"] as string);
+            if (string.IsNullOrEmpty(sCollege)) sCollege = "LDCE Ahmedabad";
+
             Booking booking = new Booking
             {
                 Id = newId,
                 Code = "AVR-2026-" + newId.ToString("0000"),
-                StudentName = StudentName,
-                StudentEmail = StudentEmail,
-                StudentPhone = "+91 98765 43210",
-                StudentCollege = "LDCE Ahmedabad",
+                StudentName = sName,
+                StudentEmail = sEmail,
+                StudentPhone = sPhone,
+                StudentCollege = sCollege,
                 StudentCourse = "B.Tech Computer Engineering",
                 PropertyName = property.Name,
                 OwnerName = property.OwnerName,
@@ -102,7 +128,17 @@ namespace AVASTHANAM.Student
                 Duration = "11 months"
             };
 
-            SampleData.Bookings.Add(booking);
+            // Save to SQL Server Database via DbHelper
+            int insertedId = DbHelper.CreateBooking(booking);
+            if (insertedId > 0)
+            {
+                booking.Id = insertedId;
+            }
+            else
+            {
+                SampleData.Bookings.Add(booking);
+            }
+
             lblMessage.Text = "Booking request submitted. Track it on the My Requests page.";
         }
     }

@@ -3,8 +3,8 @@
     <main class="student-page narrow">
         <nav class="crumbs"><a href="Home.aspx">Home</a> / <a href="Profile.aspx">Account</a> / <a href="Reviews.aspx">My Reviews</a></nav>
         <header class="acct-head" style="margin-bottom: 22px;">
-            <h1>My Reviews</h1>
-            <p>Reviews you have written for accommodations</p>
+            <h1>Write a Review</h1>
+            <p>Share your authentic experience to help other students choose their accommodation.</p>
         </header>
 
         <section class="form-card">

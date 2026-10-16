@@ -348,6 +348,12 @@
     border-color: #8b4a47;
     font-weight: 600;
 }
+.result-actions a.in-compare {
+    background: #F4ECE1 !important;
+    color: #4A3528 !important;
+    border-color: #EBD9C8 !important;
+    font-weight: 600 !important;
+}
 .result-actions a:hover { filter: brightness(.96); }
 
 @media (max-width: 1080px) {

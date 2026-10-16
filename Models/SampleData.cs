@@ -31,6 +31,16 @@ namespace AVASTHANAM.Models
             SeedBookings();
             SeedReviews();
             SeedNotifications();
+
+            // Load live relational data from Database1.mdf via ADO.NET if connected
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.ReloadSampleData();
+            }
+            catch
+            {
+                // Fall back gracefully to seeded in-memory data
+            }
         }
 
         // =================================================================

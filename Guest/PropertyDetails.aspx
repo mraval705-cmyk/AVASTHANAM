@@ -1,19 +1,29 @@
 <%@ Page Title="Property Details" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="PropertyDetails.aspx.cs" Inherits="AVASTHANAM.Guest.PropertyDetails" %>
 <asp:Content ID="c" ContentPlaceHolderID="MainContent" runat="server">
     <main class="details-page">
-        <a href="Explore.aspx" class="back-link">← Back to Explore</a>
+        <a href="Explore.aspx" class="back-link">&#8592; Back to Explore</a>
+
         <header class="details-head">
             <div>
-                <h1><asp:Label ID="lblName" runat="server" /> <small><asp:Literal ID="litRating" runat="server" /></small></h1>
-                <p><asp:Literal ID="litAddress" runat="server" /></p>
+                <h1 class="details-title">
+                    <asp:Label ID="lblName" runat="server" />
+                    <span class="badge-verified">&#10003; Verified</span>
+                </h1>
+                <div class="details-sub">
+                    <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <strong><asp:Literal ID="litRating" runat="server" /></strong> &nbsp;&bull;&nbsp;
+                    <span>&#128205; <asp:Literal ID="litAddress" runat="server" /></span>
+                </div>
             </div>
             <div class="details-actions">
-                <asp:Button ID="btnSave" runat="server" Text="♡ Save" OnClick="btnSave_Click" />
-                <asp:Button ID="btnCompare" runat="server" Text="⇄ In Compare" OnClick="btnCompare_Click" />
-                <asp:Button ID="btnSendRequest" runat="server" Text="Send Request" CssClass="btn-primary" OnClick="btnSendRequest_Click" />
+                <asp:Button ID="btnSave" runat="server" Text="&#9825; Save" CssClass="btn-outline" OnClick="btnSave_Click" CausesValidation="false" />
+                <asp:Button ID="btnCompare" runat="server" Text="&#10003; In Compare" CssClass="btn-beige" OnClick="btnCompare_Click" CausesValidation="false" />
+                <asp:Button ID="btnSendRequest" runat="server" Text="Send Request" CssClass="btn-primary" OnClick="btnSendRequest_Click" CausesValidation="false" />
             </div>
         </header>
+
         <asp:Label ID="lblMessage" runat="server" CssClass="msg" />
+
         <div class="gallery">
             <div class="g-main"></div>
             <div class="g2"></div>
@@ -21,6 +31,15 @@
             <div class="g4"></div>
             <div class="g5"></div>
         </div>
+
+        <div class="gallery-thumbs">
+            <div class="thumb active" style="background-image: url('../Images/properties/r1.jpg');"></div>
+            <div class="thumb" style="background-image: url('../Images/properties/r2.jpg');"></div>
+            <div class="thumb" style="background-image: url('../Images/properties/r3.jpg');"></div>
+            <div class="thumb" style="background-image: url('../Images/properties/r4.jpg');"></div>
+            <div class="thumb" style="background-image: url('../Images/properties/r5.jpg');"></div>
+        </div>
+
         <div class="details-layout">
             <section class="details-main">
                 <h2>Property Summary</h2>
@@ -32,82 +51,140 @@
                     <p><small>AVAILABILITY</small><b><asp:Literal ID="litAvailability" runat="server" /></b></p>
                     <p><small>DISTANCE</small><b><asp:Literal ID="litDistance" runat="server" /></b></p>
                 </div>
+
                 <h2>About this place</h2>
-                <p><asp:Literal ID="litDescription" runat="server" /></p>
+                <p class="details-desc"><asp:Literal ID="litDescription" runat="server" /></p>
+
                 <h2>Available Rooms</h2>
                 <div class="room-grid">
                     <asp:Repeater ID="rptRooms" runat="server" OnItemCommand="rptRooms_ItemCommand">
                         <ItemTemplate>
-                            <article>
-                                <b><%# Eval("Type") %></b>
-                                <strong><%# Eval("RentText") %>/month</strong>
-                                <small>Room <%# Eval("Number") %> · Capacity: <%# Eval("Capacity") %></small>
-                                <p>Available: <%# Eval("Available") %> · <%# Eval("Status") %></p>
-                                <asp:Button ID="btnBookRoom" runat="server" Text="Send Accommodation Request"
+                            <article class="room-card">
+                                <div class="room-card-head">
+                                    <span class="room-name"><%# Eval("Type") %></span>
+                                    <span class="room-avail-badge"><%# Eval("Available") %> Available</span>
+                                </div>
+                                <div class="room-price">
+                                    <strong><%# Eval("RentText") %></strong><small>/month</small>
+                                </div>
+                                <div class="room-capacity">Capacity: <%# Eval("Capacity") %> <%# Convert.ToInt32(Eval("Capacity")) == 1 ? "person" : "persons" %></div>
+                                <div class="room-amenities">
+                                    <span class="amenity-pill">WiFi</span>
+                                    <span class="amenity-pill">Wardrobe</span>
+                                    <span class="amenity-pill">Study Table</span>
+                                </div>
+                                <asp:Button ID="btnBookRoom" runat="server" Text="Send Accommodation Request" CssClass="btn-room-req"
                                     CommandName="Book" CommandArgument='<%# Eval("Type") %>' CausesValidation="false" />
                             </article>
                         </ItemTemplate>
                     </asp:Repeater>
                 </div>
+
                 <h2>Facilities</h2>
-                <div class="summary-grid">
+                <div class="facilities-grid">
                     <asp:Repeater ID="rptFacilities" runat="server">
                         <ItemTemplate>
-                            <p><%# Container.DataItem %></p>
+                            <div class="facility-pill-card"><%# Container.DataItem %></div>
                         </ItemTemplate>
                     </asp:Repeater>
                 </div>
-                <h2>Food & Meals</h2>
-                <div class="info-box">
-                    <p>Vegetarian Available</p>
-                    <p>Breakfast　 Lunch　 Dinner</p>
-                    <small>Breakfast: 7-9 AM | Lunch: 12-2 PM | Dinner: 7-9 PM</small>
+
+                <h2>Food &amp; Meals</h2>
+                <div class="food-meals-box">
+                    <span class="veg-badge">&#10003; Vegetarian Available</span>
+                    <div class="meal-pills">
+                        <span class="meal-pill">Breakfast</span>
+                        <span class="meal-pill">Lunch</span>
+                        <span class="meal-pill">Dinner</span>
+                    </div>
+                    <div class="meal-timing">
+                        &#128338; Breakfast: 7&#8211;9 AM &nbsp;|&nbsp; Lunch: 12&#8211;2 PM &nbsp;|&nbsp; Dinner: 7&#8211;9 PM
+                    </div>
                 </div>
+
                 <h2>House Rules</h2>
-                <div class="info-box">
-                    <p>Visitors allowed until 8 PM</p>
-                    <p>No smoking on premises</p>
-                    <p>Quiet hours after 10 PM</p>
-                    <p>Valid ID required for check-in</p>
-                    <p>Monthly rent due by 5th</p>
-                    <p>No pets allowed</p>
+                <div class="house-rules-box">
+                    <ul class="house-rules-list">
+                        <li>Visitors allowed until 8 PM</li>
+                        <li>No smoking on premises</li>
+                        <li>Quiet hours after 10 PM</li>
+                        <li>Valid ID required for check-in</li>
+                        <li>Monthly rent due by 5th</li>
+                        <li>No pets allowed</li>
+                    </ul>
                 </div>
+
                 <h2>Nearby Colleges</h2>
-                <div class="info-box">
-                    <p>LDCE (LD College of Engineering) — 1.8 km</p>
-                    <p>CEPT University — 2.4 km</p>
-                    <p>Nirma University — 4.1 km</p>
+                <div class="nearby-colleges-list">
+                    <div class="college-item">
+                        <span class="college-name">LDCE (LD College of Engineering)</span>
+                        <span class="dist-pill">1.8 km</span>
+                    </div>
+                    <div class="college-item">
+                        <span class="college-name">CEPT University</span>
+                        <span class="dist-pill">2.4 km</span>
+                    </div>
+                    <div class="college-item">
+                        <span class="college-name">Nirma University</span>
+                        <span class="dist-pill">4.1 km</span>
+                    </div>
                 </div>
+
                 <h2>Nearby Essentials</h2>
-                <div class="summary-grid">
-                    <p>Bus Stop — 200 m</p>
-                    <p>Grocery Store — 400 m</p>
-                    <p>Hospital — 1.2 km</p>
-                    <p>Pharmacy — 500 m</p>
+                <div class="essentials-grid">
+                    <div class="essential-card">
+                        <span class="ess-label">Bus Stop</span>
+                        <span class="ess-val">200 m</span>
+                    </div>
+                    <div class="essential-card">
+                        <span class="ess-label">Grocery Store</span>
+                        <span class="ess-val">400 m</span>
+                    </div>
+                    <div class="essential-card">
+                        <span class="ess-label">Hospital</span>
+                        <span class="ess-val">1.2 km</span>
+                    </div>
+                    <div class="essential-card">
+                        <span class="ess-label">Pharmacy</span>
+                        <span class="ess-val">350 m</span>
+                    </div>
                 </div>
-                <h2>Reviews</h2>
-                <div class="reviews-summary">
-                    <b><%= ReviewAverage %></b>
-                    <span><%= ReviewCount %> reviews</span>
+
+                <div class="reviews-header-row">
+                    <h2>Reviews</h2>
+                    <div class="reviews-rating-tag">
+                        <b><%= ReviewAverage %></b>
+                        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                        <small>(<%= ReviewCount %> reviews)</small>
+                    </div>
                 </div>
-                <asp:Repeater ID="rptReviews" runat="server">
-                    <ItemTemplate>
-                        <div class="review">
-                            <div class="review-head">
-                                <b><%# Eval("StudentName") %></b>
-                                <span><%# Eval("Stars") %></span>
-                                <em><%# Eval("DateText") %></em>
+
+                <div class="reviews-list">
+                    <asp:Repeater ID="rptReviews" runat="server">
+                        <ItemTemplate>
+                            <div class="review-card">
+                                <div class="review-card-head">
+                                    <div class="review-author-info">
+                                        <div class="author-avatar"><%# Eval("StudentName").ToString().Substring(0, 1) %></div>
+                                        <div class="author-meta">
+                                            <b><%# Eval("StudentName") %></b>
+                                            <small><%# Eval("College") %></small>
+                                        </div>
+                                    </div>
+                                    <span class="review-date"><%# Eval("DateText") %></span>
+                                </div>
+                                <div class="review-stars"><%# Eval("Stars") %></div>
+                                <p class="review-comment"><%# Eval("Comment") %></p>
+                                <div class="review-owner-reply" runat="server" visible='<%# Eval("OwnerReply") != null && !string.IsNullOrEmpty(Eval("OwnerReply").ToString()) %>'>
+                                    <strong>Owner Response</strong>
+                                    <p><%# Eval("OwnerReply") %></p>
+                                </div>
                             </div>
-                            <small class="review-college"><%# Eval("College") %></small>
-                            <p><%# Eval("Comment") %></p>
-                            <div class="review-reply" runat="server" Visible='<%# Eval("OwnerReply") != null %>'>
-                                <strong>Owner Response</strong>
-                                <span><%# Eval("OwnerReply") %></span>
-                            </div>
-                        </div>
-                    </ItemTemplate>
-                </asp:Repeater>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                </div>
             </section>
+
             <aside class="booking-card">
                 <h2><asp:Literal ID="litBookingRent" runat="server" /> <small>starting per month</small></h2>
                 <div class="booking-row">

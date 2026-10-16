@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Admin
@@ -30,7 +31,7 @@ namespace AVASTHANAM.Admin
             }
         }
 
-        // Collection + custom PropertyFilter delegate used as a real filter rule.
+        // Collection + custom PropertyFilter delegate used as a real filter rule (College OOP requirement).
         private void BindProperties()
         {
             string city = ddlCity.SelectedValue;
@@ -63,7 +64,7 @@ namespace AVASTHANAM.Admin
             BindProperties();
         }
 
-        // Approve / activate / deactivate / delete a listing.
+        // Approve / activate / deactivate / delete a listing with DB sync.
         protected void rptProperties_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int id = Convert.ToInt32(e.CommandArgument);
@@ -78,15 +79,18 @@ namespace AVASTHANAM.Admin
             if (e.CommandName == "approve")
             {
                 property.IsVerified = true;
+                DbHelper.SetPropertyVerified(id, true);
                 lblMessage.Text = property.Name + " approved.";
             }
             else if (e.CommandName == "toggle")
             {
                 property.IsActive = !property.IsActive;
+                DbHelper.SetPropertyActive(id, property.IsActive);
                 lblMessage.Text = property.Name + (property.IsActive ? " activated." : " deactivated.");
             }
             else if (e.CommandName == "delete")
             {
+                DbHelper.DeleteProperty(id);
                 SampleData.Properties.Remove(property);
                 lblMessage.Text = property.Name + " deleted.";
             }

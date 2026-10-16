@@ -474,8 +474,10 @@
     <Compile Include="Guest\Register.aspx.designer.cs">
       <DependentUpon>Guest\Register.aspx</DependentUpon>
     </Compile>
+    <Compile Include="DataAccess\DbHelper.cs" />
     <Compile Include="Models\Booking.cs" />
     <Compile Include="Models\Delegates.cs" />
+    <Compile Include="Models\EntityBase.cs" />
     <Compile Include="Models\NavItem.cs" />
     <Compile Include="Models\NotificationItem.cs" />
     <Compile Include="Models\Property.cs" />

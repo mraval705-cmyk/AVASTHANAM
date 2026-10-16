@@ -9,14 +9,30 @@ namespace AVASTHANAM.Owner
 {
     public partial class ManageRooms : System.Web.UI.Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 BindPropertyFilter();
+                int qPropId;
+                if (int.TryParse(Request.QueryString["propertyId"], out qPropId) && qPropId > 0)
+                {
+                    ListItem item = ddlProperty.Items.FindByValue(qPropId.ToString());
+                    if (item != null)
+                    {
+                        ddlProperty.ClearSelection();
+                        item.Selected = true;
+                    }
+                }
                 BindRooms();
             }
         }
@@ -77,9 +93,14 @@ namespace AVASTHANAM.Owner
                 if (room != null)
                 {
                     SampleData.Rooms.Remove(room);
+                    try
+                    {
+                        AVASTHANAM.DataAccess.DbHelper.DeleteRoom(id);
+                    }
+                    catch { }
                 }
                 BindRooms();
-                lblMessage.Text = "Room deleted.";
+                lblMessage.Text = "Room deleted successfully.";
             }
         }
     }

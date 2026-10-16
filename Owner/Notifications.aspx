@@ -7,19 +7,19 @@
         </div>
         <asp:Button ID="btnMarkAll" runat="server" Text="Mark all as read" CssClass="btn" OnClick="btnMarkAll_Click" />
     </div>
+
+    <asp:Label ID="lblMessage" runat="server" CssClass="msg" />
+
     <asp:Repeater ID="rptNotifications" runat="server">
         <ItemTemplate>
-            <div class='request-card <%# Eval("RowClass") %>'>
-                <div class="request-top">
-                    <div>
-                        <h3><%# Eval("Title") %></h3>
-                        <p><%# Eval("Message") %></p>
-                    </div>
-                    <span class="status pending"><%# Eval("BadgeText") %></span>
+            <div class='notif-card <%# Convert.ToBoolean(Eval("IsRead")) ? "read" : "unread" %>'>
+                <div class="notif-head">
+                    <span class="notif-title"><%# Eval("Title") %></span>
+                    <%# Convert.ToBoolean(Eval("IsRead")) ? "" : "<span class='notif-unread-dot'></span>" %>
                 </div>
-                <small><%# Eval("TimeAgo") %></small>
+                <div class="notif-message"><%# Eval("Message") %></div>
+                <div class="notif-time"><%# Eval("TimeAgo") %></div>
             </div>
         </ItemTemplate>
     </asp:Repeater>
-    <asp:Label ID="lblMessage" runat="server" CssClass="msg" />
 </asp:Content>

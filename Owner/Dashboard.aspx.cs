@@ -9,19 +9,37 @@ namespace AVASTHANAM.Owner
 {
     public partial class Dashboard : System.Web.UI.Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                SetGreeting();
                 BindStats();
                 BindRequests();
+                BindProperties();
             }
         }
 
-        // Stat cards are built from the shared SampleData collections.
+        private void SetGreeting()
+        {
+            int hour = DateTime.Now.Hour;
+            string timeGreet = "Good evening";
+            if (hour >= 5 && hour < 12) timeGreet = "Good morning";
+            else if (hour >= 12 && hour < 17) timeGreet = "Good afternoon";
+
+            lblGreeting.Text = timeGreet + ", " + OwnerName;
+        }
+
+        // Stat cards are built from the shared SampleData collections and Database.
         private void BindStats()
         {
             // Collections + custom delegate (PropertyFilter) used with SampleData.FilterProperties.
@@ -50,6 +68,15 @@ namespace AVASTHANAM.Owner
             rptRequests.DataBind();
         }
 
+        private void BindProperties()
+        {
+            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
+            List<Property> myProperties = SampleData.FilterProperties(ownerFilter).Take(3).ToList();
+
+            rptProperties.DataSource = myProperties;
+            rptProperties.DataBind();
+        }
+
         // Accept / Reject a request from the Repeater's LinkButtons.
         protected void rptRequests_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
@@ -58,6 +85,11 @@ namespace AVASTHANAM.Owner
             if (booking != null)
             {
                 booking.Status = e.CommandName == "accept" ? "Accepted" : "Rejected";
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.UpdateBookingStatus(id, booking.Status);
+                }
+                catch { }
             }
 
             BindStats();

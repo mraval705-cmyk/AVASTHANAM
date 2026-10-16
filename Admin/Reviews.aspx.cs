@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Admin
@@ -48,19 +49,20 @@ namespace AVASTHANAM.Admin
             litCount.Text = list.Count().ToString();
         }
 
-        // Remove a review from the shared list.
+        // Remove a review from database and shared list.
         protected void rptReviews_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "remove")
             {
                 int id = Convert.ToInt32(e.CommandArgument);
-                Review review = SampleData.Reviews.FirstOrDefault(r => r.Id == id);
+                DbHelper.DeleteReview(id);
 
+                Review review = SampleData.Reviews.FirstOrDefault(r => r.Id == id);
                 if (review != null)
                 {
                     SampleData.Reviews.Remove(review);
-                    lblMessage.Text = "Review removed.";
                 }
+                lblMessage.Text = "Review removed.";
             }
 
             BindReviews();

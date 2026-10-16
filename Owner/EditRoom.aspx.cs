@@ -3,13 +3,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Owner
 {
     public partial class EditRoom : System.Web.UI.Page
     {
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
         private Room room;
 
         protected void Page_Load(object sender, EventArgs e)
@@ -23,7 +31,18 @@ namespace AVASTHANAM.Owner
                 room = SampleData.Rooms.FirstOrDefault(r => r.Id == id);
                 if (room == null)
                 {
+                    lblMessage.CssClass = "msg error";
                     lblMessage.Text = "Room not found.";
+                    btnSave.Enabled = false;
+                    return;
+                }
+
+                Property prop = SampleData.GetProperty(room.PropertyId);
+                if (prop != null && !string.Equals(prop.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase))
+                {
+                    lblMessage.CssClass = "msg error";
+                    lblMessage.Text = "You do not have permission to edit this room.";
+                    btnSave.Enabled = false;
                     return;
                 }
 
@@ -45,7 +64,7 @@ namespace AVASTHANAM.Owner
 
         private void BindProperties()
         {
-            // Custom delegate (PropertyFilter) + SampleData.FilterProperties.
+            // Custom delegate (PropertyFilter) + SampleData.FilterProperties (College OOP requirement)
             PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
             ddlProperty.DataSource = SampleData.FilterProperties(ownerFilter);
             ddlProperty.DataTextField = "Name";
@@ -65,6 +84,7 @@ namespace AVASTHANAM.Owner
             room = SampleData.Rooms.FirstOrDefault(r => r.Id == id);
             if (room == null)
             {
+                lblMessage.CssClass = "msg error";
                 lblMessage.Text = "Room not found.";
                 return;
             }
@@ -72,12 +92,14 @@ namespace AVASTHANAM.Owner
             int capacity;
             if (!int.TryParse(txtCapacity.Text.Trim(), out capacity) || capacity <= 0)
             {
+                lblMessage.CssClass = "msg error";
                 lblMessage.Text = "Please enter a valid capacity.";
                 return;
             }
             decimal rent;
             if (!decimal.TryParse(txtRent.Text.Trim(), out rent))
             {
+                lblMessage.CssClass = "msg error";
                 lblMessage.Text = "Please enter a valid rent amount.";
                 return;
             }
@@ -93,8 +115,12 @@ namespace AVASTHANAM.Owner
             room.Rent = rent;
             room.Status = ddlStatus.SelectedValue;
 
+            // Update in SQL Server database via DbHelper
+            DbHelper.UpdateRoom(room);
+
             lblTitle.Text = "Edit Room " + room.Number;
             lblSubtitle.Text = room.PropertyName + " · " + room.Type;
+            lblMessage.CssClass = "msg success";
             lblMessage.Text = "Room updated successfully.";
         }
     }

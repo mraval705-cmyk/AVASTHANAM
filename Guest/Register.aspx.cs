@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Guest
@@ -9,6 +10,7 @@ namespace AVASTHANAM.Guest
     /// <summary>
     /// Registration screen for both roles (Figma frames 1:4501 and 1:4630).
     /// The Student / Owner cards swap the role-specific fields.
+    /// Connected to SQL Server LocalDB via DbHelper.
     /// </summary>
     public partial class Register : Page
     {
@@ -63,7 +65,9 @@ namespace AVASTHANAM.Guest
 
             string email = txtEmail.Text.Trim();
 
-            if (SampleData.Users.Any(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)))
+            // Check if email already registered in DB or in-memory
+            if (DbHelper.GetUserByEmail(email) != null ||
+                SampleData.Users.Any(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase)))
             {
                 lblMessage.Text = "An account with this email already exists.";
                 return;
@@ -81,19 +85,17 @@ namespace AVASTHANAM.Guest
                 return;
             }
 
-            int newId = SampleData.Users.Count == 0 ? 1 : SampleData.Users.Max(u => u.Id) + 1;
-
             // Build the account with the fields that belong to the selected role.
             UserAccount user = new UserAccount
             {
-                Id = newId,
                 FullName = txtFullName.Text.Trim(),
                 Email = email,
                 Phone = txtPhone.Text.Trim(),
                 Password = txtPassword.Text,
                 Role = SelectedRole,
                 Status = "Active",
-                JoinedOn = DateTime.Now
+                JoinedOn = DateTime.Now,
+                PropertyCount = 0
             };
 
             if (SelectedRole == "Owner")
@@ -108,7 +110,16 @@ namespace AVASTHANAM.Guest
                 user.City = ddlStudentCity.SelectedValue;
             }
 
-            SampleData.Users.Add(user);
+            // 1. Insert into SQL Server LocalDB via DbHelper
+            bool dbSuccess = DbHelper.RegisterUser(user);
+
+            // 2. Also ensure in-memory sample collection has the account
+            if (!SampleData.Users.Any(u => string.Equals(u.Email, user.Email, StringComparison.OrdinalIgnoreCase)))
+            {
+                int newId = SampleData.Users.Count == 0 ? 1 : SampleData.Users.Max(u => u.Id) + 1;
+                user.Id = newId;
+                SampleData.Users.Add(user);
+            }
 
             // Send the new user to sign-in with the matching tab pre-selected.
             Response.Redirect("Login.aspx?registered=1&role=" + SelectedRole);

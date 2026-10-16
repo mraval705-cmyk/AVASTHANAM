@@ -3,6 +3,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Guest
@@ -10,6 +11,7 @@ namespace AVASTHANAM.Guest
     /// <summary>
     /// Shared login screen for students and owners (Figma frames 1:4257 / 20:123).
     /// The Student / Owner tabs decide which role is being signed in.
+    /// Connected to SQL Server LocalDB via DbHelper.
     /// </summary>
     public partial class Login : Page
     {
@@ -85,18 +87,34 @@ namespace AVASTHANAM.Guest
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
-            UserAccount user = SampleData.Users.FirstOrDefault(u =>
-                string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase));
+            // 1. Authenticate with SQL Server database via DbHelper
+            UserAccount user = DbHelper.AuthenticateUser(email, password, SelectedRole);
 
-            // 1. The account must exist, be active and the password must match.
-            if (user == null || user.Password != password || user.Status != "Active")
+            // Fallback to in-memory collection if database query returned null
+            if (user == null)
             {
-                lblMessage.Text = "Invalid email or password. Demo password is 'password123'.";
+                user = SampleData.Users.FirstOrDefault(u =>
+                    string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase) &&
+                    u.Password == password && u.Status == "Active");
+            }
+
+            // If still null, check if account exists in database to give a helpful message
+            if (user == null)
+            {
+                UserAccount existing = DbHelper.GetUserByEmail(email) ??
+                                       SampleData.Users.FirstOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase));
+                if (existing != null)
+                {
+                    lblMessage.Text = "Incorrect password. Demo password is 'password123'.";
+                }
+                else
+                {
+                    lblMessage.Text = "No active account found with this email. Please check your credentials or register.";
+                }
                 return;
             }
 
-            // 2. The account role must match the tab the user selected, so switching
-            //    tabs can never silently sign in as the other role.
+            // 2. The account role must match the tab the user selected
             if (user.Role != SelectedRole)
             {
                 lblMessage.Text = "This account is registered as " + user.Role +

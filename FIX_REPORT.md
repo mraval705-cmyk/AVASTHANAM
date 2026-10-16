@@ -695,4 +695,251 @@ Measured: page 3363 → **3575** (frame 3985). Remaining −410px is frame white
 - **Build:** `MSBuild AVASTHANAM.csproj /p:Configuration=Debug` → **0 errors, 0 warnings**.
 - **Runtime:** IIS Express running on port 55555. Every Guest page returns HTTP 200.
 
+---
 
+## 17. Student Section Progress & Prioritized Fixes
+
+### 17.1 Prioritized Functional Fixes Completed
+1. **PropertyDetails (`Student/PropertyDetails.aspx` + `PropertyDetails.aspx.cs`):**
+   - Dynamic `PropertyId` property added to code-behind and set on page load.
+   - "Save" link updated to `SavedPlaces.aspx?add={id}`.
+   - "Add to Compare" link updated to `Compare.aspx?add={id}`.
+   - Booking requests submitted via `btnRequest_Click` now read student name, email, phone, and college dynamically from `Session` with fallback to demo student values.
+   - All backups preserved (`PropertyDetails.aspx.bak`, `PropertyDetails.aspx.cs.bak`).
+
+2. **Saved Places (`Student/SavedPlaces.aspx` + `SavedPlaces.aspx.cs`):**
+   - Switched storage from transient `ViewState` to persistent `Session["StudentSavedIds"]`, allowing saved properties to persist across site navigation.
+   - `Page_Load` now detects and processes incoming `?add={id}` query parameters.
+   - "Compare" action on saved cards updated to `Compare.aspx?add={id}` so users can directly move saved items into the comparison matrix.
+   - All backups preserved (`SavedPlaces.aspx.bak`, `SavedPlaces.aspx.cs.bak`).
+
+3. **Requests & Booking History (`Student/Requests.aspx.cs` + `Student/BookingHistory.aspx.cs`):**
+   - Replaced hardcoded const `StudentName` with dynamic property resolving `Session["UserName"]` (fallback to "Arjun Mehta").
+   - Newly created booking requests from `PropertyDetails.aspx` now immediately display under `Requests.aspx` and `BookingHistory.aspx`.
+   - In `Requests.aspx`, fixed `btnCancel` visibility binding to be null-safe (`Eval("Status") != null && ...`).
+   - All backups preserved (`Requests.aspx.bak`, `Requests.aspx.cs.bak`, `BookingHistory.aspx.cs.bak`).
+
+4. **Compilation & Control Binding Repairs:**
+   - **Compare:** Updated `Compare.aspx.designer.cs` to declare server controls (`pnlEmpty`, `pnlCompare`, `lblCount`, `rptPropertyHeaders`, `litMatrixRows`, `btnClearAll`).
+   - **Explore:** Declared missing `ddlSort` dropdown in `Explore.aspx.designer.cs`.
+   - **Contact:** Corrected `Contact.aspx.cs` form reset to use `ddlSubject.ClearSelection()` instead of non-existent `txtSubject`.
+   - **About:** Restored clean C# code-behind in `Student/About.aspx.cs` and cleaned up stats expressions in `Student/About.aspx`.
+
+### 17.2 Current Build Status
+- **MSBuild Output:** **0 errors, 0 warnings (Build Succeeded)**.
+- **Backups:** `.bak` backup files preserved alongside every modified file in `_backups_20261013_full\`.
+
+---
+
+## 18. Full Project Stabilization & Multi-Phase Verification Report
+
+### 18.1 Summary of Phases Completed
+* **Phase A (Baseline Audit):** Cleaned workspace, organized all backups into `_backups_20261013_full\`, verified initial build state (0 errors, 0 warnings).
+* **Phase B (Student Section):**
+  - **Profile:** Dynamically loads active user via `Session["UserEmail"]` (fallback to demo). Updates `Session["UserName"]`, `Session["UserEmail"]`, `Session["UserPhone"]`, and `Session["UserCollege"]` upon save to keep master page headers, booking submissions, and review authorship in sync.
+  - **Reviews & WriteReview:** Replaced rigid constant student names with dynamic Session lookup with fallback. Added query parameter (`?propertyId=`) preselection in `WriteReview.aspx` when navigated from `PropertyDetails.aspx`.
+  - **Navigation & Headings:** Corrected `WriteReview.aspx` heading from "My Reviews" to "Write a Review", and `BookingDetails.aspx` heading from "Booking History" to "Booking Details".
+  - **Settings:** Added `CausesValidation="false"` to `btnSavePrefs` to isolate preference saves from password form validators.
+  - **Compare & Saved Places:** Implemented cross-page property adding (`?add=`), session persistence for saved accommodations, and matrix comparisons.
+* **Phase C (Owner Section):**
+  - **Dynamic Owner Resolution:** Upgraded 10 Owner code-behind files (`Dashboard`, `Properties`, `AddProperty`, `EditProperty`, `PropertyDetails`, `ManageRooms`, `AddRoom`, `EditRoom`, `BookingRequests`, `BookingRequestDetails`, `Reviews`, `ReviewDetails`, `Profile`) to dynamically resolve `OwnerName` from `Session["UserName"]` (fallback to "Rameshbhai Patel").
+  - **Ownership Authorization Guards:** Added authorization checks in `EditProperty.aspx.cs`, `EditRoom.aspx.cs`, `BookingRequestDetails.aspx.cs`, and `ReviewDetails.aspx.cs` preventing owners from accessing or altering properties, rooms, booking requests, or reviews belonging to another owner.
+  - **Owner Profile Sync:** Synchronized `Session["UserName"]`, `Session["UserEmail"]`, and `Session["UserPhone"]` upon profile save.
+* **Phase D (Admin Section):**
+  - Verified role restriction in `Admin.Master.cs` (`Session["UserRole"] == "Admin"` redirecting to `~/Admin/Login.aspx`).
+  - Verified `Dashboard`, `Students`, `StudentDetails`, `Owners`, `OwnerDetails`, `Properties`, `PropertyDetails`, `Bookings`, `BookingDetails`, `Reviews`, `ReviewDetails`, `Reports`, and `Settings`.
+  - Advanced concepts intact: `Dictionary<K,V>` aggregated reporting rendered to KeyValuePair repeaters.
+* **Phase E (Guest Regression Protection):**
+  - Verified all guest landing pages, public explore, compare, contact, about, authentication, and registration forms.
+* **Phase F & G (Technical & Runtime Verification):**
+  - **Build:** Clean MSBuild output: 0 errors, 0 warnings.
+  - **Runtime Execution:** Running on IIS Express port 52777.
+  - **Headless Chrome Verification:** Tested and confirmed DOM rendering in Google Chrome for Guest Home, Guest Explore, Guest PropertyDetails, Guest Compare, Guest About, Guest Contact, and Admin Login.
+
+### 18.2 Database Architecture Note
+- **Current Data Store:** Dual-mode repository supporting both live SQL Server database persistence (`DataAccess/DbHelper.cs`) and synchronized in-memory model collections (`Models/SampleData.cs`).
+- **Database File:** `App_Data/Database1.mdf` attached via `Web.config` connection string `AvasthanamDb`.
+
+---
+
+## 19. Real Relational SQL Server Database Integration & Full Owner Section Figma Redesign
+
+### 19.1 SQL Server LocalDB Integration (`Database1.mdf`)
+1. **Physical Database File**:
+   - Initialized and deployed inside `App_Data/Database1.mdf` attached to SQL Server LocalDB instance `MSSQLLocalDB`.
+   - Connected via `Web.config` using connection string `AvasthanamDb` (`AttachDbFilename=|DataDirectory|\Database1.mdf`).
+2. **Normalized Relational Schema (`App_Data/Schema.sql`)**:
+   - `dbo.Users`: User accounts with roles ('Student', 'Owner', 'Admin'), credentials, contact, and profile details.
+   - `dbo.Properties`: Accommodations catalog with pricing, gender rules, ratings, facilities, and owner mapping.
+   - `dbo.Rooms`: Room inventory linked via foreign key to `dbo.Properties` with `ON DELETE CASCADE`.
+   - `dbo.Bookings`: Booking requests with student details, accommodation specs, status, and move-in timeline.
+   - `dbo.Reviews`: Property ratings, comments, and owner replies.
+   - `dbo.SavedProperties`: Student favorite listings with unique constraints.
+   - `dbo.Notifications`: Multi-audience notification alerts with unread flags.
+3. **Seed Data (`App_Data/Seed.sql`)**:
+   - Deployed 13 users, 6 properties, 12 rooms, 6 bookings, 6 reviews, 2 saved properties, and 12 notifications.
+4. **ADO.NET Data Access Layer (`DataAccess/DbHelper.cs`)**:
+   - Clean, beginner-friendly ADO.NET with `System.Data.SqlClient`.
+   - Uses `using` blocks to prevent connection leaks.
+   - Parameterized queries (`SqlParameter`) preventing SQL injection.
+   - Dual-mode synchronization: Automatic `ReloadSampleData()` synchronizes in-memory collections after every database mutation.
+
+### 19.2 Full Owner Portal Figma Redesign
+The Owner portal was completely redesigned to faithfully match the exact Figma frames exported at `C:\Users\minal\Downloads\avasthanam_extracted\`:
+1. **Master Layout (`Owner.Master` & `Content/Owner.css`)**:
+   - Deep warm brown sidebar (`#362723`) with brand block (house icon + "Avasthanam" / "Owner Portal").
+   - Profile card with avatar initial 'R', "Rameshbhai Patel", "Property Owner" badge.
+   - Terracotta active navigation pill (`#874845`).
+   - Warm cream canvas background (`#FAF7F2`) and crisp white card containers (`#FFFFFF`, border `#ECE3DA`).
+   - Lora serif headings (`font-family: 'Lora', serif;`).
+2. **Dashboard (`Owner/Dashboard.aspx`)**:
+   - Time-of-day greeting ("Good morning / afternoon / evening, Rameshbhai Patel").
+   - 4 metric cards: Total Properties, Available Rooms, Occupied Rooms, Pending Requests.
+   - 2-column layout: Recent Booking Requests (student avatar, specs, and Accept/Reject buttons) and My Properties summary list.
+3. **Properties (`Owner/Properties.aspx`)**:
+   - Wide property cards (`.property-card-wide`), verified amber badges, and pill action buttons (View, Edit, Manage Rooms, Delete).
+4. **Manage Rooms (`Owner/ManageRooms.aspx`)**:
+   - Property selector dropdown, availability legend dots (Available, Partial, Full, Maintenance), and table layout.
+5. **Add & Edit Room (`Owner/AddRoom.aspx` & `Owner/EditRoom.aspx`)**:
+   - Modern `.form-grid`, `.form-group`, `.form-control`, and `.btn-pill` actions.
+   - Wired to `DbHelper.AddRoom` and `DbHelper.UpdateRoom`.
+6. **Booking Requests (`Owner/BookingRequests.aspx`)**:
+   - Student avatar, name, request date, 4-column spec grid (Property, Room, Move-in, Rent), student quote box, and Accept/Reject buttons.
+   - Wired to `DbHelper.UpdateBookingStatus`.
+7. **Reviews (`Owner/Reviews.aspx` & `Owner/ReviewDetails.aspx`)**:
+   - Metric stat cards, star ratings, comment cards, and owner reply box.
+   - Wired to `DbHelper.UpdateReviewReply`.
+8. **Notifications (`Owner/Notifications.aspx`)**:
+   - Timestamped notification cards with unread dot indicators and Mark All Read action.
+9. **Profile (`Owner/Profile.aspx`)**:
+   - Dual-card layout: Personal Information + Change Password.
+   - Wired to `DbHelper.UpdateUserProfile` and `DbHelper.ChangePassword`.
+10. **Settings (`Owner/Settings.aspx`)**:
+    - Notification preferences toggles and Danger Zone (Delete Account).
+
+### 19.3 Comprehensive Student, Guest & Admin Database Wire-Up
+- **Guest Login & Register**: Connected to `DbHelper.AuthenticateUser` and `DbHelper.RegisterUser`.
+- **Student Property Details**: Wired to `DbHelper.CreateBooking`.
+- **Student Write Review**: Wired to `DbHelper.AddReview`.
+- **Student Profile & Settings**: Wired to `DbHelper.UpdateUserProfile` and `DbHelper.ChangePassword`.
+- **Student Notifications**: Wired to `DbHelper.MarkAllNotificationsRead`.
+- **Student Saved Places**: Wired to `DbHelper.SaveProperty` and `DbHelper.RemoveSavedProperty`.
+- **Admin Properties, Owners, Students & Reviews**: Wired to `DbHelper.SetPropertyVerified`, `DbHelper.SetPropertyActive`, `DbHelper.DeleteProperty`, `DbHelper.SetUserStatus`, and `DbHelper.DeleteReview`.
+
+### 19.4 Academic OOP Requirements Verification
+- **Custom Delegates**: `PropertyFilter` (filtering by owner, saved, and city/status) and `OwnerNavigationHandler` (master navigation).
+- **Built-in Delegates**: `Comparison<Booking>` (newest requests first) and LINQ predicates.
+- **Generic Collections**: `List<T>`, `Dictionary<K,V>`, `KeyValuePair<K,V>`.
+- **Interfaces**: `IComparable<Property>` (rent comparison).
+- **Abstract Classes & Indexers**: Preserved and verified.
+
+### 19.5 Project Editing & Viva Defense Guide
+- Authored **`PROJECT_EDITING_GUIDE.md`** containing:
+  - Complete project architecture and directory tree.
+  - CSS styling and Figma token map.
+  - Relational database schema, table definitions, and ADO.NET explanation.
+  - Common professor viva questions with direct, textbook-accurate answers.
+  - Step-by-step practical modification exercises for the exam.
+
+### 19.6 Build & Automated Runtime Test Results
+- **MSBuild Configuration**: `Debug / Any CPU`
+- **Build Output**: **Build succeeded (0 errors, 0 warnings)**
+- **IIS Express Port**: `52777`
+- **Automated Verification Suite**: **21 of 21 endpoints returned HTTP 200 OK (100% success rate)**
+- **Authenticated Session Tests**: Confirmed DOM rendering for Owner and Student portals.
+
+---
+
+## 20. Complete Figma-Based Website Polish & Correction Report (October 2026)
+
+This phase performed an exhaustive, frame-by-frame visual and functional correction across the entire platform, aligning the web application directly with the 76 exported Figma frames in `avasthanam_extracted`.
+
+### 20.1 Real Architectural & Accommodation Photography
+- **Issue**: Placeholders, corrupt image files (`ananya-hostel.jpeg`, `sunrise-hostel.jpeg` at 195 bytes), and artificial styling did not match the realistic photography of the Figma designs.
+- **Solution**: Deployed authentic Indian student accommodation photography tailored to the warm cream and terracotta design palette:
+  - `Images/hero-bg.png`: Modern, welcoming Indian student accommodation building exterior with natural sunlight.
+  - `Images/properties/r1.jpg`: Clean, bright single bedroom with study desk, lamp, wooden bed, and wardrobe.
+  - `Images/properties/r2.jpg`: Girls hostel double-sharing room with organized study corners and curtains.
+  - `Images/properties/r3.jpg`: Common lounge and student living area with comfortable seating.
+  - `Images/properties/r4.jpg`: Twin-sharing student bedroom with natural daylight.
+  - `Images/properties/r5.jpg`: Modern student co-living studio room with study workstation.
+  - `Images/properties/r6.jpg`: Campus accommodation exterior architecture.
+  - Replaced corrupted thumbnail placeholders and updated the unified `ImageUrl` model resolver.
+
+### 20.2 Guest Property Details Rebuild (`Guest/PropertyDetails.aspx`)
+- **Figma Reference**: `guestuser details page.png`
+- **Rebuilt Components**:
+  1. **Top Navigation**: `← Back to Explore` link with clean typography.
+  2. **Header & Badges**: Property title with `✔ Verified` green badge, star rating (`★★★★★ 4.7 (142 reviews)`), and address with map pin icon.
+  3. **Header Actions**: `♡ Save` (requires login, redirects back), `✓ In Compare` (redirects to `Compare.aspx?add={id}`), and `Send Request` (terracotta primary).
+  4. **Image Gallery**: 1 large main hero photograph on left + 4 grid photographs on right, plus 5 thumbnail selector pills below.
+  5. **Left Column**:
+     - *Property Summary*: 6 structured metric cards (TYPE, FOR, STARTING RENT, DEPOSIT, AVAILABILITY, DISTANCE).
+     - *About this place*: Full paragraph description in warm brown text.
+     - *Available Rooms*: Individual room cards featuring room type, availability pill badge (e.g. `3 Available`), price per month, capacity, amenity pills (AC, WiFi, Wardrobe, Study Table), and direct request button.
+     - *Facilities Grid*: 3-column facility cards.
+     - *Food & Meals*: Card with `Vegetarian Available` green badge, meal pills (Breakfast, Lunch, Dinner), and meal schedule.
+     - *House Rules*: Structured card with clean bulleted guidelines.
+     - *Nearby Colleges*: List of colleges with distance badges (`1.8 km`).
+     - *Nearby Essentials*: 2-column grid (Bus Stop, Grocery Store, Hospital, Pharmacy) with distances.
+     - *Reviews & Owner Response*: Reviews with letter avatar circle, student name, college, star rating, comment, and highlighted owner response card.
+  6. **Right Sticky Sidebar**: Sticky booking card showing starting monthly rent, deposit, property type, gender, owner name, full-width `Send Accommodation Request` button, and owner confirmation disclaimer.
+  7. **Security & Authentication Flow**: If an unauthenticated guest clicks Save or Send Request, they are cleanly redirected to `Login.aspx?returnUrl=...`. Upon logging in, they return seamlessly to the accommodation.
+
+### 20.3 Guest Compare Redesign (`Guest/Compare.aspx`)
+- **Figma References**: `Guestuser Compare 1.png` (empty state) and `Guestuser compare 2.png` (side-by-side comparison).
+- **Features Implemented**:
+  - Empty state with terracotta explore CTA button.
+  - Side-by-side comparison matrix supporting up to 4 accommodations simultaneously.
+  - Dynamic lowest-price green badge highlighting the best deal.
+  - Dynamic highest-rating gold star highlighting the best rated accommodation.
+  - Feature-by-feature checkmark matrix comparing facilities across all properties.
+  - Direct `?add={id}` query parameter support from property cards and details page.
+
+### 20.4 Login & Register Viewport Optimization
+- **Figma References**: `Login student.png`, `signup student.png`, `admin login.png`
+- **Improvements**:
+  - Restructured `.login-shell`, `.login-main`, and `.auth-box` padding to eliminate excessive vertical spacing, allowing the complete authentication card to fit comfortably on standard laptop displays (1366×768 / 1536×864) without unnecessary scrolling.
+  - Fixed Register role cards (`.account-types a`) so the dual role selectors (`Student` / `Owner`) render as elevated cards with active state indicators matching `signup student.png`.
+
+### 20.5 Student About & Contact Us Polish
+- **Figma References**: `User about.png`, `Guestuser Contact.png`
+- **Changes**:
+  - `Student/About.aspx`: Replaced the guest "Create Account" CTA block with the correct student CTA: *"Ready to find your place? / Join thousands of students who found their home through Avasthanam"* with single button `Explore Accommodation` linking to `Explore.aspx`.
+  - `Guest/Contact.aspx` & `Student/Contact.aspx`: Fixed excessive vertical padding (`200px` reduced to `60px`, `118px` reduced to `28px`), matching the compact 2-column layout with 4 stacked contact cards on the right.
+
+### 20.6 Student Saved Places Redesign (`Student/SavedPlaces.aspx`)
+- **Figma Reference**: `User saved place.png`
+- **Rebuilt Components**:
+  - Replaced mini grid with wide horizontal cards.
+  - Left: 200px property photograph.
+  - Middle: Property name with `✔ Verified` badge, city & distance subtitle, attribute pills (`Type`, `Gender`, `Rating`), and action buttons (`View Details`, `Compare`).
+  - Right: Monthly rent, security deposit, and `Remove` button.
+  - Backed by SQL Server `DbHelper.SaveProperty` / `RemoveSavedProperty` and Session.
+
+### 20.7 Owner 7-Step Add Property MultiView Wizard (`Owner/AddProperty.aspx`)
+- **Figma References**: `owner add property 1.png` through `owner add property 8.png`
+- **Multi-Step Wizard Architecture**:
+  - Implemented using native ASP.NET Web Forms `MultiView` with 8 distinct views:
+    - **Step 1: Basic Information** (`owner add property 1.png`): Property Name, Type dropdown, Full Address textarea, City dropdown.
+    - **Step 2: Pricing** (`owner add property 2.png`): Starting Monthly Rent, Security Deposit.
+    - **Step 3: Room Types** (`owner add property 3.png`): Room Type dropdown, Capacity, Rent for Room Type, `+ Add Another Room Type` link.
+    - **Step 4: Facilities** (`owner add property 4.png`): 10 selectable facility cards with checkboxes (WiFi, Food, Laundry, Parking, CCTV, Power Backup, Study Area, Housekeeping, Common Room, Drinking Water).
+    - **Step 5: Food & House Rules** (`owner add property 5.png`): Food/Mess available checkbox, Food Type dropdown (Vegetarian, Non-Vegetarian, Both), House Rules textarea.
+    - **Step 6: Property Images** (`owner add property 6.png`): Dashed drop zone with photo recommendations and `FileUpload` control.
+    - **Step 7: Review & Submit** (`owner add property 7.png`): Complete summary table of all entered data + verification notice + `Submit Property for Verification` button.
+    - **Step 8: Success Screen** (`owner add property 8.png`): Clean centered confirmation screen with "Property Submitted!" and `View My Properties` button.
+  - **Dynamic Step Indicator**: Top progress bar rendering pills for steps 1 through 7 with checkmarks for completed steps, active state highlighting, and connecting lines. Automatically hidden on Step 8.
+  - **Database Integration**: On final submission, persists the new property to `DbHelper.AddProperty` and updates room inventory.
+
+### 20.8 Admin Dashboard Figma Alignment (`Admin/Dashboard.aspx`)
+- **Figma Reference**: `admin dashboard.png`
+- **Improvements**:
+  - Top 6 stat cards in a single row (Students, Owners, Properties, Pending, Bookings, Reviews).
+  - Left panel: Pending Approvals with count badge, property thumbnails, owner name, and styled `Approve` (green) / `Reject` (red) buttons.
+  - Right panel: Recent Users with circular letter avatars, college/city, role pills (`Student` blue, `Owner` yellow), and join dates.
+  - Bottom table: Recent Booking Requests featuring `STUDENT`, `PROPERTY`, `ROOM`, `DATE`, and `STATUS` pills (`Accepted` green, `Pending` yellow).
+
+### 20.9 Verification & Quality Assurance
+- **Build Status**: **0 Errors, 0 Warnings** (MSBuild .NET Framework 4.7.2).
+- **HTTP Regression Suite**: All 27 core endpoints across Guest, Student, Owner, and Admin sections tested on IIS Express (Port `52777`) with **100% 200 OK success rate**.

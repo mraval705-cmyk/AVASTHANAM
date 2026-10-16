@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
@@ -10,7 +11,14 @@ namespace AVASTHANAM.Student
     // My Requests page: status tabs plus cancel for pending requests.
     public partial class Requests : Page
     {
-        private const string StudentName = "Arjun Mehta";
+        private string StudentName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Arjun Mehta";
+            }
+        }
 
         // Small view-model used to render the status filter tabs.
         public class StatusTab
@@ -86,6 +94,9 @@ namespace AVASTHANAM.Student
             if (e.CommandName == "Cancel")
             {
                 int id = int.Parse(e.CommandArgument.ToString());
+
+                // Update in SQL Server Database via DbHelper
+                DbHelper.UpdateBookingStatus(id, "Cancelled");
 
                 // Update the shared booking so the change is visible everywhere.
                 Booking booking = SampleData.Bookings.FirstOrDefault(b => b.Id == id);

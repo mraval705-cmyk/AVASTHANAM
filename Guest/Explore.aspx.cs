@@ -96,6 +96,12 @@ namespace AVASTHANAM.Guest
             return property.Facilities != null && property.Facilities.Contains(facility);
         }
 
+        protected bool IsInCompare(int propertyId)
+        {
+            var list = Session["GuestCompareIds"] as List<int>;
+            return list != null && list.Contains(propertyId);
+        }
+
         protected void btnFilter_Click(object sender, EventArgs e)
         {
             BindProperties();

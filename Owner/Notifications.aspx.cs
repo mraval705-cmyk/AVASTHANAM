@@ -31,11 +31,17 @@ namespace AVASTHANAM.Owner
 
         protected void btnMarkAll_Click(object sender, EventArgs e)
         {
-            // Mark every owner notification as read.
+            // Mark every owner notification as read in memory and in database.
             foreach (NotificationItem item in SampleData.GetNotifications("Owner"))
             {
                 item.IsRead = true;
             }
+
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.MarkAllNotificationsRead("Owner");
+            }
+            catch { }
 
             BindNotifications();
             lblMessage.Text = "All notifications marked as read.";

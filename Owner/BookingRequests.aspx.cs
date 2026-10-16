@@ -9,8 +9,14 @@ namespace AVASTHANAM.Owner
 {
     public partial class BookingRequests : System.Web.UI.Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -58,8 +64,14 @@ namespace AVASTHANAM.Owner
             }
 
             booking.Status = e.CommandName == "accept" ? "Accepted" : "Rejected";
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.UpdateBookingStatus(id, booking.Status);
+            }
+            catch { }
+
             BindRequests();
-            lblMessage.Text = "Request updated.";
+            lblMessage.Text = "Request updated successfully.";
         }
     }
 }

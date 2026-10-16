@@ -1,76 +1,139 @@
 <%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Student.Master.cs" Inherits="AVASTHANAM.Student.StudentMaster" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%: Page.Title %> | Avasthanam</title>
-    <link href="~/Content/Figma.css" rel="stylesheet" runat="server" />
-    <link href="~/Content/Explore.css" rel="stylesheet" runat="server" />
-    <link href="~/Content/GuestPages.css" rel="stylesheet" runat="server" />
-    <link href="~/Content/Student.css" rel="stylesheet" runat="server" />
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
     <form id="form1" runat="server">
-        <header class="student-nav">
-            <a class="s-brand" href="../Student/Home.aspx">
-                <b>⌂</b>
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <header class="site-header student-site-header">
+            <a class="brand" runat="server" href="~/Student/Home.aspx">
+                <img src="~/Images/logo-icon.png" runat="server" alt="Avasthanam" class="brand-mark-img" width="38" height="38" />
                 <span>
                     <strong>अवस्थानम्</strong>
                     <small>AVASTHANAM</small>
                 </span>
             </a>
-            <nav>
-                <a href="../Student/Home.aspx">Home</a>
-                <a href="../Student/Explore.aspx">Explore</a>
-                <a href="../Student/Compare.aspx">Compare</a>
-                <a href="../Student/About.aspx">About</a>
-                <a href="../Student/Contact.aspx">Contact</a>
+            <button class="menu-toggle" type="button" onclick="document.querySelector('.student-nav-links').classList.toggle('open')">☰</button>
+            <nav class="main-nav student-nav-links">
+                <a href="Home.aspx" class="<%= GetActiveClass("Home.aspx") %>">Home</a>
+                <a href="Explore.aspx" class="<%= GetActiveClass("Explore.aspx") %>">Explore</a>
+                <a href="Compare.aspx" class="<%= GetActiveClass("Compare.aspx") %>">Compare</a>
+                <a href="About.aspx" class="<%= GetActiveClass("About.aspx") %>">About</a>
+                <a href="Contact.aspx" class="<%= GetActiveClass("Contact.aspx") %>">Contact</a>
             </nav>
-            <div class="student-actions">
-                <a href="../Student/SavedPlaces.aspx">♡</a>
-                <button type="button" onclick="document.getElementById('profileMenu').classList.toggle('show')"><asp:Label ID="lblUserInitial" runat="server" Text="A" /></button>
-                <div class="profile-menu" id="profileMenu">
-                    <strong><asp:Label ID="lblUserName" runat="server" Text="Arjun Mehta" /></strong>
-                    <small><asp:Label ID="lblUserEmail" runat="server" Text="arjun@ldce.ac.in" /></small>
-                    <a href="../Student/Profile.aspx">My Profile</a>
-                    <a href="../Student/SavedPlaces.aspx">Saved Places</a>
-                    <a href="../Student/Requests.aspx">My Requests</a>
-                    <a href="../Student/BookingHistory.aspx">Booking History</a>
-                    <a href="../Student/Reviews.aspx">My Reviews</a>
-                    <a href="../Student/Notifications.aspx">Notifications</a>
-                    <a href="../Student/Settings.aspx">Settings</a>
-                    <a href="../Logout.aspx">Sign Out</a>
+            <div class="student-header-actions">
+                <a class='nav-heart <%= IsSavedActive() ? "active" : "" %>' href="SavedPlaces.aspx" title="Saved Places">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill='<%= IsSavedActive() ? "#8b4a47" : "none" %>' stroke="#8b4a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <div class="profile-menu-container">
+                    <button type="button" class="student-avatar-btn" id="btnProfileMenu" onclick="toggleStudentMenu(event)">
+                        <asp:Label ID="lblUserInitial" runat="server" Text="A" />
+                    </button>
+                    <div class="student-profile-dropdown" id="studentProfileMenu">
+                        <div class="sp-user-header">
+                            <strong class="sp-name"><asp:Label ID="lblUserName" runat="server" Text="Arjun Mehta" /></strong>
+                            <span class="sp-role">Student</span>
+                            <asp:Label ID="lblUserEmail" runat="server" style="display:none;" />
+                        </div>
+                        <div class="sp-divider"></div>
+                        <ul class="sp-links">
+                            <li><a href="Profile.aspx">My Profile</a></li>
+                            <li><a href="SavedPlaces.aspx">Saved Places</a></li>
+                            <li><a href="Requests.aspx">My Requests</a></li>
+                            <li><a href="BookingHistory.aspx">Booking History</a></li>
+                            <li><a href="Reviews.aspx">My Reviews</a></li>
+                            <li><a href="Notifications.aspx">Notifications</a></li>
+                            <li><a href="Settings.aspx">Settings</a></li>
+                        </ul>
+                        <div class="sp-divider"></div>
+                        <a href="../Logout.aspx" class="sp-signout">Sign Out</a>
+                    </div>
                 </div>
             </div>
         </header>
+
         <asp:ContentPlaceHolder ID="MainContent" runat="server" />
-        <footer class="student-footer">
-            <div>
-                <strong>अवस्थानम्</strong>
-                <p>एक स्थान, जहाँ अपनापन मिले<br /><i>A Place to Belong</i></p>
+
+        <footer class="site-footer" id="contact">
+            <div class="footer-grid container-wide">
+                <div>
+                    <a class="brand footer-brand" runat="server" href="~/Student/Home.aspx">
+                        <img src="~/Images/logo-icon.png" runat="server" alt="Avasthanam" class="brand-mark-img" width="38" height="38" />
+                        <span>
+                            <strong>अवस्थानम्</strong>
+                            <small>AVASTHANAM</small>
+                        </span>
+                    </a>
+                    <p class="footer-tagline">एक स्थान, जहाँ अपनापन मिले<br /><em>A Place to Belong</em></p>
+                    <p class="footer-desc">Verified, trustworthy accommodation for students and working professionals across India.</p>
+                </div>
+                <div>
+                    <h4>EXPLORE</h4>
+                    <a href="Explore.aspx">Search Accommodation</a>
+                    <a href="Compare.aspx">Compare Properties</a>
+                    <a href="About.aspx">About Us</a>
+                    <a href="Contact.aspx">Contact Us</a>
+                </div>
+                <div>
+                    <h4>FOR OWNERS</h4>
+                    <a href="../Guest/Register.aspx?role=Owner">List Your Property</a>
+                    <a href="../Guest/Login.aspx?role=Owner">Owner Login</a>
+                    <a href="../Owner/BookingRequests.aspx">Manage Bookings</a>
+                </div>
+                <div>
+                    <h4>LEGAL</h4>
+                    <a href="About.aspx">Privacy Policy</a>
+                    <a href="About.aspx">Terms &amp; Conditions</a>
+                </div>
             </div>
-            <div>
-                <b>EXPLORE</b>
-                <a href="../Student/Explore.aspx">Search Accommodation</a>
-                <a href="../Student/Compare.aspx">Compare Properties</a>
-                <a href="../Student/About.aspx">About Us</a>
-                <a href="../Student/Contact.aspx">Contact Us</a>
+            <div class="footer-divider container-wide">
+                <span class="footer-divider-icon">✻</span>
             </div>
-            <div>
-                <b>FOR OWNERS</b>
-                <a href="../Guest/Register.aspx">List Your Property</a>
-                <a href="../Guest/Login.aspx?role=Owner">Owner Login</a>
-                <a href="../Guest/Login.aspx?role=Owner">Manage Bookings</a>
+            <div class="footer-bottom container-wide">
+                <span>© <%: DateTime.Now.Year %> Avasthanam. All rights reserved.</span>
+                <span>Made with care for students across India 🇮🇳</span>
             </div>
-            <div>
-                <b>LEGAL</b>
-                <a href="../Student/About.aspx">Privacy Policy</a>
-                <a href="../Student/About.aspx">Terms &amp; Conditions</a>
-            </div>
-            <small>© 2025 Avasthanam. All rights reserved.</small>
         </footer>
     </form>
-    <script src="../Scripts/AvasthanamDemo.js"></script>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+    <script>
+        function toggleStudentMenu(e) {
+            if (e) { e.stopPropagation(); }
+            var menu = document.getElementById('studentProfileMenu');
+            if (menu) {
+                menu.classList.toggle('show');
+            }
+        }
+        document.addEventListener('click', function (e) {
+            var menu = document.getElementById('studentProfileMenu');
+            var btn = document.getElementById('btnProfileMenu');
+            if (menu && menu.classList.contains('show')) {
+                if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+                    menu.classList.remove('show');
+                }
+            }
+        });
+    </script>
 </body>
 </html>

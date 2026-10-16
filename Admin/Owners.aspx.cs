@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Admin
@@ -37,7 +38,7 @@ namespace AVASTHANAM.Admin
             Bind();
         }
 
-        // Block or unblock an owner account.
+        // Block or unblock an owner account with database persistence.
         protected void rptOwners_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int id = Convert.ToInt32(e.CommandArgument);
@@ -46,6 +47,7 @@ namespace AVASTHANAM.Admin
             if (user != null)
             {
                 user.Status = user.Status == "Active" ? "Blocked" : "Active";
+                DbHelper.SetUserStatus(id, user.Status);
                 lblMessage.Text = "Owner status updated.";
             }
 

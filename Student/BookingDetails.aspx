@@ -3,8 +3,8 @@
     <main class="student-page narrow">
         <nav class="crumbs"><a href="Home.aspx">Home</a> / <a href="Profile.aspx">Account</a> / <a href="BookingHistory.aspx">Booking History</a></nav>
         <header class="acct-head" style="margin-bottom: 22px;">
-            <h1>Booking History</h1>
-            <p>All your past and current accommodation requests</p>
+            <h1>Booking Details</h1>
+            <p>Complete information and status for this accommodation request</p>
         </header>
 
         <section class="panel">

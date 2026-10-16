@@ -10,7 +10,14 @@ namespace AVASTHANAM.Student
     // My Reviews page: lists the demo student's reviews and allows deleting them.
     public partial class Reviews : Page
     {
-        private const string StudentName = "Arjun Mehta";
+        private string StudentName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Arjun Mehta";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {

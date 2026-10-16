@@ -9,8 +9,14 @@ namespace AVASTHANAM.Owner
 {
     public partial class Reviews : System.Web.UI.Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -42,7 +48,7 @@ namespace AVASTHANAM.Owner
                 ? "0.0"
                 : Math.Round(list.Average(r => r.Rating), 1).ToString("0.0");
             litTotal.Text = list.Count.ToString();
-            litReplied.Text = list.Count(r => !string.IsNullOrEmpty(r.OwnerReply)).ToString();
+            litReplied.Text = list.Count(r => string.IsNullOrEmpty(r.OwnerReply)).ToString();
         }
     }
 }

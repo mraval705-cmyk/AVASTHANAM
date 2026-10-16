@@ -1,35 +1,34 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
 {
-    // About page: information text plus live statistics from SampleData.
     public partial class About : Page
     {
+        // Live figures shown in the stats band, taken from the shared SampleData collections.
+        protected int StatVerified;
+        protected int StatStudents;
+        protected int StatCities;
+        protected string StatRating = "0.0";
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (!IsPostBack)
-            {
-                BindStats();
-            }
+            BindStats();
         }
 
         private void BindStats()
         {
-            lblProperties.Text = SampleData.Properties.Count.ToString();
-            lblCities.Text = SampleData.CountPropertiesByCity().Count.ToString();
-            lblReviews.Text = SampleData.Reviews.Count.ToString();
-            lblBookings.Text = SampleData.Bookings.Count.ToString();
-
-            // Dictionary (KeyValuePair) list reused as the repeater data source.
-            List<KeyValuePair<string, int>> typeCounts =
-                SampleData.CountPropertiesByType().ToList();
-            rptTypeStats.DataSource = typeCounts;
-            rptTypeStats.DataBind();
+            StatVerified = SampleData.Properties.Count(p => p.IsVerified);
+            StatStudents = SampleData.Users.Count(u => u.Role == "Student");
+            StatCities = SampleData.CountPropertiesByCity().Count;
+            StatRating = SampleData.Reviews.Count == 0
+                ? "0.0"
+                : SampleData.Reviews.Average(r => (double)r.Rating).ToString("0.0");
         }
     }
 }

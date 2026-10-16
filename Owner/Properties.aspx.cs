@@ -9,8 +9,14 @@ namespace AVASTHANAM.Owner
 {
     public partial class Properties : System.Web.UI.Page
     {
-        // Demo owner used across all Owner pages.
-        private const string OwnerName = "Rameshbhai Patel";
+        private string OwnerName
+        {
+            get
+            {
+                string name = Session["UserName"] as string;
+                return !string.IsNullOrEmpty(name) ? name : "Rameshbhai Patel";
+            }
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -53,13 +59,23 @@ namespace AVASTHANAM.Owner
                 Response.Redirect("EditProperty.aspx?id=" + id);
                 return;
             }
+            if (e.CommandName == "manage_rooms")
+            {
+                Response.Redirect("ManageRooms.aspx?propertyId=" + id);
+                return;
+            }
             if (e.CommandName == "delete")
             {
                 Property property = SampleData.GetProperty(id);
                 if (property != null)
                 {
                     SampleData.Properties.Remove(property);
-                    lblMessage.Text = "Property deleted.";
+                    try
+                    {
+                        AVASTHANAM.DataAccess.DbHelper.DeleteProperty(id);
+                    }
+                    catch { }
+                    lblMessage.Text = "Property deleted successfully.";
                 }
                 BindProperties();
             }

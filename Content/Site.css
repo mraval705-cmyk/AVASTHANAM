@@ -881,20 +881,39 @@ body .explore-results .result-count { grid-column: 1 / -1; font-size: 13px; colo
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
 }
 .details-actions button,
-.details-actions input[type=submit] {
-    padding: 10px 16px;
+.details-actions input[type=submit],
+.details-actions a {
+    padding: 10px 18px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: #fff;
+    color: var(--text);
     cursor: pointer;
     font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    line-height: normal;
 }
-.details-actions .btn-primary {
-    background: var(--brown);
-    color: #fff;
-    border-color: var(--brown);
+.details-actions .btn-primary,
+.details-actions input[type=submit].btn-primary,
+.details-actions button.btn-primary {
+    background: #874845 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #874845 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px rgba(135, 72, 69, 0.25) !important;
+}
+.details-actions .btn-primary:hover,
+.details-actions input[type=submit].btn-primary:hover,
+.details-actions button.btn-primary:hover {
+    background: #6e3835 !important;
+    border-color: #6e3835 !important;
+    color: #FFFFFF !important;
 }
 .gallery {
     display: grid;
@@ -1123,13 +1142,14 @@ body .explore-results .result-count { grid-column: 1 / -1; font-size: 13px; colo
 
 /* Contact Page */
 .contact-hero {
-    padding: 72px 0 118px;
+    padding: 48px 24px 28px;
+    text-align: center;
 }
 .contact-layout {
     display: grid;
     grid-template-columns: 1fr 346px;
     gap: 24px;
-    padding: 24px 24px 200px;
+    padding: 0 24px 60px;
     max-width: 1168px;
     margin: 0 auto;
 }

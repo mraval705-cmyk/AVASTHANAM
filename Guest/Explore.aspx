@@ -89,7 +89,7 @@
                                     <p class="amenities"><%# Eval("FacilityText") %></p>
                                     <i><%# Eval("Type") %></i>
                                     <div class="result-actions">
-                                        <a href="Compare.aspx">Compare</a>
+                                        <a href='Compare.aspx?add=<%# Eval("Id") %>' class='<%# IsInCompare((int)Eval("Id")) ? "in-compare" : "" %>'><%# IsInCompare((int)Eval("Id")) ? "&#10003; In Compare" : "+ Compare" %></a>
                                         <a href='PropertyDetails.aspx?id=<%# Eval("Id") %>'>View Details</a>
                                     </div>
                                 </div>

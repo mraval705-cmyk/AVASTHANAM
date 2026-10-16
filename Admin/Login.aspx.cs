@@ -1,16 +1,18 @@
 using System;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
+using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Admin
 {
     /// <summary>
     /// Standalone admin sign-in (Figma frame 3:11416). It uses the shared
     /// authentication layout so the admin sidebar is not shown here.
+    /// Connected to SQL Server LocalDB via DbHelper.
     /// </summary>
     public partial class Login : Page
     {
-        // Demo admin account (this project has no database).
         private const string AdminEmail = "admin@avasthanam.com";
         private const string AdminPassword = "admin123";
 
@@ -20,7 +22,6 @@ namespace AVASTHANAM.Admin
 
         protected void btnLogin_Click(object sender, EventArgs e)
         {
-            // Server-side validation (the validators also run on the client).
             if (!Page.IsValid)
             {
                 return;
@@ -29,7 +30,18 @@ namespace AVASTHANAM.Admin
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text;
 
-            // Accept the Figma sample address too, so the placeholder works as documented.
+            // Check SQL Server database first via DbHelper
+            UserAccount dbUser = DbHelper.AuthenticateUser(email, password, "Admin");
+            if (dbUser != null && string.Equals(dbUser.Role, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                Session["AdminEmail"] = dbUser.Email;
+                Session["UserName"] = dbUser.FullName;
+                Session["UserRole"] = "Admin";
+                Response.Redirect("~/Admin/Dashboard.aspx");
+                return;
+            }
+
+            // Accept the Figma demo admin credentials
             bool emailOk = email.Equals(AdminEmail, StringComparison.OrdinalIgnoreCase)
                         || email.Equals("admin@avasthanam.in", StringComparison.OrdinalIgnoreCase);
 
@@ -42,7 +54,7 @@ namespace AVASTHANAM.Admin
             }
             else
             {
-                lblMessage.Text = "Invalid email or password.";
+                lblMessage.Text = "Invalid email or password. Default demo admin password is 'admin123'.";
             }
         }
 
