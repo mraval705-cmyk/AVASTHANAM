@@ -364,7 +364,7 @@ a {
     margin-bottom: 12px;
 }
 
-.register-card input,
+.register-card input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
 .register-card select {
     display: block;
     width: 100%;
@@ -373,7 +373,18 @@ a {
     border: 1px solid #e8daca;
     border-radius: 8px;
     background: #fff8f2;
+    color: #3d2a22;
     font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.register-card input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]):focus,
+.register-card select:focus {
+    outline: none;
+    border-color: #874845;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(135, 72, 69, 0.1);
 }
 
 .register-card .form-row {
@@ -386,8 +397,31 @@ a {
     grid-column: 1 / -1;
 }
 
-.register-card .submit {
-    margin-top: 8px;
+.register-card .submit,
+.register-card input[type="submit"].submit,
+.register-card input[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #874845 !important;
+    color: #FFFFFF !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(135, 72, 69, 0.25);
+    transition: all 0.2s ease;
+}
+
+.register-card .submit:hover,
+.register-card input[type="submit"].submit:hover,
+.register-card input[type="submit"]:hover {
+    background: #6e3835 !important;
+    box-shadow: 0 6px 16px rgba(135, 72, 69, 0.35);
 }
 
 .back-link {
