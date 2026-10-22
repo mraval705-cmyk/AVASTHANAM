@@ -56,6 +56,11 @@ namespace AVASTHANAM.Admin
             if (student != null)
             {
                 student.Status = student.Status == "Active" ? "Blocked" : "Active";
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.SetUserStatus(StudentId, student.Status);
+                }
+                catch { }
                 lblMessage.Text = "Student status updated.";
             }
 

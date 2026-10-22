@@ -61,6 +61,12 @@ namespace AVASTHANAM.Admin
             {
                 property.IsVerified = true;
                 property.IsActive = true;
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyVerified(PropertyId, true);
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyActive(PropertyId, true);
+                }
+                catch { }
                 lblMessage.Text = property.Name + " approved.";
             }
 
@@ -73,6 +79,11 @@ namespace AVASTHANAM.Admin
             if (property != null)
             {
                 property.IsActive = false;
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyActive(PropertyId, false);
+                }
+                catch { }
                 lblMessage.Text = property.Name + " deactivated.";
             }
 

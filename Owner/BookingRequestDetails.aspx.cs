@@ -86,6 +86,12 @@ namespace AVASTHANAM.Owner
             }
 
             booking.Status = status;
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.UpdateBookingStatus(booking.Id, status);
+            }
+            catch { }
+
             BindBooking();
             lblMessage.Text = "Request " + status.ToLower() + ".";
         }

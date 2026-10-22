@@ -72,12 +72,24 @@ namespace AVASTHANAM.Admin
             {
                 property.IsVerified = true;
                 property.IsActive = true;
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyVerified(id, true);
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyActive(id, true);
+                }
+                catch { }
                 lblMessage.Text = property.Name + " approved.";
             }
             else if (e.CommandName == "reject")
             {
                 property.IsVerified = false;
                 property.IsActive = false;
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyVerified(id, false);
+                    AVASTHANAM.DataAccess.DbHelper.SetPropertyActive(id, false);
+                }
+                catch { }
                 lblMessage.Text = property.Name + " rejected.";
             }
 

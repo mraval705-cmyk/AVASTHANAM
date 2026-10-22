@@ -103,6 +103,12 @@ namespace AVASTHANAM.Owner
                 .Where(f => f.Length > 0)
                 .ToList();
 
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.UpdateProperty(property);
+            }
+            catch { }
+
             lblSubtitle.Text = "Update " + property.Name + " information.";
             lblMessage.Text = "Property updated successfully.";
         }

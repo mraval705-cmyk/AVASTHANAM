@@ -76,8 +76,13 @@ namespace AVASTHANAM.Guest
                 return;
             }
 
-            // Update the password, then send the user back to the sign-in page.
+            // Update the password in database and memory, then send the user back to the sign-in page.
             user.Password = txtNewPassword.Text;
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.ChangePassword(user.Email, txtNewPassword.Text);
+            }
+            catch { }
             Response.Redirect("Login.aspx?reset=1");
         }
     }

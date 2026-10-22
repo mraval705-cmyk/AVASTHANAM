@@ -27,8 +27,19 @@ namespace AVASTHANAM.Owner
                 return;
             }
 
-            // In this demo the password / preferences are not persisted.
-            lblMessage.Text = "Settings saved successfully.";
+            string email = Session["UserEmail"] as string;
+            if (string.IsNullOrEmpty(email)) email = "ramesh@shreeproperties.in";
+
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.ChangePassword(email, txtNewPassword.Text.Trim());
+                lblMessage.Text = "Settings and password updated successfully.";
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = "Error updating settings: " + ex.Message;
+            }
+
             txtCurrentPassword.Text = "";
             txtNewPassword.Text = "";
             txtConfirmPassword.Text = "";

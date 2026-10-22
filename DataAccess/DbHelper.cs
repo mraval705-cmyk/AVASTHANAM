@@ -794,15 +794,31 @@ namespace AVASTHANAM.DataAccess
         {
             try
             {
-                SampleData.Properties = GetAllProperties();
-                SampleData.Rooms = GetAllRooms();
-                SampleData.Users = GetUsersByRole(null);
-                SampleData.Bookings = GetAllBookings();
-                SampleData.Reviews = GetAllReviews();
-                SampleData.Notifications = GetNotifications("Student");
-                // Add Owner & Admin notifications to SampleData.Notifications
-                SampleData.Notifications.AddRange(GetNotifications("Owner"));
-                SampleData.Notifications.AddRange(GetNotifications("Admin"));
+                var props = GetAllProperties();
+                if (props != null && props.Count > 0) SampleData.Properties = props;
+
+                var rooms = GetAllRooms();
+                if (rooms != null && rooms.Count > 0) SampleData.Rooms = rooms;
+
+                var users = GetUsersByRole(null);
+                if (users != null && users.Count > 0) SampleData.Users = users;
+
+                var bookings = GetAllBookings();
+                if (bookings != null && bookings.Count > 0) SampleData.Bookings = bookings;
+
+                var reviews = GetAllReviews();
+                if (reviews != null && reviews.Count > 0) SampleData.Reviews = reviews;
+
+                var studentNotifs = GetNotifications("Student");
+                if (studentNotifs != null)
+                {
+                    var ownerNotifs = GetNotifications("Owner");
+                    if (ownerNotifs != null) studentNotifs.AddRange(ownerNotifs);
+                    var adminNotifs = GetNotifications("Admin");
+                    if (adminNotifs != null) studentNotifs.AddRange(adminNotifs);
+
+                    if (studentNotifs.Count > 0) SampleData.Notifications = studentNotifs;
+                }
             }
             catch
             {

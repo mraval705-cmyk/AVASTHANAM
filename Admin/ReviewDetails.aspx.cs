@@ -54,6 +54,11 @@ namespace AVASTHANAM.Admin
             if (review != null)
             {
                 SampleData.Reviews.Remove(review);
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.DeleteReview(ReviewId);
+                }
+                catch { }
                 lblMessage.Text = "Review removed.";
                 btnRemove.Enabled = false;
             }

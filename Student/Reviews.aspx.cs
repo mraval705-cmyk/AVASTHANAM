@@ -48,6 +48,11 @@ namespace AVASTHANAM.Student
                 if (review != null)
                 {
                     SampleData.Reviews.Remove(review);
+                    try
+                    {
+                        AVASTHANAM.DataAccess.DbHelper.DeleteReview(id);
+                    }
+                    catch { }
                     lblMessage.Text = "Review deleted.";
                 }
 

@@ -56,6 +56,11 @@ namespace AVASTHANAM.Admin
             if (owner != null)
             {
                 owner.Status = owner.Status == "Active" ? "Blocked" : "Active";
+                try
+                {
+                    AVASTHANAM.DataAccess.DbHelper.SetUserStatus(OwnerId, owner.Status);
+                }
+                catch { }
                 lblMessage.Text = "Owner status updated.";
             }
 

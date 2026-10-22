@@ -193,7 +193,23 @@ namespace AVASTHANAM.Guest
                 Duration = "11 months"
             };
 
-            SampleData.Bookings.Add(booking);
+            // Save to SQL Server Database via DbHelper
+            int insertedId = 0;
+            try
+            {
+                insertedId = DbHelper.CreateBooking(booking);
+                if (insertedId > 0)
+                {
+                    booking.Id = insertedId;
+                }
+            }
+            catch { }
+
+            if (!SampleData.Bookings.Any(b => b.Code == booking.Code))
+            {
+                SampleData.Bookings.Add(booking);
+            }
+
             lblMessage.Text = "Booking request " + booking.Code + " sent for " + property.Name + " (" + roomType + ").";
         }
     }

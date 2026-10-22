@@ -16,6 +16,16 @@ namespace AVASTHANAM
             // Code that runs on application startup
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+            // Hydrate application collections from SQL Server LocalDB (Database1.mdf)
+            try
+            {
+                AVASTHANAM.DataAccess.DbHelper.ReloadSampleData();
+            }
+            catch
+            {
+                // Fall back gracefully if database is busy during startup
+            }
         }
     }
 }

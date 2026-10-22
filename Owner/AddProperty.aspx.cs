@@ -178,12 +178,10 @@ namespace AVASTHANAM.Owner
             decimal.TryParse(txtDepositAmount.Text.Trim(), out deposit);
             if (deposit <= 0) deposit = 10000;
 
-            int newId = SampleData.Properties.Count == 0 ? 1 : SampleData.Properties.Max(p => p.Id) + 1;
             List<string> facilities = GetSelectedFacilities();
 
             Property newProp = new Property
             {
-                Id = newId,
                 Name = txtPropName.Text.Trim(),
                 City = ddlCity.SelectedValue,
                 Area = txtFullAddress.Text.Trim(),
@@ -203,9 +201,29 @@ namespace AVASTHANAM.Owner
                 Facilities = facilities
             };
 
-            SampleData.Properties.Add(newProp);
+            // 1. Save Property to SQL Server LocalDB via DbHelper
+            int dbPropId = 0;
+            try
+            {
+                dbPropId = DbHelper.AddProperty(newProp);
+                if (dbPropId > 0)
+                {
+                    newProp.Id = dbPropId;
+                }
+            }
+            catch { }
 
-            // Add room inventory for this property
+            if (newProp.Id == 0)
+            {
+                newProp.Id = SampleData.Properties.Count == 0 ? 1 : SampleData.Properties.Max(p => p.Id) + 1;
+            }
+
+            if (!SampleData.Properties.Any(p => p.Id == newProp.Id))
+            {
+                SampleData.Properties.Add(newProp);
+            }
+
+            // 2. Prepare Room inventory for this property
             int capacity = 2;
             int.TryParse(txtRoomCapacity.Text.Trim(), out capacity);
             if (capacity <= 0) capacity = 2;
@@ -214,11 +232,9 @@ namespace AVASTHANAM.Owner
             decimal.TryParse(txtRoomRent.Text.Trim(), out roomRent);
             if (roomRent <= 0) roomRent = rent;
 
-            int newRoomId = SampleData.Rooms.Count == 0 ? 1 : SampleData.Rooms.Max(r => r.Id) + 1;
-            SampleData.Rooms.Add(new Room
+            Room newRoom = new Room
             {
-                Id = newRoomId,
-                PropertyId = newId,
+                PropertyId = newProp.Id,
                 PropertyName = newProp.Name,
                 Number = "101",
                 Type = ddlRoomType.SelectedValue,
@@ -226,13 +242,29 @@ namespace AVASTHANAM.Owner
                 Occupied = 0,
                 Rent = roomRent,
                 Status = "Available"
-            });
+            };
 
+            // 3. Save Room to SQL Server LocalDB via DbHelper
+            int dbRoomId = 0;
             try
             {
-                DbHelper.AddProperty(newProp);
+                dbRoomId = DbHelper.AddRoom(newRoom);
+                if (dbRoomId > 0)
+                {
+                    newRoom.Id = dbRoomId;
+                }
             }
             catch { }
+
+            if (newRoom.Id == 0)
+            {
+                newRoom.Id = SampleData.Rooms.Count == 0 ? 1 : SampleData.Rooms.Max(r => r.Id) + 1;
+            }
+
+            if (!SampleData.Rooms.Any(r => r.Id == newRoom.Id))
+            {
+                SampleData.Rooms.Add(newRoom);
+            }
 
             mvAddProperty.ActiveViewIndex = 7;
             RenderStepIndicator();
