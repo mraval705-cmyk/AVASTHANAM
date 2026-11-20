@@ -41,13 +41,13 @@ namespace AVASTHANAM.Owner
         private List<int> OwnerPropertyIds()
         {
             // Custom delegate (PropertyFilter) + SampleData.FilterProperties.
-            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
+            PropertyFilter ownerFilter = delegate (Property p) { return string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase); };
             return SampleData.FilterProperties(ownerFilter).Select(p => p.Id).ToList();
         }
 
         private void BindPropertyFilter()
         {
-            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
+            PropertyFilter ownerFilter = delegate (Property p) { return string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase); };
             List<Property> properties = SampleData.FilterProperties(ownerFilter);
 
             ddlProperty.DataSource = properties;

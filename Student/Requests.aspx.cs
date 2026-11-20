@@ -50,7 +50,11 @@ namespace AVASTHANAM.Student
 
         private void BindTabs()
         {
-            List<Booking> all = SampleData.GetBookingsForStudent(StudentName);
+            List<Booking> all = DbHelper.GetBookingsByStudent(StudentName);
+            if (all == null || all.Count == 0)
+            {
+                all = SampleData.GetBookingsForStudent(StudentName);
+            }
             string[] statuses = { "Pending", "Accepted", "Rejected", "Cancelled" };
 
             List<StatusTab> tabs = statuses.Select(delegate(string s)
@@ -71,7 +75,12 @@ namespace AVASTHANAM.Student
         {
             // Only the requests matching the selected tab are listed.
             string status = CurrentStatus;
-            List<Booking> list = SampleData.GetBookingsForStudent(StudentName)
+            List<Booking> all = DbHelper.GetBookingsByStudent(StudentName);
+            if (all == null || all.Count == 0)
+            {
+                all = SampleData.GetBookingsForStudent(StudentName);
+            }
+            List<Booking> list = all
                 .Where(b => b.Status == status)
                 .ToList();
 

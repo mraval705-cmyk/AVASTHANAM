@@ -37,7 +37,8 @@ namespace AVASTHANAM.Admin
         private void BindReviews()
         {
             string property = ddlProperty.SelectedValue;
-            var list = SampleData.Reviews.AsEnumerable();
+            var dbReviews = DbHelper.GetAllReviews();
+            var list = (dbReviews != null && dbReviews.Count > 0 ? dbReviews : SampleData.Reviews).AsEnumerable();
 
             if (!string.IsNullOrEmpty(property))
             {

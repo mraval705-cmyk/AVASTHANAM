@@ -29,7 +29,7 @@ namespace AVASTHANAM.Owner
         private void BindReviews()
         {
             // Custom delegate (PropertyFilter) is used to get the owner's property names.
-            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
+            PropertyFilter ownerFilter = delegate (Property p) { return string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase); };
             List<string> propertyNames = SampleData.FilterProperties(ownerFilter).Select(p => p.Name).ToList();
 
             // Collections + Comparison<T> used to sort reviews newest first.

@@ -187,17 +187,17 @@ namespace AVASTHANAM.Models
 
         public static List<Booking> GetBookingsForStudent(string studentName)
         {
-            return Bookings.Where(b => b.StudentName == studentName).ToList();
+            return Bookings.Where(b => !string.IsNullOrEmpty(b.StudentName) && string.Equals(b.StudentName, studentName, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public static List<Booking> GetBookingsForOwner(string ownerName)
         {
-            return Bookings.Where(b => b.OwnerName == ownerName).ToList();
+            return Bookings.Where(b => !string.IsNullOrEmpty(b.OwnerName) && string.Equals(b.OwnerName, ownerName, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public static List<Review> GetReviewsForProperty(string propertyName)
         {
-            return Reviews.Where(r => r.PropertyName == propertyName).ToList();
+            return Reviews.Where(r => !string.IsNullOrEmpty(r.PropertyName) && string.Equals(r.PropertyName, propertyName, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
         public static List<NotificationItem> GetNotifications(string audience)

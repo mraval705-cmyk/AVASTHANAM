@@ -34,7 +34,7 @@ namespace AVASTHANAM.Student
 
             if (!IsPostBack)
             {
-                Property property = SampleData.GetProperty(id);
+                Property property = DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
 
                 if (property == null)
                 {
@@ -67,16 +67,25 @@ namespace AVASTHANAM.Student
 
         private void BindRooms(int propertyId)
         {
-            // Rooms filtered from the shared SampleData collection.
-            List<Room> rooms = SampleData.Rooms.Where(r => r.PropertyId == propertyId).ToList();
+            // Rooms filtered from the database or shared collection.
+            List<Room> rooms = DbHelper.GetRoomsByProperty(propertyId);
+            if (rooms == null || rooms.Count == 0)
+            {
+                rooms = SampleData.Rooms.Where(r => r.PropertyId == propertyId).ToList();
+            }
             rptRooms.DataSource = rooms;
             rptRooms.DataBind();
         }
 
         private void BindReviews(string propertyName)
         {
-            // Reviews for this property using the SampleData helper.
-            rptReviews.DataSource = SampleData.GetReviewsForProperty(propertyName);
+            // Reviews for this property from database or shared collection.
+            List<Review> reviews = DbHelper.GetReviewsByProperty(propertyName);
+            if (reviews == null || reviews.Count == 0)
+            {
+                reviews = SampleData.GetReviewsForProperty(propertyName);
+            }
+            rptReviews.DataSource = reviews;
             rptReviews.DataBind();
         }
 

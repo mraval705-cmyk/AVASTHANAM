@@ -28,9 +28,13 @@ namespace AVASTHANAM.Owner
 
         private void BindProperties()
         {
-            // Custom delegate (PropertyFilter) + SampleData.FilterProperties (requirement).
-            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
-            List<Property> list = SampleData.FilterProperties(ownerFilter);
+            // Direct database query with fallback to custom delegate (PropertyFilter)
+            List<Property> list = AVASTHANAM.DataAccess.DbHelper.GetPropertiesByOwner(OwnerName);
+            if (list == null || list.Count == 0)
+            {
+                PropertyFilter ownerFilter = delegate (Property p) { return string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase); };
+                list = SampleData.FilterProperties(ownerFilter);
+            }
 
             // Comparison<T> delegate used to sort the list by rent (requirement).
             Comparison<Property> byRent = delegate (Property left, Property right)

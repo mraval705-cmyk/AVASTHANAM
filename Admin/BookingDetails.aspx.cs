@@ -28,7 +28,7 @@ namespace AVASTHANAM.Admin
 
         private void BindBooking()
         {
-            Booking booking = SampleData.Bookings.FirstOrDefault(b => b.Id == BookingId);
+            Booking booking = AVASTHANAM.DataAccess.DbHelper.GetBookingById(BookingId) ?? SampleData.Bookings.FirstOrDefault(b => b.Id == BookingId);
 
             if (booking == null)
             {

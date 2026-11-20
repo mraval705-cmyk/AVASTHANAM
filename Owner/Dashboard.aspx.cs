@@ -42,9 +42,12 @@ namespace AVASTHANAM.Owner
         // Stat cards are built from the shared SampleData collections and Database.
         private void BindStats()
         {
-            // Collections + custom delegate (PropertyFilter) used with SampleData.FilterProperties.
-            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
-            List<Property> myProperties = SampleData.FilterProperties(ownerFilter);
+            List<Property> myProperties = AVASTHANAM.DataAccess.DbHelper.GetPropertiesByOwner(OwnerName);
+            if (myProperties == null || myProperties.Count == 0)
+            {
+                PropertyFilter ownerFilter = delegate (Property p) { return string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase); };
+                myProperties = SampleData.FilterProperties(ownerFilter);
+            }
             List<int> propertyIds = myProperties.Select(p => p.Id).ToList();
 
             List<Room> myRooms = SampleData.Rooms.Where(r => propertyIds.Contains(r.PropertyId)).ToList();
@@ -58,7 +61,12 @@ namespace AVASTHANAM.Owner
         // Recent pending requests shown in the Repeater.
         private void BindRequests()
         {
-            List<Booking> list = SampleData.GetBookingsForOwner(OwnerName)
+            List<Booking> list = AVASTHANAM.DataAccess.DbHelper.GetBookingsByOwner(OwnerName);
+            if (list == null || list.Count == 0)
+            {
+                list = SampleData.GetBookingsForOwner(OwnerName);
+            }
+            list = list
                 .Where(b => b.Status == "Pending")
                 .OrderByDescending(b => b.RequestDate)
                 .Take(2)
@@ -70,8 +78,13 @@ namespace AVASTHANAM.Owner
 
         private void BindProperties()
         {
-            PropertyFilter ownerFilter = delegate (Property p) { return p.OwnerName == OwnerName; };
-            List<Property> myProperties = SampleData.FilterProperties(ownerFilter).Take(3).ToList();
+            List<Property> myProperties = AVASTHANAM.DataAccess.DbHelper.GetPropertiesByOwner(OwnerName);
+            if (myProperties == null || myProperties.Count == 0)
+            {
+                PropertyFilter ownerFilter = delegate (Property p) { return string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase); };
+                myProperties = SampleData.FilterProperties(ownerFilter);
+            }
+            myProperties = myProperties.Take(3).ToList();
 
             rptProperties.DataSource = myProperties;
             rptProperties.DataBind();

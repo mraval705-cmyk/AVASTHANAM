@@ -16,7 +16,7 @@ namespace AVASTHANAM.Student
                 int id = 0;
                 int.TryParse(Request.QueryString["id"], out id);
 
-                Booking booking = SampleData.Bookings.FirstOrDefault(b => b.Id == id);
+                Booking booking = AVASTHANAM.DataAccess.DbHelper.GetBookingById(id) ?? SampleData.Bookings.FirstOrDefault(b => b.Id == id);
                 if (booking == null)
                 {
                     lblName.Text = "Booking not found";

@@ -58,8 +58,9 @@ namespace AVASTHANAM.Student
                         DbHelper.SaveProperty(StudentEmail, addId);
                     }
                 }
-                else if (SavedIds.Count == 0)
+                else if (Session["StudentSavedInitialSeed"] == null && SavedIds.Count == 0 && StudentEmail == "arjun@ldce.ac.in")
                 {
+                    Session["StudentSavedInitialSeed"] = true;
                     // Start with the first two properties as a demo "saved" set if none saved yet.
                     List<int> defaults = SampleData.Properties.Take(2).Select(p => p.Id).ToList();
                     SavedIds = defaults;

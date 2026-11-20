@@ -17,7 +17,8 @@ namespace AVASTHANAM.Owner
             string email = Session["UserEmail"] as string;
             if (!string.IsNullOrEmpty(email))
             {
-                var user = SampleData.Users.FirstOrDefault(u => u.Email == email && u.Role == "Owner");
+                var user = AVASTHANAM.DataAccess.DbHelper.GetUserByEmail(email) ??
+                           SampleData.Users.FirstOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase) && u.Role == "Owner");
                 if (user != null) return user;
             }
             return SampleData.Users.FirstOrDefault(u => u.Id == OwnerUserId) ??

@@ -29,7 +29,11 @@ namespace AVASTHANAM.Student
 
         private void BindHistory()
         {
-            List<Booking> bookings = SampleData.GetBookingsForStudent(StudentName);
+            List<Booking> bookings = AVASTHANAM.DataAccess.DbHelper.GetBookingsByStudent(StudentName);
+            if (bookings == null || bookings.Count == 0)
+            {
+                bookings = SampleData.GetBookingsForStudent(StudentName);
+            }
 
             rptBookings.DataSource = bookings;
             rptBookings.DataBind();

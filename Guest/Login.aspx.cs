@@ -151,6 +151,13 @@ namespace AVASTHANAM.Guest
 
         private void RedirectToRoleHome(string role)
         {
+            string returnUrl = Request.QueryString["returnUrl"];
+            if (!string.IsNullOrEmpty(returnUrl))
+            {
+                Response.Redirect(returnUrl);
+                return;
+            }
+
             if (role == "Owner")
             {
                 Response.Redirect("~/Owner/Dashboard.aspx");

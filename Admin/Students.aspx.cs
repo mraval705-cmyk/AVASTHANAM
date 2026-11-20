@@ -21,7 +21,11 @@ namespace AVASTHANAM.Admin
         // Collections + LINQ filtering (requirement).
         private void Bind()
         {
-            List<UserAccount> list = SampleData.GetUsers("Student");
+            List<UserAccount> list = DbHelper.GetUsersByRole("Student");
+            if (list == null || list.Count == 0)
+            {
+                list = SampleData.GetUsers("Student");
+            }
 
             if (!string.IsNullOrEmpty(txtSearch.Text))
             {

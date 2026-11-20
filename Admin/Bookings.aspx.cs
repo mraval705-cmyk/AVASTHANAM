@@ -22,7 +22,11 @@ namespace AVASTHANAM.Admin
         {
             string status = ddlStatus.SelectedValue;
 
-            List<Booking> list = SampleData.Bookings;
+            List<Booking> list = AVASTHANAM.DataAccess.DbHelper.GetAllBookings();
+            if (list == null || list.Count == 0)
+            {
+                list = SampleData.Bookings;
+            }
             if (!string.IsNullOrEmpty(status))
             {
                 list = list.Where(b => b.Status == status).ToList();

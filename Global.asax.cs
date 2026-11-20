@@ -27,5 +27,21 @@ namespace AVASTHANAM
                 // Fall back gracefully if database is busy during startup
             }
         }
+
+        void Application_BeginRequest(object sender, EventArgs e)
+        {
+            try
+            {
+                string path = Request.AppRelativeCurrentExecutionFilePath ?? "";
+                if (path.EndsWith(".aspx", StringComparison.OrdinalIgnoreCase))
+                {
+                    AVASTHANAM.DataAccess.DbHelper.ReloadSampleData();
+                }
+            }
+            catch
+            {
+                // Fall back gracefully if database is busy
+            }
+        }
     }
 }

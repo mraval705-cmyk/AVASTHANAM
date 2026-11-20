@@ -41,7 +41,7 @@ namespace AVASTHANAM.Guest
             {
                 id = 1;
             }
-            return SampleData.GetProperty(id);
+            return DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
         }
 
         private void BindProperty(Property property)
@@ -67,7 +67,11 @@ namespace AVASTHANAM.Guest
             lblMessage.Text = "";
 
             // Rooms belong to this property (filtered by PropertyId).
-            var rooms = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
+            var rooms = DbHelper.GetRoomsByProperty(property.Id);
+            if (rooms == null || rooms.Count == 0)
+            {
+                rooms = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
+            }
             rptRooms.DataSource = rooms;
             rptRooms.DataBind();
 
@@ -75,7 +79,12 @@ namespace AVASTHANAM.Guest
             rptFacilities.DataBind();
 
             // Reviews are looked up by property name.
-            rptReviews.DataSource = SampleData.GetReviewsForProperty(property.Name);
+            var reviews = DbHelper.GetReviewsByProperty(property.Name);
+            if (reviews == null || reviews.Count == 0)
+            {
+                reviews = SampleData.GetReviewsForProperty(property.Name);
+            }
+            rptReviews.DataSource = reviews;
             rptReviews.DataBind();
 
             // Set button state for Compare & Request Booking

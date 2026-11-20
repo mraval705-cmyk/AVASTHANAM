@@ -28,8 +28,12 @@ namespace AVASTHANAM.Owner
 
         private void BindRequests()
         {
-            // Collections + status filter.
-            List<Booking> list = SampleData.GetBookingsForOwner(OwnerName);
+            // Direct database query with fallback to SampleData
+            List<Booking> list = AVASTHANAM.DataAccess.DbHelper.GetBookingsByOwner(OwnerName);
+            if (list == null || list.Count == 0)
+            {
+                list = SampleData.GetBookingsForOwner(OwnerName);
+            }
 
             string status = ddlStatus.SelectedValue;
             if (!string.IsNullOrEmpty(status))

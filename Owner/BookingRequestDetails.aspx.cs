@@ -34,7 +34,7 @@ namespace AVASTHANAM.Owner
         {
             int id;
             int.TryParse(Request.QueryString["id"], out id);
-            return SampleData.Bookings.FirstOrDefault(b => b.Id == id);
+            return AVASTHANAM.DataAccess.DbHelper.GetBookingById(id) ?? SampleData.Bookings.FirstOrDefault(b => b.Id == id);
         }
 
         private void BindBooking()
