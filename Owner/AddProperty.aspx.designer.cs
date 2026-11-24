@@ -63,6 +63,7 @@ namespace AVASTHANAM.Owner
 
         protected global::System.Web.UI.WebControls.View vwImages;
         protected global::System.Web.UI.WebControls.FileUpload fuImages;
+        protected global::System.Web.UI.WebControls.Label lblUploadStatus;
         protected global::System.Web.UI.WebControls.Button btnStep6Back;
         protected global::System.Web.UI.WebControls.Button btnStep6Next;
 
@@ -74,6 +75,7 @@ namespace AVASTHANAM.Owner
         protected global::System.Web.UI.WebControls.Literal litRevDeposit;
         protected global::System.Web.UI.WebControls.Literal litRevFacilities;
         protected global::System.Web.UI.WebControls.Literal litRevFood;
+        protected global::System.Web.UI.WebControls.Literal litRevPhotos;
         protected global::System.Web.UI.WebControls.Button btnSubmitProperty;
         protected global::System.Web.UI.WebControls.Button btnStep7Back;
 

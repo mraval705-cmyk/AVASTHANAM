@@ -93,7 +93,7 @@
                 <asp:Repeater ID="rptFeatured" runat="server">
                     <ItemTemplate>
                         <article class="property-card">
-                            <div class='property-image <%# Eval("ImageClass") %>'>
+                            <div class='property-image <%# Eval("ImageClass") %>' style='background-image: url("<%# ResolveUrl(Eval("ImageUrl").ToString()) %>"); background-size: cover; background-position: center;'>
                                 <%# (bool)Eval("IsVerified") ? "<span class=\"verified\">★ Verified</span>" : "" %>
                                 <a class="wish" href='SavedPlaces.aspx?add=<%# Eval("Id") %>' title="Save this property">♡</a>
                                 <em class="g-<%# Eval("Gender") %>"><%# Eval("Gender") %></em>
@@ -137,7 +137,7 @@
                 <asp:Repeater ID="rptFeaturedPGs" runat="server">
                     <ItemTemplate>
                         <article class="property-card">
-                            <div class='property-image <%# Eval("ImageClass") %>'>
+                            <div class='property-image <%# Eval("ImageClass") %>' style='background-image: url("<%# ResolveUrl(Eval("ImageUrl").ToString()) %>"); background-size: cover; background-position: center;'>
                                 <%# (bool)Eval("IsVerified") ? "<span class=\"verified\">★ Verified</span>" : "" %>
                                 <a class="wish" href='SavedPlaces.aspx?add=<%# Eval("Id") %>' title="Save this property">♡</a>
                                 <em class="g-<%# Eval("Gender") %>"><%# Eval("Gender") %></em>

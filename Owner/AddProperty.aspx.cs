@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using AVASTHANAM.DataAccess;
@@ -147,6 +148,64 @@ namespace AVASTHANAM.Owner
 
         protected void btnStep6Next_Click(object sender, EventArgs e)
         {
+            // Handle file upload
+            List<string> uploadedFilenames = Session["AddProp_UploadedImages"] as List<string> ?? new List<string>();
+            try
+            {
+                string uploadDir = Server.MapPath("~/Images/properties/");
+                if (!System.IO.Directory.Exists(uploadDir))
+                {
+                    System.IO.Directory.CreateDirectory(uploadDir);
+                }
+
+                if (fuImages.HasFiles)
+                {
+                    uploadedFilenames.Clear();
+                    int idx = 0;
+                    foreach (HttpPostedFile postedFile in fuImages.PostedFiles)
+                    {
+                        if (postedFile != null && postedFile.ContentLength > 0)
+                        {
+                            string ext = System.IO.Path.GetExtension(postedFile.FileName).ToLower();
+                            if (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".webp")
+                            {
+                                string safeName = "prop_" + DateTime.Now.ToString("yyyyMMddHHmmssfff") + "_" + idx + ext;
+                                string savePath = System.IO.Path.Combine(uploadDir, safeName);
+                                postedFile.SaveAs(savePath);
+                                uploadedFilenames.Add(safeName);
+                                idx++;
+                            }
+                        }
+                    }
+                }
+                else if (fuImages.HasFile)
+                {
+                    uploadedFilenames.Clear();
+                    HttpPostedFile postedFile = fuImages.PostedFile;
+                    if (postedFile != null && postedFile.ContentLength > 0)
+                    {
+                        string ext = System.IO.Path.GetExtension(postedFile.FileName).ToLower();
+                        if (ext == ".jpg" || ext == ".jpeg" || ext == ".png" || ext == ".webp")
+                        {
+                            string safeName = "prop_" + DateTime.Now.ToString("yyyyMMddHHmmssfff") + "_0" + ext;
+                            string savePath = System.IO.Path.Combine(uploadDir, safeName);
+                            postedFile.SaveAs(savePath);
+                            uploadedFilenames.Add(safeName);
+                        }
+                    }
+                }
+
+                if (uploadedFilenames.Count > 0)
+                {
+                    Session["AddProp_UploadedImages"] = uploadedFilenames;
+                    lblUploadStatus.Text = "&#10003; " + uploadedFilenames.Count + " photo(s) uploaded successfully.";
+                }
+            }
+            catch (Exception ex)
+            {
+                lblUploadStatus.Text = "Note: Could not upload file (" + ex.Message + "). Default photo will be used.";
+            }
+
             // Populate review summary values
             litRevName.Text = txtPropName.Text.Trim();
             litRevType.Text = ddlPropType.SelectedValue;
@@ -157,6 +216,22 @@ namespace AVASTHANAM.Owner
             List<string> facilities = GetSelectedFacilities();
             litRevFacilities.Text = facilities.Count > 0 ? string.Join(", ", facilities) : "None selected";
             litRevFood.Text = chkFoodAvailable.Checked ? "Yes (" + ddlFoodType.SelectedValue + ")" : "No";
+
+            if (uploadedFilenames != null && uploadedFilenames.Count > 0)
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.Append("<div style='display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;'>");
+                foreach (var img in uploadedFilenames)
+                {
+                    sb.Append("<img src='" + ResolveUrl("~/Images/properties/" + img) + "' style='width:60px; height:45px; object-fit:cover; border-radius:6px; border:1px solid #d4c2b8;' />");
+                }
+                sb.Append("</div>");
+                litRevPhotos.Text = sb.ToString();
+            }
+            else
+            {
+                litRevPhotos.Text = "<span style='color:#7c6355; font-size:13px;'>Default photo will be assigned</span>";
+            }
 
             mvAddProperty.ActiveViewIndex = 6;
             RenderStepIndicator();
@@ -180,6 +255,15 @@ namespace AVASTHANAM.Owner
 
             List<string> facilities = GetSelectedFacilities();
 
+            var uploadedImages = Session["AddProp_UploadedImages"] as List<string>;
+            string mainImageClass = "r1";
+            string galleryImagesStr = null;
+            if (uploadedImages != null && uploadedImages.Count > 0)
+            {
+                mainImageClass = uploadedImages[0];
+                galleryImagesStr = string.Join(",", uploadedImages);
+            }
+
             Property newProp = new Property
             {
                 Name = txtPropName.Text.Trim(),
@@ -195,7 +279,8 @@ namespace AVASTHANAM.Owner
                 IsVerified = false,
                 OwnerName = OwnerName,
                 Description = "Modern student accommodation with quality amenities and convenient location.",
-                ImageClass = "r1",
+                ImageClass = mainImageClass,
+                GalleryImages = galleryImagesStr,
                 Rating = 0,
                 ReviewCount = 0,
                 Facilities = facilities
@@ -266,6 +351,7 @@ namespace AVASTHANAM.Owner
                 SampleData.Rooms.Add(newRoom);
             }
 
+            Session.Remove("AddProp_UploadedImages");
             mvAddProperty.ActiveViewIndex = 7;
             RenderStepIndicator();
         }

@@ -16,6 +16,16 @@ namespace AVASTHANAM.Student
         private const string StudentEmail = "arjun@ldce.ac.in";
 
         protected int PropertyId { get; set; }
+        protected List<string> PropertyImages = new List<string>();
+
+        public string GetGalleryImageUrl(int index)
+        {
+            if (PropertyImages != null && index >= 0 && index < PropertyImages.Count)
+            {
+                return ResolveUrl(PropertyImages[index]);
+            }
+            return ResolveUrl("~/Images/properties/r1.jpg");
+        }
 
         protected bool IsInCompare
         {
@@ -32,10 +42,14 @@ namespace AVASTHANAM.Student
             int.TryParse(Request.QueryString["id"], out id);
             PropertyId = id;
 
+            Property property = DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
+            if (property != null)
+            {
+                PropertyImages = property.GalleryImageList;
+            }
+
             if (!IsPostBack)
             {
-                Property property = DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
-
                 if (property == null)
                 {
                     lblName.Text = "Property not found";
@@ -63,6 +77,9 @@ namespace AVASTHANAM.Student
             lblRating.Text = property.RatingText + " (" + property.ReviewCount + " reviews)";
             lblFacilities.Text = property.FacilityText;
             lblDescription.Text = property.Description;
+
+            rptGalleryThumbs.DataSource = PropertyImages;
+            rptGalleryThumbs.DataBind();
         }
 
         private void BindRooms(int propertyId)

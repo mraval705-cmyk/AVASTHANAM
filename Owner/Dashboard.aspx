@@ -63,7 +63,7 @@
             <asp:Repeater ID="rptProperties" runat="server">
                 <ItemTemplate>
                     <div class="property-item">
-                        <img src='<%# ResolveUrl("~/Images/properties/" + Eval("ImageClass") + ".jpg") %>' class="property-thumb-sm" alt='<%# Eval("Name") %>' />
+                        <img src='<%# ResolveUrl(Eval("ImageUrl").ToString()) %>' class="property-thumb-sm" alt='<%# Eval("Name") %>' />
                         <div class="property-info">
                             <b><%# Eval("Name") %></b>
                             <p><%# Eval("City") %> &bull; <%# Eval("Type") %></p>

@@ -23,6 +23,7 @@ namespace AVASTHANAM.Student
         protected global::System.Web.UI.WebControls.Label lblDescription;
         protected global::System.Web.UI.WebControls.Button btnRequest;
         protected global::System.Web.UI.WebControls.Label lblMessage;
+        protected global::System.Web.UI.WebControls.Repeater rptGalleryThumbs;
         protected global::System.Web.UI.WebControls.Repeater rptRooms;
         protected global::System.Web.UI.WebControls.Repeater rptReviews;
     }

@@ -31,7 +31,7 @@
                                 <ItemTemplate>
                                     <th style="padding: 12px; text-align: center; vertical-align: top; width: 220px;">
                                         <div style="background: #ffffff; border: 1px solid #eadbc8; border-radius: 12px; overflow: hidden; position: relative; text-align: left;">
-                                            <div style="position: relative; height: 130px; background-size: cover; background-position: center;" class='<%# Eval("ImageClass") %>'>
+                                            <div style="position: relative; height: 130px; background-size: cover; background-position: center; background-image: url('<%# ResolveUrl(Eval("ImageUrl").ToString()) %>');" class='<%# Eval("ImageClass") %>'>
                                                 <%# (bool)Eval("IsVerified") ? "<span style=\"position: absolute; top: 8px; left: 8px; background: rgba(255,255,255,0.9); color: #c89b3c; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 10px;\">★ Verified</span>" : "" %>
                                                 <asp:LinkButton ID="btnRemove" runat="server" CommandName="Remove" CommandArgument='<%# Eval("Id") %>'
                                                     style="position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.9); color: #3d2a22; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; font-weight: bold;">✕</asp:LinkButton>

@@ -26,8 +26,74 @@ namespace AVASTHANAM.Models
         public bool IsActive { get; set; }      // Admin can deactivate a listing
         public string OwnerName { get; set; }
         public string Description { get; set; }
-        public string ImageClass { get; set; }  // CSS helper class (r1, r2, ...)
-        public string ImageUrl { get { return "~/Images/properties/" + (string.IsNullOrEmpty(ImageClass) ? "r1" : ImageClass) + ".jpg"; } }
+        public string ImageClass { get; set; }  // CSS helper class (r1, r2, ...) or uploaded image filename
+        public string GalleryImages { get; set; } // Comma-separated list of uploaded gallery images
+
+        public string ImageUrl
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(ImageClass))
+                    return "~/Images/properties/r1.jpg";
+                if (ImageClass.StartsWith("~") || ImageClass.StartsWith("/") || ImageClass.Contains("/"))
+                    return ImageClass;
+                if (ImageClass.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                    ImageClass.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase) ||
+                    ImageClass.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+                    ImageClass.EndsWith(".webp", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "~/Images/properties/" + ImageClass;
+                }
+                return "~/Images/properties/" + ImageClass + ".jpg";
+            }
+        }
+
+        public List<string> GalleryImageList
+        {
+            get
+            {
+                List<string> list = new List<string>();
+                if (!string.IsNullOrEmpty(GalleryImages))
+                {
+                    var parts = GalleryImages.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+                    foreach (var p in parts)
+                    {
+                        string item = p.Trim();
+                        if (!string.IsNullOrEmpty(item))
+                        {
+                            if (item.StartsWith("~") || item.StartsWith("/"))
+                                list.Add(item);
+                            else if (item.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                                     item.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase) ||
+                                     item.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+                                     item.EndsWith(".webp", StringComparison.OrdinalIgnoreCase))
+                                list.Add("~/Images/properties/" + item);
+                            else
+                                list.Add("~/Images/properties/" + item + ".jpg");
+                        }
+                    }
+                }
+
+                if (list.Count == 0)
+                {
+                    string main = ImageUrl;
+                    list.Add(main);
+                    string[] defaults = { "~/Images/properties/r2.jpg", "~/Images/properties/r3.jpg", "~/Images/properties/r4.jpg", "~/Images/properties/r5.jpg" };
+                    foreach (var d in defaults)
+                    {
+                        if (list.Count >= 5) break;
+                        if (!list.Contains(d)) list.Add(d);
+                    }
+                }
+
+                while (list.Count < 5)
+                {
+                    list.Add(list[list.Count % Math.Max(1, list.Count)]);
+                }
+
+                return list;
+            }
+        }
         public List<string> Facilities { get; set; }
 
         // Handy display helpers so pages do not repeat formatting logic.

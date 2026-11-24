@@ -17,7 +17,7 @@
     <asp:Repeater ID="rptProperties" runat="server" OnItemCommand="rptProperties_ItemCommand">
         <ItemTemplate>
             <div class="property-card-wide">
-                <img class="property-thumb-lg" src='<%# ResolveUrl("~/Images/properties/" + Eval("ImageClass") + ".jpg") %>' alt='<%# Eval("Name") %>' />
+                <img class="property-thumb-lg" src='<%# ResolveUrl(Eval("ImageUrl").ToString()) %>' alt='<%# Eval("Name") %>' />
                 <div class="property-wide-body">
                     <div class="property-wide-head">
                         <h3><%# Eval("Name") %></h3>

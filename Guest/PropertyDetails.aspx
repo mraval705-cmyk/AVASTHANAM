@@ -25,20 +25,34 @@
         <asp:Label ID="lblMessage" runat="server" CssClass="msg" />
 
         <div class="gallery">
-            <div class="g-main"></div>
-            <div class="g2"></div>
-            <div class="g3"></div>
-            <div class="g4"></div>
-            <div class="g5"></div>
+            <div id="guestMainGalleryImg" class="g-main" style='background-image: url("<%= GetGalleryImageUrl(0) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g2" style='background-image: url("<%= GetGalleryImageUrl(1) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g3" style='background-image: url("<%= GetGalleryImageUrl(2) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g4" style='background-image: url("<%= GetGalleryImageUrl(3) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g5" style='background-image: url("<%= GetGalleryImageUrl(4) %>"); background-size: cover; background-position: center;'></div>
         </div>
 
         <div class="gallery-thumbs">
-            <div class="thumb active" style="background-image: url('../Images/properties/r1.jpg');"></div>
-            <div class="thumb" style="background-image: url('../Images/properties/r2.jpg');"></div>
-            <div class="thumb" style="background-image: url('../Images/properties/r3.jpg');"></div>
-            <div class="thumb" style="background-image: url('../Images/properties/r4.jpg');"></div>
-            <div class="thumb" style="background-image: url('../Images/properties/r5.jpg');"></div>
+            <asp:Repeater ID="rptGalleryThumbs" runat="server">
+                <ItemTemplate>
+                    <div class='<%# Container.ItemIndex == 0 ? "thumb active" : "thumb" %>'
+                         style='background-image: url("<%# ResolveUrl(Container.DataItem.ToString()) %>");'
+                         onclick="switchGuestGalleryImage(this, '<%# ResolveUrl(Container.DataItem.ToString()) %>');"></div>
+                </ItemTemplate>
+            </asp:Repeater>
         </div>
+
+        <script>
+            function switchGuestGalleryImage(thumbElem, imgUrl) {
+                var main = document.getElementById('guestMainGalleryImg');
+                if (main) {
+                    main.style.backgroundImage = "url('" + imgUrl + "')";
+                }
+                var thumbs = document.querySelectorAll('.gallery-thumbs .thumb');
+                thumbs.forEach(function (t) { t.classList.remove('active'); });
+                thumbElem.classList.add('active');
+            }
+        </script>
 
         <div class="details-layout">
             <section class="details-main">

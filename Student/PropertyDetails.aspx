@@ -15,6 +15,36 @@
         </header>
         <asp:Label ID="lblMessage" runat="server" CssClass="msg" />
 
+        <div class="gallery">
+            <div id="studentMainGalleryImg" class="g-main" style='background-image: url("<%= GetGalleryImageUrl(0) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g2" style='background-image: url("<%= GetGalleryImageUrl(1) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g3" style='background-image: url("<%= GetGalleryImageUrl(2) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g4" style='background-image: url("<%= GetGalleryImageUrl(3) %>"); background-size: cover; background-position: center;'></div>
+            <div class="g5" style='background-image: url("<%= GetGalleryImageUrl(4) %>"); background-size: cover; background-position: center;'></div>
+        </div>
+
+        <div class="gallery-thumbs" style="margin-bottom: 24px;">
+            <asp:Repeater ID="rptGalleryThumbs" runat="server">
+                <ItemTemplate>
+                    <div class='<%# Container.ItemIndex == 0 ? "thumb active" : "thumb" %>'
+                         style='background-image: url("<%# ResolveUrl(Container.DataItem.ToString()) %>");'
+                         onclick="switchStudentGalleryImage(this, '<%# ResolveUrl(Container.DataItem.ToString()) %>');"></div>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+
+        <script>
+            function switchStudentGalleryImage(thumbElem, imgUrl) {
+                var main = document.getElementById('studentMainGalleryImg');
+                if (main) {
+                    main.style.backgroundImage = "url('" + imgUrl + "')";
+                }
+                var thumbs = document.querySelectorAll('.gallery-thumbs .thumb');
+                thumbs.forEach(function (t) { t.classList.remove('active'); });
+                thumbElem.classList.add('active');
+            }
+        </script>
+
         <section class="panel">
             <div class="page-title"><h2>Property Summary</h2></div>
             <div class="info-list">

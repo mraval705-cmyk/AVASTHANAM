@@ -222,9 +222,10 @@
                     <b style="display: block; font-size: 16px; color: #2e1f18; margin-bottom: 4px;">Upload Property Photos</b>
                     <span style="display: block; font-size: 13px; color: #7c6355; margin-bottom: 8px;">Drag &amp; drop images or click to browse</span>
                     <small style="display: block; font-size: 12px; color: #a89488; margin-bottom: 16px;">Recommended: Exterior, Room, Common Area, Kitchen, Study Area</small>
-                    <asp:FileUpload ID="fuImages" runat="server" CssClass="file-upload-input" />
+                    <asp:FileUpload ID="fuImages" runat="server" CssClass="file-upload-input" AllowMultiple="true" />
+                    <asp:Label ID="lblUploadStatus" runat="server" style="color: #2b7a4b; font-size: 13px; font-weight: 500; margin-top: 10px; display: block;" />
                 </div>
-                <small style="color: #7c6355; font-size: 12.5px;">Upload at least 3 photos. Clear, well-lit images attract more students.</small>
+                <small style="color: #7c6355; font-size: 12.5px;">Upload property photos (JPG, PNG, WEBP). The uploaded images will be displayed on your property details and explore listings.</small>
 
                 <div class="wizard-actions">
                     <asp:Button ID="btnStep6Back" runat="server" Text="&#8592; Back" CssClass="btn-wizard-back" CausesValidation="false" OnClick="btnStep6Back_Click" />
@@ -266,6 +267,10 @@
                     <tr>
                         <td>Food Available</td>
                         <td><asp:Literal ID="litRevFood" runat="server" /></td>
+                    </tr>
+                    <tr>
+                        <td>Photos</td>
+                        <td><asp:Literal ID="litRevPhotos" runat="server" /></td>
                     </tr>
                 </table>
 

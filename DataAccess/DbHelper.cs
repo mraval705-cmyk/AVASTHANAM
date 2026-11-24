@@ -291,8 +291,8 @@ namespace AVASTHANAM.DataAccess
 
         public static int AddProperty(Property p)
         {
-            string query = @"INSERT INTO dbo.Properties (Name, City, Area, Address, Type, Gender, Rent, Deposit, Distance, NearbyCollege, Rating, ReviewCount, IsVerified, IsActive, OwnerName, Description, ImageClass, Facilities)
-                             VALUES (@Name, @City, @Area, @Address, @Type, @Gender, @Rent, @Deposit, @Distance, @NearbyCollege, @Rating, @ReviewCount, @IsVerified, @IsActive, @OwnerName, @Description, @ImageClass, @Facilities);
+            string query = @"INSERT INTO dbo.Properties (Name, City, Area, Address, Type, Gender, Rent, Deposit, Distance, NearbyCollege, Rating, ReviewCount, IsVerified, IsActive, OwnerName, Description, ImageClass, Facilities, GalleryImages)
+                             VALUES (@Name, @City, @Area, @Address, @Type, @Gender, @Rent, @Deposit, @Distance, @NearbyCollege, @Rating, @ReviewCount, @IsVerified, @IsActive, @OwnerName, @Description, @ImageClass, @Facilities, @GalleryImages);
                              SELECT SCOPE_IDENTITY();";
             SqlParameter[] parameters = {
                 new SqlParameter("@Name", p.Name),
@@ -312,7 +312,8 @@ namespace AVASTHANAM.DataAccess
                 new SqlParameter("@OwnerName", p.OwnerName),
                 new SqlParameter("@Description", p.Description ?? ""),
                 new SqlParameter("@ImageClass", string.IsNullOrEmpty(p.ImageClass) ? "r1" : p.ImageClass),
-                new SqlParameter("@Facilities", p.Facilities != null ? string.Join(", ", p.Facilities) : "")
+                new SqlParameter("@Facilities", p.Facilities != null ? string.Join(", ", p.Facilities) : ""),
+                new SqlParameter("@GalleryImages", (object)p.GalleryImages ?? DBNull.Value)
             };
 
             object result = ExecuteScalar(query, parameters);
@@ -326,7 +327,8 @@ namespace AVASTHANAM.DataAccess
             string query = @"UPDATE dbo.Properties
                              SET Name = @Name, City = @City, Area = @Area, Address = @Address, Type = @Type, Gender = @Gender,
                                  Rent = @Rent, Deposit = @Deposit, Distance = @Distance, NearbyCollege = @NearbyCollege,
-                                 Description = @Description, ImageClass = @ImageClass, Facilities = @Facilities
+                                 Description = @Description, ImageClass = @ImageClass, Facilities = @Facilities,
+                                 GalleryImages = @GalleryImages
                              WHERE PropertyId = @PropertyId";
             SqlParameter[] parameters = {
                 new SqlParameter("@PropertyId", p.Id),
@@ -342,7 +344,8 @@ namespace AVASTHANAM.DataAccess
                 new SqlParameter("@NearbyCollege", p.NearbyCollege ?? ""),
                 new SqlParameter("@Description", p.Description ?? ""),
                 new SqlParameter("@ImageClass", string.IsNullOrEmpty(p.ImageClass) ? "r1" : p.ImageClass),
-                new SqlParameter("@Facilities", p.Facilities != null ? string.Join(", ", p.Facilities) : "")
+                new SqlParameter("@Facilities", p.Facilities != null ? string.Join(", ", p.Facilities) : ""),
+                new SqlParameter("@GalleryImages", (object)p.GalleryImages ?? DBNull.Value)
             };
 
             int affected = ExecuteNonQuery(query, parameters);
@@ -400,6 +403,7 @@ namespace AVASTHANAM.DataAccess
                 OwnerName = row["OwnerName"].ToString(),
                 Description = row["Description"] == DBNull.Value ? "" : row["Description"].ToString(),
                 ImageClass = row["ImageClass"] == DBNull.Value ? "r1" : row["ImageClass"].ToString(),
+                GalleryImages = row.Table.Columns.Contains("GalleryImages") && row["GalleryImages"] != DBNull.Value ? row["GalleryImages"].ToString() : null,
                 Facilities = facilities
             };
         }

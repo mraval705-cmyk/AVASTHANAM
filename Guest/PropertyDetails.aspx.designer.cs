@@ -47,6 +47,11 @@ namespace AVASTHANAM.Guest
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
+        /// rptGalleryThumbs control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Repeater rptGalleryThumbs;
+
+        /// <summary>
         /// litType control.
         /// </summary>
         protected global::System.Web.UI.WebControls.Literal litType;

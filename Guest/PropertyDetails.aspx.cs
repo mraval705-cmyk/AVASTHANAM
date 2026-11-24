@@ -14,6 +14,16 @@ namespace AVASTHANAM.Guest
         // Live rating summary shown above the review list.
         protected string ReviewAverage = "0.0";
         protected int ReviewCount = 0;
+        protected List<string> PropertyImages = new List<string>();
+
+        public string GetGalleryImageUrl(int index)
+        {
+            if (PropertyImages != null && index >= 0 && index < PropertyImages.Count)
+            {
+                return ResolveUrl(PropertyImages[index]);
+            }
+            return ResolveUrl("~/Images/properties/r1.jpg");
+        }
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -26,6 +36,7 @@ namespace AVASTHANAM.Guest
 
             ReviewAverage = property.RatingText;
             ReviewCount = property.ReviewCount;
+            PropertyImages = property.GalleryImageList;
 
             if (!IsPostBack)
             {
@@ -77,6 +88,9 @@ namespace AVASTHANAM.Guest
 
             rptFacilities.DataSource = property.Facilities ?? new List<string>();
             rptFacilities.DataBind();
+
+            rptGalleryThumbs.DataSource = PropertyImages;
+            rptGalleryThumbs.DataBind();
 
             // Reviews are looked up by property name.
             var reviews = DbHelper.GetReviewsByProperty(property.Name);
