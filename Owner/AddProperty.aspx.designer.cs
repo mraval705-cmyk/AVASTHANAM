@@ -37,6 +37,9 @@ namespace AVASTHANAM.Owner
         protected global::System.Web.UI.WebControls.DropDownList ddlRoomType;
         protected global::System.Web.UI.WebControls.TextBox txtRoomCapacity;
         protected global::System.Web.UI.WebControls.TextBox txtRoomRent;
+        protected global::System.Web.UI.WebControls.LinkButton btnAddAnotherRoom;
+        protected global::System.Web.UI.WebControls.Label lblRoomAddedMsg;
+        protected global::System.Web.UI.WebControls.Repeater rptAddedRooms;
         protected global::System.Web.UI.WebControls.Button btnStep3Back;
         protected global::System.Web.UI.WebControls.Button btnStep3Next;
 

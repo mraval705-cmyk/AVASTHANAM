@@ -11,8 +11,6 @@ namespace AVASTHANAM.Student
 {
     public partial class Notifications
     {
-        protected global::System.Web.UI.WebControls.Literal litUnread;
-        protected global::System.Web.UI.WebControls.Button btnMarkAll;
         protected global::System.Web.UI.WebControls.Label lblMessage;
         protected global::System.Web.UI.WebControls.Repeater rptNotifications;
     }

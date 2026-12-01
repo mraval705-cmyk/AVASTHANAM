@@ -98,7 +98,12 @@
     <script>
         document.querySelectorAll('.faq-question').forEach(function (b) {
             b.addEventListener('click', function () {
-                b.parentElement.classList.toggle('open');
+                var article = b.parentElement;
+                article.classList.toggle('open');
+                var icon = b.querySelector('span');
+                if (icon) {
+                    icon.textContent = article.classList.contains('open') ? '−' : '+';
+                }
             });
         });
         // Mark the current Guest page in the shared nav (one consistent header for all pages).

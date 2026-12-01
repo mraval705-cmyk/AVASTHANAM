@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using AVASTHANAM.DataAccess;
 using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Owner
@@ -26,12 +27,15 @@ namespace AVASTHANAM.Owner
                 int id;
                 if (int.TryParse(Request.QueryString["id"], out id))
                 {
-                    property = SampleData.GetProperty(id);
+                    property = DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
                 }
                 if (property == null)
                 {
-                    // Fall back to the demo owner's first property.
-                    property = SampleData.Properties.FirstOrDefault(p => p.OwnerName == OwnerName);
+                    // Fall back to the owner's first property.
+                    var list = DbHelper.GetPropertiesByOwner(OwnerName);
+                    property = (list != null && list.Count > 0)
+                        ? list[0]
+                        : SampleData.Properties.FirstOrDefault(p => string.Equals(p.OwnerName, OwnerName, StringComparison.OrdinalIgnoreCase));
                 }
                 BindProperty();
             }
@@ -47,6 +51,8 @@ namespace AVASTHANAM.Owner
 
             lblName.Text = property.Name;
             lblPhotoName.Text = property.Name;
+            imgPropertyMain.Src = ResolveUrl(property.ImageUrl);
+            imgPropertyMain.Alt = property.Name;
             lnkEdit.NavigateUrl = "EditProperty.aspx?id=" + property.Id;
             lnkManageRooms.NavigateUrl = "ManageRooms.aspx?propertyId=" + property.Id;
             lblDescription.Text = property.Description;
@@ -65,8 +71,12 @@ namespace AVASTHANAM.Owner
                 ? ""
                 : string.Join("   ", property.Facilities.Select(f => "✓ " + f).ToArray());
 
-            // Rooms that belong to this property (generic collections).
-            List<Room> rooms = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
+            // Rooms that belong to this property (from database).
+            List<Room> rooms = DbHelper.GetRoomsByProperty(property.Id);
+            if (rooms == null || rooms.Count == 0)
+            {
+                rooms = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
+            }
             rptRooms.DataSource = rooms;
             rptRooms.DataBind();
 

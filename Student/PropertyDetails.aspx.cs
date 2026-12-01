@@ -191,11 +191,14 @@ namespace AVASTHANAM.Student
             string sEmail = Session["UserEmail"] as string;
             if (string.IsNullOrEmpty(sEmail)) sEmail = DefaultStudentEmail;
 
+            UserAccount studentUser = DbHelper.GetUserByEmail(sEmail);
             string sPhone = Session["UserPhone"] as string;
-            if (string.IsNullOrEmpty(sPhone)) sPhone = "+91 98765 43210";
+            if (string.IsNullOrEmpty(sPhone) && studentUser != null) sPhone = studentUser.Phone;
 
             string sCollege = Session["UserCollege"] as string;
-            if (string.IsNullOrEmpty(sCollege)) sCollege = "LDCE Ahmedabad";
+            if (string.IsNullOrEmpty(sCollege) && studentUser != null) sCollege = studentUser.College;
+
+            string sCourse = studentUser != null ? studentUser.Course : "";
 
             int newId = SampleData.Bookings.Count == 0 ? 1 : SampleData.Bookings.Max(b => b.Id) + 1;
             Booking booking = new Booking
@@ -204,9 +207,9 @@ namespace AVASTHANAM.Student
                 Code = "AVR-" + DateTime.Now.Year + "-" + newId.ToString("D4"),
                 StudentName = sName,
                 StudentEmail = sEmail,
-                StudentPhone = sPhone,
-                StudentCollege = sCollege,
-                StudentCourse = "B.Tech Computer Engineering",
+                StudentPhone = sPhone ?? "",
+                StudentCollege = sCollege ?? "",
+                StudentCourse = sCourse ?? "",
                 PropertyName = property.Name,
                 OwnerName = property.OwnerName,
                 RoomType = roomType,

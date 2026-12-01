@@ -5,23 +5,21 @@
         <div class="acct-bar">
             <div class="acct-head">
                 <h1>Notifications</h1>
-                <p><asp:Literal ID="litUnread" runat="server" /> unread notifications</p>
+                <p>Recent updates and activity on your requests</p>
             </div>
-            <asp:Button ID="btnMarkAll" runat="server" Text="Mark all as read" CssClass="outline" OnClick="btnMarkAll_Click" />
         </div>
         <asp:Label ID="lblMessage" runat="server" CssClass="msg" />
 
         <div class="notification-list">
             <asp:Repeater ID="rptNotifications" runat="server">
                 <ItemTemplate>
-                    <div class='notification-item <%# Eval("RowClass") %>'>
+                    <div class="notification-item">
                         <div>
                             <b><%# Eval("Title") %></b>
                             <p><%# Eval("Message") %></p>
                         </div>
                         <div style="text-align: right;">
-                            <small><%# Eval("TimeAgo") %></small><br />
-                            <small><%# Eval("BadgeText") %></small>
+                            <small><%# Eval("TimeAgo") %></small>
                         </div>
                     </div>
                 </ItemTemplate>

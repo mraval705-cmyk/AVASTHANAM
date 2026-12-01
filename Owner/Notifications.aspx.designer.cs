@@ -11,24 +11,7 @@ namespace AVASTHANAM.Owner
 {
     public partial class Notifications
     {
-        /// <summary>
-        /// litUnread control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Literal litUnread;
-
-        /// <summary>
-        /// btnMarkAll control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Button btnMarkAll;
-
-        /// <summary>
-        /// rptNotifications control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Repeater rptNotifications;
-
-        /// <summary>
-        /// lblMessage control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblMessage;
     }
 }

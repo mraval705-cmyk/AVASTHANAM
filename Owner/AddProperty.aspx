@@ -124,8 +124,27 @@
                 </div>
 
                 <div style="margin-top: 8px;">
-                    <span style="color: #874845; font-size: 13.5px; font-weight: 500; cursor: pointer;">+ Add Another Room Type</span>
+                    <asp:LinkButton ID="btnAddAnotherRoom" runat="server" CausesValidation="false" OnClick="btnAddAnotherRoom_Click"
+                        style="color: #874845; font-size: 13.5px; font-weight: 500; text-decoration: none; display: inline-block;">+ Add Another Room Type</asp:LinkButton>
+                    <asp:Label ID="lblRoomAddedMsg" runat="server" style="margin-left: 12px; color: #2b7a4b; font-size: 13px; font-weight: 500;" />
                 </div>
+
+                <asp:Repeater ID="rptAddedRooms" runat="server" OnItemCommand="rptAddedRooms_ItemCommand">
+                    <HeaderTemplate>
+                        <div style="margin-top: 14px; border-top: 1px solid #eadbc8; padding-top: 12px;">
+                            <small style="display:block; color:#7c6355; font-weight:600; margin-bottom:8px;">ADDED ROOM TYPES</small>
+                    </HeaderTemplate>
+                    <ItemTemplate>
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:#fefbf7; border:1px solid #eadbc8; border-radius:8px; padding:8px 12px; margin-bottom:6px; font-size:13.5px;">
+                            <span><b><%# Eval("Type") %></b> &middot; Capacity: <%# Eval("Capacity") %> &middot; <%# Eval("RentText") %>/mo</span>
+                            <asp:LinkButton ID="btnRemoveAddedRoom" runat="server" CommandName="RemoveRoom" CommandArgument='<%# Container.ItemIndex %>'
+                                CausesValidation="false" style="color:#b9382c; text-decoration:none; font-weight:600; font-size:13px;">Remove</asp:LinkButton>
+                        </div>
+                    </ItemTemplate>
+                    <FooterTemplate>
+                        </div>
+                    </FooterTemplate>
+                </asp:Repeater>
 
                 <div class="wizard-actions">
                     <asp:Button ID="btnStep3Back" runat="server" Text="&#8592; Back" CssClass="btn-wizard-back" CausesValidation="false" OnClick="btnStep3Back_Click" />

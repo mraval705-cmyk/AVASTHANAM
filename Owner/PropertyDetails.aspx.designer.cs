@@ -17,6 +17,11 @@ namespace AVASTHANAM.Owner
         protected global::System.Web.UI.WebControls.Label lblName;
 
         /// <summary>
+        /// imgPropertyMain control.
+        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlImage imgPropertyMain;
+
+        /// <summary>
         /// lnkEdit control.
         /// </summary>
         protected global::System.Web.UI.WebControls.HyperLink lnkEdit;

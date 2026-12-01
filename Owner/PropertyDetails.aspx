@@ -35,7 +35,12 @@
 </section>
 <div class="owner-grid">
 <section class="panel">
-<div class="property-photo" style="height:260px"><asp:Label ID="lblPhotoName" runat="server" /></div>
+<div class="property-photo" style="height:260px; overflow:hidden; border-radius:12px; position:relative; padding:0;">
+    <img id="imgPropertyMain" runat="server" src="~/Images/properties/r1.jpg" alt="Property Photo" style="width:100%; height:100%; object-fit:cover; display:block;" />
+    <span style="position:absolute; bottom:12px; left:12px; background:rgba(46,31,24,0.75); color:#fff; padding:4px 12px; border-radius:8px; font-size:13px; font-weight:500;">
+        <asp:Label ID="lblPhotoName" runat="server" />
+    </span>
+</div>
 <h2>About the property</h2>
 <p><asp:Label ID="lblDescription" runat="server" /></p>
 <div class="fields">

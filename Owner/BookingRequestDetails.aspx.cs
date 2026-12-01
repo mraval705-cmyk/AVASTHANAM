@@ -60,20 +60,53 @@ namespace AVASTHANAM.Owner
             lblCode.Text = booking.Code;
             lblInitial.Text = booking.Initial;
             lblStudentName.Text = booking.StudentName;
-            lblStudentCollege.Text = booking.StudentCollege;
-            lblStudentCourse.Text = booking.StudentCourse;
-            lblEmail.Text = booking.StudentEmail;
-            lblPhone.Text = booking.StudentPhone;
-            lblGuardian.Text = booking.Guardian;
-            lblProperty.Text = booking.PropertyName;
-            lblRoomType.Text = booking.RoomType;
-            lblRent.Text = booking.RentText;
-            lblMoveIn.Text = booking.MoveInText;
-            lblDuration.Text = booking.Duration;
-            lblRequestDate.Text = booking.RequestDateText;
-            lblRequestMessage.Text = booking.Message;
+
+            // Fill missing student info from Users table if available
+            UserAccount studentUser = !string.IsNullOrEmpty(booking.StudentEmail)
+                ? AVASTHANAM.DataAccess.DbHelper.GetUserByEmail(booking.StudentEmail)
+                : null;
+
+            string college = !string.IsNullOrWhiteSpace(booking.StudentCollege)
+                ? booking.StudentCollege
+                : (studentUser != null ? studentUser.College : "");
+            string course = !string.IsNullOrWhiteSpace(booking.StudentCourse)
+                ? booking.StudentCourse
+                : (studentUser != null ? studentUser.Course : "");
+            string phone = !string.IsNullOrWhiteSpace(booking.StudentPhone)
+                ? booking.StudentPhone
+                : (studentUser != null ? studentUser.Phone : "");
+
+            var metaParts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(college)) metaParts.Add(college);
+            if (!string.IsNullOrWhiteSpace(course)) metaParts.Add(course);
+            pStudentMeta.Visible = metaParts.Count > 0;
+            lblStudentMeta.Text = string.Join(" · ", metaParts);
+
+            SetDetailCard(cardEmail, lblEmail, booking.StudentEmail);
+            SetDetailCard(cardPhone, lblPhone, phone);
+            SetDetailCard(cardProperty, lblProperty, booking.PropertyName);
+            SetDetailCard(cardRoomType, lblRoomType, booking.RoomType);
+            SetDetailCard(cardRent, lblRent, booking.Rent > 0 ? booking.RentText : "");
+            SetDetailCard(cardMoveIn, lblMoveIn, booking.MoveInDate != DateTime.MinValue ? booking.MoveInText : "");
+            SetDetailCard(cardDuration, lblDuration, booking.Duration);
+            SetDetailCard(cardRequestDate, lblRequestDate, booking.RequestDate != DateTime.MinValue ? booking.RequestDateText : "");
+
+            bool hasMsg = !string.IsNullOrWhiteSpace(booking.Message);
+            pMessage.Visible = hasMsg;
+            lblRequestMessage.Text = hasMsg ? booking.Message : "";
+
             lblStatus.Text = booking.Status;
             lblStatus.CssClass = "status " + booking.StatusClass;
+        }
+
+        private void SetDetailCard(System.Web.UI.HtmlControls.HtmlGenericControl card, Label lbl, string val)
+        {
+            bool visible = !string.IsNullOrWhiteSpace(val);
+            card.Visible = visible;
+            if (visible)
+            {
+                lbl.Text = val;
+            }
         }
 
         private void UpdateStatus(string status)

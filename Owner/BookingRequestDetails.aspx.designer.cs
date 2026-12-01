@@ -11,104 +11,33 @@ namespace AVASTHANAM.Owner
 {
     public partial class BookingRequestDetails
     {
-        /// <summary>
-        /// lblTitle control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblTitle;
-
-        /// <summary>
-        /// lblCode control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblCode;
-
-        /// <summary>
-        /// lblInitial control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblInitial;
-
-        /// <summary>
-        /// lblStudentName control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblStudentName;
-
-        /// <summary>
-        /// lblStudentCollege control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Label lblStudentCollege;
-
-        /// <summary>
-        /// lblStudentCourse control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Label lblStudentCourse;
-
-        /// <summary>
-        /// lblStatus control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl pStudentMeta;
+        protected global::System.Web.UI.WebControls.Label lblStudentMeta;
         protected global::System.Web.UI.WebControls.Label lblStatus;
-
-        /// <summary>
-        /// lblEmail control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardEmail;
         protected global::System.Web.UI.WebControls.Label lblEmail;
-
-        /// <summary>
-        /// lblPhone control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardPhone;
         protected global::System.Web.UI.WebControls.Label lblPhone;
-
-        /// <summary>
-        /// lblGuardian control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Label lblGuardian;
-
-        /// <summary>
-        /// lblProperty control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardProperty;
         protected global::System.Web.UI.WebControls.Label lblProperty;
-
-        /// <summary>
-        /// lblRoomType control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardRoomType;
         protected global::System.Web.UI.WebControls.Label lblRoomType;
-
-        /// <summary>
-        /// lblRent control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardRent;
         protected global::System.Web.UI.WebControls.Label lblRent;
-
-        /// <summary>
-        /// lblMoveIn control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardMoveIn;
         protected global::System.Web.UI.WebControls.Label lblMoveIn;
-
-        /// <summary>
-        /// lblDuration control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardDuration;
         protected global::System.Web.UI.WebControls.Label lblDuration;
-
-        /// <summary>
-        /// lblRequestDate control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl cardRequestDate;
         protected global::System.Web.UI.WebControls.Label lblRequestDate;
-
-        /// <summary>
-        /// lblRequestMessage control.
-        /// </summary>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl pMessage;
         protected global::System.Web.UI.WebControls.Label lblRequestMessage;
-
-        /// <summary>
-        /// btnAccept control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Button btnAccept;
-
-        /// <summary>
-        /// btnReject control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Button btnReject;
-
-        /// <summary>
-        /// lblMessage control.
-        /// </summary>
         protected global::System.Web.UI.WebControls.Label lblMessage;
     }
 }

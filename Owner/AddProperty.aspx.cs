@@ -25,6 +25,8 @@ namespace AVASTHANAM.Owner
         {
             if (!IsPostBack)
             {
+                Session.Remove("AddProp_Rooms");
+                Session.Remove("AddProp_UploadedImages");
                 mvAddProperty.ActiveViewIndex = 0;
                 RenderStepIndicator();
             }
@@ -114,6 +116,64 @@ namespace AVASTHANAM.Owner
         {
             mvAddProperty.ActiveViewIndex = 3;
             RenderStepIndicator();
+        }
+
+        protected void btnAddAnotherRoom_Click(object sender, EventArgs e)
+        {
+            var addedRooms = Session["AddProp_Rooms"] as List<Room> ?? new List<Room>();
+
+            decimal fallbackRent = 8500;
+            decimal.TryParse(txtRentAmount.Text.Trim(), out fallbackRent);
+            if (fallbackRent <= 0) fallbackRent = 8500;
+
+            int capacity = 2;
+            int.TryParse(txtRoomCapacity.Text.Trim(), out capacity);
+            if (capacity <= 0) capacity = 2;
+
+            decimal roomRent = fallbackRent;
+            decimal.TryParse(txtRoomRent.Text.Trim(), out roomRent);
+            if (roomRent <= 0) roomRent = fallbackRent;
+
+            int roomNum = 101 + addedRooms.Count;
+            addedRooms.Add(new Room
+            {
+                Number = roomNum.ToString(),
+                Type = ddlRoomType.SelectedValue,
+                Capacity = capacity,
+                Occupied = 0,
+                Rent = roomRent,
+                Status = "Available"
+            });
+
+            Session["AddProp_Rooms"] = addedRooms;
+            BindAddedRooms();
+            lblRoomAddedMsg.Text = "✓ " + ddlRoomType.SelectedValue + " added.";
+            txtRoomRent.Text = "";
+        }
+
+        protected void rptAddedRooms_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "RemoveRoom")
+            {
+                int index;
+                if (int.TryParse(Convert.ToString(e.CommandArgument), out index))
+                {
+                    var addedRooms = Session["AddProp_Rooms"] as List<Room>;
+                    if (addedRooms != null && index >= 0 && index < addedRooms.Count)
+                    {
+                        addedRooms.RemoveAt(index);
+                        Session["AddProp_Rooms"] = addedRooms;
+                    }
+                }
+                BindAddedRooms();
+            }
+        }
+
+        private void BindAddedRooms()
+        {
+            var addedRooms = Session["AddProp_Rooms"] as List<Room> ?? new List<Room>();
+            rptAddedRooms.DataSource = addedRooms;
+            rptAddedRooms.DataBind();
         }
 
         protected void btnStep4Back_Click(object sender, EventArgs e)
@@ -308,49 +368,61 @@ namespace AVASTHANAM.Owner
                 SampleData.Properties.Add(newProp);
             }
 
-            // 2. Prepare Room inventory for this property
-            int capacity = 2;
-            int.TryParse(txtRoomCapacity.Text.Trim(), out capacity);
-            if (capacity <= 0) capacity = 2;
-
-            decimal roomRent = rent;
-            decimal.TryParse(txtRoomRent.Text.Trim(), out roomRent);
-            if (roomRent <= 0) roomRent = rent;
-
-            Room newRoom = new Room
+            // 2. Prepare Room inventory for this property (all added rooms, or current form room)
+            List<Room> roomsToSave = Session["AddProp_Rooms"] as List<Room>;
+            if (roomsToSave == null || roomsToSave.Count == 0)
             {
-                PropertyId = newProp.Id,
-                PropertyName = newProp.Name,
-                Number = "101",
-                Type = ddlRoomType.SelectedValue,
-                Capacity = capacity,
-                Occupied = 0,
-                Rent = roomRent,
-                Status = "Available"
-            };
+                int capacity = 2;
+                int.TryParse(txtRoomCapacity.Text.Trim(), out capacity);
+                if (capacity <= 0) capacity = 2;
 
-            // 3. Save Room to SQL Server LocalDB via DbHelper
-            int dbRoomId = 0;
-            try
-            {
-                dbRoomId = DbHelper.AddRoom(newRoom);
-                if (dbRoomId > 0)
+                decimal roomRent = rent;
+                decimal.TryParse(txtRoomRent.Text.Trim(), out roomRent);
+                if (roomRent <= 0) roomRent = rent;
+
+                roomsToSave = new List<Room>
                 {
-                    newRoom.Id = dbRoomId;
+                    new Room
+                    {
+                        Number = "101",
+                        Type = ddlRoomType.SelectedValue,
+                        Capacity = capacity,
+                        Occupied = 0,
+                        Rent = roomRent,
+                        Status = "Available"
+                    }
+                };
+            }
+
+            // 3. Save each Room to SQL Server LocalDB via DbHelper
+            foreach (Room r in roomsToSave)
+            {
+                r.PropertyId = newProp.Id;
+                r.PropertyName = newProp.Name;
+
+                int dbRoomId = 0;
+                try
+                {
+                    dbRoomId = DbHelper.AddRoom(r);
+                    if (dbRoomId > 0)
+                    {
+                        r.Id = dbRoomId;
+                    }
+                }
+                catch { }
+
+                if (r.Id == 0)
+                {
+                    r.Id = SampleData.Rooms.Count == 0 ? 1 : SampleData.Rooms.Max(rm => rm.Id) + 1;
+                }
+
+                if (!SampleData.Rooms.Any(rm => rm.Id == r.Id))
+                {
+                    SampleData.Rooms.Add(r);
                 }
             }
-            catch { }
 
-            if (newRoom.Id == 0)
-            {
-                newRoom.Id = SampleData.Rooms.Count == 0 ? 1 : SampleData.Rooms.Max(r => r.Id) + 1;
-            }
-
-            if (!SampleData.Rooms.Any(r => r.Id == newRoom.Id))
-            {
-                SampleData.Rooms.Add(newRoom);
-            }
-
+            Session.Remove("AddProp_Rooms");
             Session.Remove("AddProp_UploadedImages");
             mvAddProperty.ActiveViewIndex = 7;
             RenderStepIndicator();

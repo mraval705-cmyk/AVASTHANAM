@@ -118,6 +118,16 @@
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
     </asp:PlaceHolder>
     <script>
+        document.querySelectorAll('.faq-question').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var article = b.parentElement;
+                article.classList.toggle('open');
+                var icon = b.querySelector('span');
+                if (icon) {
+                    icon.textContent = article.classList.contains('open') ? '−' : '+';
+                }
+            });
+        });
         function toggleStudentMenu(e) {
             if (e) { e.stopPropagation(); }
             var menu = document.getElementById('studentProfileMenu');
