@@ -12,19 +12,29 @@ namespace AVASTHANAM.Student
     public partial class PropertyDetails
     {
         protected global::System.Web.UI.WebControls.Label lblName;
-        protected global::System.Web.UI.WebControls.Label lblSummary;
-        protected global::System.Web.UI.WebControls.Label lblType;
-        protected global::System.Web.UI.WebControls.Label lblGender;
-        protected global::System.Web.UI.WebControls.Label lblRent;
-        protected global::System.Web.UI.WebControls.Label lblDeposit;
-        protected global::System.Web.UI.WebControls.Label lblDistance;
-        protected global::System.Web.UI.WebControls.Label lblRating;
-        protected global::System.Web.UI.WebControls.Label lblFacilities;
-        protected global::System.Web.UI.WebControls.Label lblDescription;
-        protected global::System.Web.UI.WebControls.Button btnRequest;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl spnVerified;
+        protected global::System.Web.UI.WebControls.Literal litRating;
+        protected global::System.Web.UI.WebControls.Literal litAddress;
+        protected global::System.Web.UI.WebControls.Button btnSave;
+        protected global::System.Web.UI.WebControls.Button btnCompare;
+        protected global::System.Web.UI.WebControls.Button btnSendRequest;
         protected global::System.Web.UI.WebControls.Label lblMessage;
         protected global::System.Web.UI.WebControls.Repeater rptGalleryThumbs;
+        protected global::System.Web.UI.WebControls.Literal litType;
+        protected global::System.Web.UI.WebControls.Literal litGender;
+        protected global::System.Web.UI.WebControls.Literal litRent;
+        protected global::System.Web.UI.WebControls.Literal litDeposit;
+        protected global::System.Web.UI.WebControls.Literal litAvailability;
+        protected global::System.Web.UI.WebControls.Literal litDistance;
+        protected global::System.Web.UI.WebControls.Literal litDescription;
         protected global::System.Web.UI.WebControls.Repeater rptRooms;
+        protected global::System.Web.UI.WebControls.Repeater rptFacilities;
         protected global::System.Web.UI.WebControls.Repeater rptReviews;
+        protected global::System.Web.UI.WebControls.Literal litBookingRent;
+        protected global::System.Web.UI.WebControls.Literal litBookingDeposit;
+        protected global::System.Web.UI.WebControls.Literal litBookingType;
+        protected global::System.Web.UI.WebControls.Literal litBookingGender;
+        protected global::System.Web.UI.WebControls.Literal litBookingOwner;
+        protected global::System.Web.UI.WebControls.Button btnBooking;
     }
 }

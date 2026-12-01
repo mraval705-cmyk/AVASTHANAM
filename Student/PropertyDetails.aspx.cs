@@ -8,14 +8,14 @@ using AVASTHANAM.Models;
 
 namespace AVASTHANAM.Student
 {
-    // Property details page: shows one property, its rooms, reviews and booking button.
     public partial class PropertyDetails : Page
     {
-        // Demo student (same account as the profile page).
-        private const string StudentName = "Arjun Mehta";
-        private const string StudentEmail = "arjun@ldce.ac.in";
+        private const string DefaultStudentName = "Arjun Mehta";
+        private const string DefaultStudentEmail = "arjun@ldce.ac.in";
 
         protected int PropertyId { get; set; }
+        protected string ReviewAverage = "0.0";
+        protected int ReviewCount = 0;
         protected List<string> PropertyImages = new List<string>();
 
         public string GetGalleryImageUrl(int index)
@@ -27,116 +27,181 @@ namespace AVASTHANAM.Student
             return ResolveUrl("~/Images/properties/r1.jpg");
         }
 
-        protected bool IsInCompare
-        {
-            get
-            {
-                var list = Session["StudentCompareIds"] as List<int>;
-                return list != null && list.Contains(PropertyId);
-            }
-        }
-
         protected void Page_Load(object sender, EventArgs e)
         {
-            int id = 0;
-            int.TryParse(Request.QueryString["id"], out id);
-            PropertyId = id;
-
-            Property property = DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
-            if (property != null)
+            Property property = GetCurrentProperty();
+            if (property == null)
             {
-                PropertyImages = property.GalleryImageList;
+                Response.Redirect("Explore.aspx");
+                return;
             }
+
+            PropertyId = property.Id;
+            ReviewAverage = property.RatingText;
+            ReviewCount = property.ReviewCount;
+            PropertyImages = property.GalleryImageList;
 
             if (!IsPostBack)
             {
-                if (property == null)
-                {
-                    lblName.Text = "Property not found";
-                    lblSummary.Text = "Please open this page from Explore.";
-                    btnRequest.Enabled = false;
-                    return;
-                }
-
                 BindProperty(property);
-                BindRooms(property.Id);
-                BindReviews(property.Name);
             }
         }
 
-        // Copy one property into the labels.
+        private Property GetCurrentProperty()
+        {
+            int id;
+            if (!int.TryParse(Request.QueryString["id"], out id))
+            {
+                id = 1;
+            }
+            return DbHelper.GetPropertyById(id) ?? SampleData.GetProperty(id);
+        }
+
         private void BindProperty(Property property)
         {
             lblName.Text = property.Name;
-            lblSummary.Text = property.RatingText + " \u2605 (" + property.ReviewCount + " reviews) \u00b7 " + property.Address;
-            lblType.Text = property.Type;
-            lblGender.Text = property.Gender;
-            lblRent.Text = property.RentText + " / month";
-            lblDeposit.Text = property.DepositText;
-            lblDistance.Text = property.Distance;
-            lblRating.Text = property.RatingText + " (" + property.ReviewCount + " reviews)";
-            lblFacilities.Text = property.FacilityText;
-            lblDescription.Text = property.Description;
+            spnVerified.Visible = property.IsVerified;
+            litRating.Text = property.RatingText + " (" + property.ReviewCount + " reviews)";
+            litAddress.Text = property.Address;
+
+            litType.Text = property.Type;
+            litGender.Text = property.Gender;
+            litRent.Text = property.RentText + "/month";
+            litDeposit.Text = property.DepositText;
+            litAvailability.Text = property.IsActive ? "Available" : "Unavailable";
+            litDistance.Text = property.Distance;
+            litDescription.Text = property.Description;
+
+            litBookingRent.Text = property.RentText;
+            litBookingDeposit.Text = property.DepositText;
+            litBookingType.Text = property.Type;
+            litBookingGender.Text = property.Gender;
+            litBookingOwner.Text = property.OwnerName;
+
+            lblMessage.Text = "";
 
             rptGalleryThumbs.DataSource = PropertyImages;
             rptGalleryThumbs.DataBind();
-        }
 
-        private void BindRooms(int propertyId)
-        {
-            // Rooms filtered from the database or shared collection.
-            List<Room> rooms = DbHelper.GetRoomsByProperty(propertyId);
+            var rooms = DbHelper.GetRoomsByProperty(property.Id);
             if (rooms == null || rooms.Count == 0)
             {
-                rooms = SampleData.Rooms.Where(r => r.PropertyId == propertyId).ToList();
+                rooms = SampleData.Rooms.Where(r => r.PropertyId == property.Id).ToList();
             }
             rptRooms.DataSource = rooms;
             rptRooms.DataBind();
-        }
 
-        private void BindReviews(string propertyName)
-        {
-            // Reviews for this property from database or shared collection.
-            List<Review> reviews = DbHelper.GetReviewsByProperty(propertyName);
+            rptFacilities.DataSource = property.Facilities ?? new List<string>();
+            rptFacilities.DataBind();
+
+            var reviews = DbHelper.GetReviewsByProperty(property.Name);
             if (reviews == null || reviews.Count == 0)
             {
-                reviews = SampleData.GetReviewsForProperty(propertyName);
+                reviews = SampleData.GetReviewsForProperty(property.Name);
             }
             rptReviews.DataSource = reviews;
             rptReviews.DataBind();
+
+            var compareIds = Session["StudentCompareIds"] as List<int> ?? new List<int>();
+            if (compareIds.Contains(property.Id))
+            {
+                btnCompare.Text = "✓ In Compare";
+                btnCompare.CssClass = "btn-beige";
+            }
+            else
+            {
+                btnCompare.Text = "+ Add to Compare";
+                btnCompare.CssClass = "btn-outline";
+            }
+            btnSendRequest.Text = "Send Request";
         }
 
-        // Adds a new booking request to the database and shared collection.
-        protected void btnRequest_Click(object sender, EventArgs e)
+        protected void btnSave_Click(object sender, EventArgs e)
         {
-            int id = 0;
-            int.TryParse(Request.QueryString["id"], out id);
-            Property property = SampleData.GetProperty(id);
+            Property property = GetCurrentProperty();
+            if (property == null) return;
 
+            string email = Convert.ToString(Session["UserEmail"]);
+            if (string.IsNullOrEmpty(email)) email = DefaultStudentEmail;
+
+            List<int> savedIds = Session["StudentSavedIds"] as List<int>;
+            if (savedIds == null)
+            {
+                savedIds = DbHelper.GetSavedPropertyIds(email) ?? new List<int>();
+            }
+            if (!savedIds.Contains(property.Id))
+            {
+                savedIds.Add(property.Id);
+                DbHelper.SaveProperty(email, property.Id);
+            }
+            Session["StudentSavedIds"] = savedIds;
+            lblMessage.Text = "♡ " + property.Name + " has been added to your saved places.";
+        }
+
+        protected void btnCompare_Click(object sender, EventArgs e)
+        {
+            Property property = GetCurrentProperty();
+            if (property != null)
+            {
+                Response.Redirect("Compare.aspx?add=" + property.Id);
+            }
+            else
+            {
+                Response.Redirect("Compare.aspx");
+            }
+        }
+
+        protected void btnSendRequest_Click(object sender, EventArgs e)
+        {
+            RequestBooking("Double Sharing");
+        }
+
+        protected void btnBooking_Click(object sender, EventArgs e)
+        {
+            RequestBooking("Double Sharing");
+        }
+
+        protected void rptRooms_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName == "Book")
+            {
+                RequestBooking(Convert.ToString(e.CommandArgument));
+            }
+        }
+
+        private void RequestBooking(string roomType)
+        {
+            Property property = GetCurrentProperty();
             if (property == null)
             {
                 lblMessage.Text = "Cannot create a request for an unknown property.";
                 return;
             }
 
-            int newId = SampleData.Bookings.Count == 0 ? 1 : SampleData.Bookings.Max(b => b.Id) + 1;
+            decimal rent = property.Rent;
+            Room room = SampleData.Rooms.FirstOrDefault(r => r.PropertyId == property.Id && r.Type == roomType);
+            if (room != null)
+            {
+                rent = room.Rent;
+            }
 
-            string sName = (Session["UserName"] as string);
-            if (string.IsNullOrEmpty(sName)) sName = StudentName;
+            string sName = Session["UserName"] as string;
+            if (string.IsNullOrEmpty(sName)) sName = DefaultStudentName;
 
-            string sEmail = (Session["UserEmail"] as string);
-            if (string.IsNullOrEmpty(sEmail)) sEmail = StudentEmail;
+            string sEmail = Session["UserEmail"] as string;
+            if (string.IsNullOrEmpty(sEmail)) sEmail = DefaultStudentEmail;
 
-            string sPhone = (Session["UserPhone"] as string);
+            string sPhone = Session["UserPhone"] as string;
             if (string.IsNullOrEmpty(sPhone)) sPhone = "+91 98765 43210";
 
-            string sCollege = (Session["UserCollege"] as string);
+            string sCollege = Session["UserCollege"] as string;
             if (string.IsNullOrEmpty(sCollege)) sCollege = "LDCE Ahmedabad";
 
+            int newId = SampleData.Bookings.Count == 0 ? 1 : SampleData.Bookings.Max(b => b.Id) + 1;
             Booking booking = new Booking
             {
                 Id = newId,
-                Code = "AVR-2026-" + newId.ToString("0000"),
+                Code = "AVR-" + DateTime.Now.Year + "-" + newId.ToString("D4"),
                 StudentName = sName,
                 StudentEmail = sEmail,
                 StudentPhone = sPhone,
@@ -144,28 +209,32 @@ namespace AVASTHANAM.Student
                 StudentCourse = "B.Tech Computer Engineering",
                 PropertyName = property.Name,
                 OwnerName = property.OwnerName,
-                RoomType = "Double Sharing",
-                Rent = property.Rent,
-                RequestDate = DateTime.Today,
-                MoveInDate = DateTime.Today.AddDays(14),
+                RoomType = roomType,
+                Rent = rent,
+                RequestDate = DateTime.Now,
+                MoveInDate = DateTime.Now.AddDays(15),
                 Status = "Pending",
-                Message = "Request created from the property details page.",
-                Guardian = "Suresh Mehta",
+                Message = "Requested from the property details page.",
                 Duration = "11 months"
             };
 
-            // Save to SQL Server Database via DbHelper
-            int insertedId = DbHelper.CreateBooking(booking);
-            if (insertedId > 0)
+            int insertedId = 0;
+            try
             {
-                booking.Id = insertedId;
+                insertedId = DbHelper.CreateBooking(booking);
+                if (insertedId > 0)
+                {
+                    booking.Id = insertedId;
+                }
             }
-            else
+            catch { }
+
+            if (!SampleData.Bookings.Any(b => b.Code == booking.Code))
             {
                 SampleData.Bookings.Add(booking);
             }
 
-            lblMessage.Text = "Booking request submitted. Track it on the My Requests page.";
+            lblMessage.Text = "Booking request " + booking.Code + " sent for " + property.Name + " (" + roomType + "). Track it on My Requests.";
         }
     }
 }
