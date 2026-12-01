@@ -64,7 +64,7 @@ namespace AVASTHANAM.Admin
             BindProperties();
         }
 
-        // Approve / activate / deactivate / delete a listing with DB sync.
+        // Activate / deactivate / delete a listing with DB sync.
         protected void rptProperties_ItemCommand(object source, RepeaterCommandEventArgs e)
         {
             int id = Convert.ToInt32(e.CommandArgument);
@@ -76,13 +76,7 @@ namespace AVASTHANAM.Admin
                 return;
             }
 
-            if (e.CommandName == "approve")
-            {
-                property.IsVerified = true;
-                DbHelper.SetPropertyVerified(id, true);
-                lblMessage.Text = property.Name + " approved.";
-            }
-            else if (e.CommandName == "toggle")
+            if (e.CommandName == "toggle")
             {
                 property.IsActive = !property.IsActive;
                 DbHelper.SetPropertyActive(id, property.IsActive);

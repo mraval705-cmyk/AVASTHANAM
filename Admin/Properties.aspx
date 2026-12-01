@@ -2,7 +2,7 @@
 <asp:Content ID="C" ContentPlaceHolderID="MainContent" runat="server">
     <header class="a-head">
         <h1>Manage Properties</h1>
-        <p>Review, approve, and manage property listings.</p>
+        <p>Review and manage property listings.</p>
     </header>
     <div class="a-content">
         <div class="a-panel">
@@ -56,7 +56,6 @@
                         <td>
                             <div class="actions">
                                 <a class="btn small" href='PropertyDetails.aspx?id=<%# Eval("Id") %>'>View</a>
-                                <asp:LinkButton runat="server" Text="Approve" Enabled='<%# !(bool)Eval("IsVerified") %>' CommandName="approve" CommandArgument='<%# Eval("Id") %>' CssClass="btn small" />
                                 <asp:LinkButton runat="server" Text='<%# (bool)Eval("IsActive") ? "Deactivate" : "Activate" %>' CommandName="toggle" CommandArgument='<%# Eval("Id") %>' CssClass="btn small" />
                                 <asp:LinkButton runat="server" Text="Delete" CommandName="delete" CommandArgument='<%# Eval("Id") %>' CssClass="btn small danger" OnClientClick="return confirm('Delete this property?');" />
                             </div>
